@@ -4,9 +4,14 @@ namespace Gateway.Core.Upstream;
 
 public static class UpstreamMapper
 {
-    public static PersonSummary MapSummary(UpstreamRecord record, string consumerPersonId)
+    public static PersonSummary MapSummary(UpstreamRecord record, string consumerPersonId) =>
+        MapSummary(record, consumerPersonId, MapExposures(record));
+
+    public static PersonSummary MapSummary(
+        UpstreamRecord record,
+        string consumerPersonId,
+        IReadOnlyList<Exposure> exposures)
     {
-        var exposures = MapExposures(record);
         var dateOfBirth = UpstreamDate.Parse(record.DateOfBirth, "dateOfBirth");
 
         return new PersonSummary(

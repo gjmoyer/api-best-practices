@@ -486,3 +486,4 @@ $RECYCLE.BIN/
 .generated/
 .data/
 certs/
+.local/

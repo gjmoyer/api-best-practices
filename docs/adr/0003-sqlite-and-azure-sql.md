@@ -22,6 +22,17 @@ less obvious.
   (client + endpoint + person + key) inside a `BEGIN IMMEDIATE` transaction. There is no
   process-local semaphore; the same constraint shape carries to Azure SQL.
 
+## Store shape
+
+SQLite is implemented as one store class behind the small ports rather than one class per
+table. The cohesion is the transaction boundary: a correction request commits the
+correction, audit, outbox, and idempotency rows on one connection, and the read paths share
+the same connection setup. Splitting by table would duplicate connection/transaction
+handling and make the single-transaction guarantee harder to preserve. The interfaces in
+`Gateway.Core.Ports` remain the provider boundary, and the outbox relay depends on
+`IOutboxStore` rather than the concrete store; Azure SQL replaces the implementation behind
+them.
+
 ## Consequences
 
 - Local development and integration tests are fast and require no database container.

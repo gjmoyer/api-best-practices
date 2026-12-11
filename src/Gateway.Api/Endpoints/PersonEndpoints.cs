@@ -137,11 +137,54 @@ public static partial class PersonEndpoints
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
     }
 
-    private static async Task<IResult> GetSummaryAsync(
+    private static Task<IResult> GetSummaryAsync(
         HttpContext httpContext,
         string personId,
         PersonQueryService service,
         AuditRecorder audit,
+        CancellationToken cancellationToken) =>
+        ReadPersonAsync(
+            httpContext,
+            personId,
+            service,
+            audit,
+            result => Results.Ok(ApiMapper.ToResponse(result.Summary)),
+            cancellationToken);
+
+    private static Task<IResult> GetExposuresV1Async(
+        HttpContext httpContext,
+        string personId,
+        PersonQueryService service,
+        AuditRecorder audit,
+        CancellationToken cancellationToken) =>
+        ReadPersonAsync(
+            httpContext,
+            personId,
+            service,
+            audit,
+            result => Results.Ok(ApiMapper.ToV1Response(personId, result.Exposures)),
+            cancellationToken);
+
+    private static Task<IResult> GetExposuresV2Async(
+        HttpContext httpContext,
+        string personId,
+        PersonQueryService service,
+        AuditRecorder audit,
+        CancellationToken cancellationToken) =>
+        ReadPersonAsync(
+            httpContext,
+            personId,
+            service,
+            audit,
+            result => Results.Ok(ApiMapper.ToV2Response(personId, result.Exposures)),
+            cancellationToken);
+
+    private static async Task<IResult> ReadPersonAsync(
+        HttpContext httpContext,
+        string personId,
+        PersonQueryService service,
+        AuditRecorder audit,
+        Func<PersonReadResult, IResult> map,
         CancellationToken cancellationToken)
     {
         if (!TryGetClientId(httpContext, out var clientId))
@@ -163,65 +206,7 @@ public static partial class PersonEndpoints
             StatusCodes.Status200OK,
             result.IsStale ? result.StaleAgeSeconds : null);
         SetStaleHeaders(httpContext, result);
-        return Results.Ok(ApiMapper.ToResponse(result.Summary));
-    }
-
-    private static async Task<IResult> GetExposuresV1Async(
-        HttpContext httpContext,
-        string personId,
-        PersonQueryService service,
-        AuditRecorder audit,
-        CancellationToken cancellationToken)
-    {
-        if (!TryGetClientId(httpContext, out var clientId))
-        {
-            return ClientIdMissingProblem();
-        }
-
-        var result = await service.GetPersonAsync(clientId, personId, cancellationToken);
-        if (result is null)
-        {
-            await audit.TryWriteAsync(clientId, personId, "not_found", StatusCodes.Status404NotFound);
-            return PersonNotFoundProblem();
-        }
-
-        await audit.WriteAsync(
-            clientId,
-            personId,
-            result.IsStale ? "stale" : "success",
-            StatusCodes.Status200OK,
-            result.IsStale ? result.StaleAgeSeconds : null);
-        SetStaleHeaders(httpContext, result);
-        return Results.Ok(ApiMapper.ToV1Response(personId, result.Exposures));
-    }
-
-    private static async Task<IResult> GetExposuresV2Async(
-        HttpContext httpContext,
-        string personId,
-        PersonQueryService service,
-        AuditRecorder audit,
-        CancellationToken cancellationToken)
-    {
-        if (!TryGetClientId(httpContext, out var clientId))
-        {
-            return ClientIdMissingProblem();
-        }
-
-        var result = await service.GetPersonAsync(clientId, personId, cancellationToken);
-        if (result is null)
-        {
-            await audit.TryWriteAsync(clientId, personId, "not_found", StatusCodes.Status404NotFound);
-            return PersonNotFoundProblem();
-        }
-
-        await audit.WriteAsync(
-            clientId,
-            personId,
-            result.IsStale ? "stale" : "success",
-            StatusCodes.Status200OK,
-            result.IsStale ? result.StaleAgeSeconds : null);
-        SetStaleHeaders(httpContext, result);
-        return Results.Ok(ApiMapper.ToV2Response(personId, result.Exposures));
+        return map(result);
     }
 
     private static async Task<IResult> SearchAsync(

@@ -52,6 +52,7 @@ public static class DependencyInjection
         services.AddSingleton<IAuditWriter>(provider => provider.GetRequiredService<SqliteGatewayStore>());
         services.AddSingleton<ICorrectionWriter>(provider => provider.GetRequiredService<SqliteGatewayStore>());
         services.AddSingleton<ICorrectionReader>(provider => provider.GetRequiredService<SqliteGatewayStore>());
+        services.AddSingleton<IOutboxStore>(provider => provider.GetRequiredService<SqliteGatewayStore>());
         services.AddSingleton<IPersonCache, HybridPersonCache>();
         services.AddHostedService<OutboxRelayService>();
 

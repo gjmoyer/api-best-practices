@@ -40,8 +40,8 @@ public sealed class PersonQueryService(
                 return null;
             }
 
-            var summary = UpstreamMapper.MapSummary(record, consumerPersonId);
             var exposures = UpstreamMapper.MapExposures(record);
+            var summary = UpstreamMapper.MapSummary(record, consumerPersonId, exposures);
             var data = new CachedPersonData(summary, exposures, now);
             await cache.SetAsync(consumerPersonId, data, cancellationToken);
 
@@ -61,6 +61,10 @@ public sealed class PersonQueryService(
         int pageSize,
         CancellationToken cancellationToken)
     {
+        // Stub limitation: the synthetic upstream returns the full match set and the client's
+        // entitlement set is loaded into memory, so filtering, sorting, and pagination happen
+        // here. A production implementation would push entitlement filtering and paging into
+        // the data source and add a stale-cache fallback for search.
         var entitledIds = await entitlements.GetEntitledPersonIdsAsync(clientId, cancellationToken);
         if (entitledIds.Count == 0)
         {

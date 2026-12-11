@@ -1,4 +1,4 @@
-using Gateway.Infrastructure.Persistence.Sqlite;
+using Gateway.Core.Ports;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -20,7 +20,7 @@ public sealed class OutboxRelayService(
             try
             {
                 using var scope = scopeFactory.CreateScope();
-                var store = scope.ServiceProvider.GetRequiredService<SqliteGatewayStore>();
+                var store = scope.ServiceProvider.GetRequiredService<IOutboxStore>();
                 var pending = await store.GetPendingOutboxAsync(BatchSize, stoppingToken);
 
                 foreach (var message in pending)
@@ -28,8 +28,11 @@ public sealed class OutboxRelayService(
                     try
                     {
                         logger.LogInformation(
-                            "Outbox event {EventType} {OutboxMessageId} {Payload}",
+                            "Outbox event {EventType} {OutboxMessageId}",
                             message.EventType,
+                            message.Id);
+                        logger.LogDebug(
+                            "Outbox payload {OutboxMessageId} {Payload}",
                             message.Id,
                             message.Payload);
 

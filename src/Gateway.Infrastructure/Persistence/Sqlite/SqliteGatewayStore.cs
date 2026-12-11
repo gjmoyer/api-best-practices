@@ -16,7 +16,14 @@ using Microsoft.Extensions.Options;
 
 namespace Gateway.Infrastructure.Persistence.Sqlite;
 
-public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IStoreInitializer, IStoreHealthCheck, IAuditWriter, ICorrectionWriter, ICorrectionReader
+/// <summary>
+/// SQLite store for the gateway. The single class is intentional: the correction path
+/// commits correction, audit, outbox, and idempotency rows on one connection in one
+/// BEGIN IMMEDIATE transaction, and the read paths share the same connection setup.
+/// Splitting the interfaces across classes would duplicate that plumbing and risk partial
+/// commits. The port interfaces in <c>Gateway.Core</c> remain the provider boundary.
+/// </summary>
+public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IStoreInitializer, IStoreHealthCheck, IAuditWriter, ICorrectionWriter, ICorrectionReader, IOutboxStore
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly string _connectionString;
@@ -641,5 +648,3 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
         public required string RecordId { get; init; }
     }
 }
-
-public sealed record OutboxMessage(string Id, string EventType, string Payload, string CorrelationId, int Attempts);

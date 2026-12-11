@@ -1,13 +1,16 @@
 # API Showcase Gateway
 
+[![CI](https://github.com/gjmoyer/api-best-practices/actions/workflows/ci.yml/badge.svg)](https://github.com/gjmoyer/api-best-practices/actions/workflows/ci.yml)
+
 A small, deliberately opinionated .NET 10 reference project for the pattern where one
 agency's applications consume another agency's records through a **versioned, authenticated,
 audited mapping API**.
 
 The gateway does not own the records. It translates an intentionally awkward upstream
 contract into a stable consumer contract, resolves gateway-issued IDs, enforces
-data-driven entitlements, requires mutual TLS on the upstream leg, and writes a durable
-audit record for every record access — including denied access.
+data-driven entitlements, requires mutual TLS on the upstream leg, and writes a durable,
+fail-closed audit record for every successful record access plus a best-effort audit record
+for denied and not-found outcomes.
 
 All data is synthetic. Nothing here is real personal data, and nothing claims to replicate
 a real government system.
@@ -54,7 +57,7 @@ Local runtime is `docker compose` with exactly three services:
 - `upstream` — synthetic read-only agency-style API with mTLS
 - `keycloak` — local identity provider (dev-file store, realm imported as code)
 
-The deployed design (optional Phase 4 in the plan) is Azure Container Apps, Azure SQL,
+The deployed design (an optional future phase) is Azure Container Apps, Azure SQL,
 and Entra ID. The upstream remains a sidecar in the Container App to preserve true
 application-layer mTLS, because ACA HTTP ingress terminates TLS.
 
@@ -270,7 +273,7 @@ All `/v1` and `/v2` responses — person, exposures, search, correction — set
   `corrections:write` for corrections). No resource lookup occurs.
 - **404** — the caller has the scope but is not entitled to that person. Returning 403
   would confirm that the record exists. Search silently omits non-entitled records.
-- Both outcomes are audited as denied access. See
+- Both outcomes are audited best-effort as denied access. See
   [ADR 0005](docs/adr/0005-403-vs-404.md).
 
 ### Error contract
@@ -372,8 +375,9 @@ therefore per instance.
 
 ## Audit and outbox
 
-Every authenticated record access writes an audit row and an outbox row in one SQLite
-transaction:
+Every successful authenticated record access writes an audit row and an outbox row in one
+SQLite transaction. Denied and not-found outcomes are audited best-effort: the response is
+still returned if the audit write fails, and the failure is logged at `Critical`:
 
 - successful reads, including cache hits;
 - stale-cache responses (including the stale age);
@@ -397,7 +401,8 @@ exposure details, and correction reasons are not written to the audit table.
   transaction. Failure returns 503 and creates nothing.
 - The background outbox relay is deliberately **not** on the request path. If the relay
   is down, outbox rows accumulate; requests proceed. Delivery is at-least-once and may
-  duplicate after a crash between publish and mark. The demo sink is structured JSON logs.
+  duplicate after a crash between publish and mark. The demo sink logs the event envelope
+  at Information and the payload at Debug.
 - Readiness includes the audit store. Relay health is observable via logs/backlog and is
   not a readiness dependency.
 
@@ -426,6 +431,9 @@ correlation ID. See [ADR 0002](docs/adr/0002-fail-closed-audit.md).
 - `Upstream:TimeoutSeconds` configures the `upstream-health` probe timeout and the outer
   `HttpClient.Timeout`; the data client's effective total timeout is the resilience
   pipeline's 2.5 seconds.
+- Search is a stub: it loads the full upstream match set and the client's entitled IDs into
+  memory, filters/sorts/paginates there, and has no stale-cache fallback. Production would
+  push entitlement filtering and paging into the data source and add a search cache path.
 
 ## Observability
 
@@ -478,10 +486,11 @@ guarantee.
 
 MSTest 4 is used deliberately (not xUnit). The README, tests, and CI use one framework
 only. Tests are written with built-in `Assert` rather than an assertion framework. The
-current suite is 7 unit tests and 36 integration tests.
+current suite is 16 unit tests and 36 integration tests.
 
 - **Unit tests** cover upstream date/name/code mapping, contract violations, nesting,
-  SQLite migrations, deterministic ID mapping, and entitlement seeding.
+  SQLite migrations, deterministic ID mapping, entitlement seeding, and person query
+  cache/stale/entitlement behavior.
 - **Integration tests** use:
   - a **real Keycloak container** and real client-credentials tokens;
   - a real Kestrel upstream over HTTPS that **requires a client certificate**, with
@@ -599,14 +608,15 @@ This is a showcase, not a certified production deployment. Stated plainly:
 | Audit retention | local SQLite | retention/archival/WORM storage policy; SQL backup/HA |
 | Idempotency retention | 24h TTL; expired rows are deleted opportunistically on key reuse | periodic retention/cleanup job |
 | Network | loopback-only Compose ports | private endpoints/firewall for SQL; secrets via Key Vault |
+| Allowed hosts | Compose hostnames only (`localhost`, `127.0.0.1`, `gateway`, `upstream`) | set `AllowedHosts` to the deployed ACA FQDN |
 | Deployment | Compose | ACA Bicep + ACA job for migrations/seed (optional Phase 4) |
 | Telemetry | structured logs + trace context | OpenTelemetry exporter/APM integration |
 | Secrets | gitignored `.env` | Key Vault/managed identity; no secrets in repo |
 
-The ACA/Bicep deployment is **not included in the current implementation**. The plan
-sequences it last and marks it optional if time-boxed; the intended topology and the
-SQLite/Azure SQL and Keycloak/Entra differences are documented above so the boundary is
-explicit. The local Compose path is the primary demonstration.
+The ACA/Bicep deployment is **not included in the current implementation** and is left as
+an optional future phase; the intended topology and the SQLite/Azure SQL and Keycloak/Entra
+differences are documented above so the boundary is explicit. The local Compose path is the
+primary demonstration.
 
 ### Scale-out path
 
