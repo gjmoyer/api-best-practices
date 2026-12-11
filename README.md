@@ -478,7 +478,7 @@ guarantee.
 
 MSTest 4 is used deliberately (not xUnit). The README, tests, and CI use one framework
 only. Tests are written with built-in `Assert` rather than an assertion framework. The
-current suite is 7 unit tests and 31 integration tests.
+current suite is 7 unit tests and 36 integration tests.
 
 - **Unit tests** cover upstream date/name/code mapping, contract violations, nesting,
   SQLite migrations, deterministic ID mapping, and entitlement seeding.
@@ -497,8 +497,9 @@ current suite is 7 unit tests and 31 integration tests.
   denial preserved when audit fails,
   stale marker, circuit open, rate limiting before authorization-failure audit writes,
   upstream-degraded readiness while stale cache serves, certificate identity pinning,
-  Production docs/health gating, Cache-Control, OpenAPI document shape, and response
-  validation against the generated component schema.
+  Production docs/health gating, Cache-Control, OpenAPI document shape, malformed-input
+  and bodyless-error Problem Details, and response validation against the generated
+  component schema.
 
 ```bash
 dotnet test tests/Gateway.UnitTests/Gateway.UnitTests.csproj
