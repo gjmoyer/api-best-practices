@@ -47,6 +47,7 @@ builder.Services.AddExceptionHandler<UpstreamUnavailableExceptionHandler>();
 builder.Services.AddExceptionHandler<UpstreamContractExceptionHandler>();
 builder.Services.AddExceptionHandler<IdempotencyConflictExceptionHandler>();
 builder.Services.AddExceptionHandler<IdempotencyInProgressExceptionHandler>();
+builder.Services.AddExceptionHandler<BadHttpRequestExceptionHandler>();
 builder.Services.AddExceptionHandler<UnhandledExceptionHandler>();
 
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -185,22 +186,25 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages(async context =>
 {
-    if (context.HttpContext.Response.StatusCode != StatusCodes.Status404NotFound)
+    var httpContext = context.HttpContext;
+    if (httpContext.Response.HasStarted)
     {
         return;
     }
 
-    var problemDetails = context.HttpContext.RequestServices.GetRequiredService<IProblemDetailsService>();
+    var status = httpContext.Response.StatusCode;
+    var (title, detail, code) = ProblemDetailsDescriptor.ForStatus(status);
+    var problemDetails = httpContext.RequestServices.GetRequiredService<IProblemDetailsService>();
     await problemDetails.WriteAsync(new ProblemDetailsContext
     {
-        HttpContext = context.HttpContext,
+        HttpContext = httpContext,
         ProblemDetails = new Microsoft.AspNetCore.Mvc.ProblemDetails
         {
-            Status = StatusCodes.Status404NotFound,
-            Title = "Not Found",
-            Detail = "The requested resource was not found.",
-            Instance = context.HttpContext.Request.Path,
-            Extensions = { ["code"] = "not_found" }
+            Status = status,
+            Title = title,
+            Detail = detail,
+            Instance = httpContext.Request.Path,
+            Extensions = { ["code"] = code }
         }
     });
 });

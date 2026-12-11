@@ -178,6 +178,105 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    public async Task MalformedJson_Returns400ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/v1/persons/PER-000001/correction-requests")
+        {
+            Content = new StringContent("{ not json", Encoding.UTF8, "application/json")
+        };
+        request.Headers.Add("Idempotency-Key", $"malformed-{Guid.NewGuid():N}");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(400, problem.Status);
+        Assert.AreEqual("bad_request", problem.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+        Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task MalformedJson_InDevelopment_Returns400ProblemDetails()
+    {
+        using var factory = CreateFactory(environment: "Development");
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/v1/persons/PER-000001/correction-requests")
+        {
+            Content = new StringContent("{ not json", Encoding.UTF8, "application/json")
+        };
+        request.Headers.Add("Idempotency-Key", $"malformed-development-{Guid.NewGuid():N}");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(400, problem.Status);
+        Assert.AreEqual("bad_request", problem.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+    }
+
+    [TestMethod]
+    public async Task InvalidQueryParameter_Returns400ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.GetAsync("/v1/persons?query=Marcus&page=abc");
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(400, problem.Status);
+        Assert.AreEqual("bad_request", problem.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+    }
+
+    [TestMethod]
+    public async Task InvalidContentType_Returns415ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/v1/persons/PER-000001/correction-requests")
+        {
+            Content = new StringContent(
+                """{"reason":"A valid reason of sufficient length."}""",
+                Encoding.UTF8,
+                "text/plain")
+        };
+        request.Headers.Add("Idempotency-Key", $"content-type-{Guid.NewGuid():N}");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.UnsupportedMediaType, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(415, problem.Status);
+        Assert.AreEqual("unsupported_media_type", problem.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+    }
+
+    [TestMethod]
+    public async Task MethodNotAllowed_Returns405ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.DeleteAsync("/v1/persons/PER-000001");
+
+        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(405, problem.Status);
+        Assert.AreEqual("method_not_allowed", problem.Code);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+    }
+
+    [TestMethod]
     public async Task ReadScope_CannotCreateCorrections()
     {
         using var factory = CreateFactory();
@@ -592,6 +691,12 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.IsTrue(v2Document.RootElement.GetProperty("paths").TryGetProperty("/v2/persons/{personId}/exposures", out _));
     }
 
+    private static async Task<ProblemResponse?> ReadProblemAsync(HttpResponseMessage response)
+    {
+        Assert.AreEqual("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        return await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+    }
+
     private static async Task<HttpResponseMessage> PostCorrectionAsync(
         HttpClient client,
         string path,
@@ -609,5 +714,5 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         return await client.SendAsync(request);
     }
 
-    private sealed record ProblemResponse(int Status, string? Code);
+    private sealed record ProblemResponse(int Status, string? Code, string? CorrelationId);
 }

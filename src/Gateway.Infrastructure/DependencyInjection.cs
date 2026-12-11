@@ -63,6 +63,9 @@ public static class DependencyInjection
             })
             .ConfigurePrimaryHttpMessageHandler(provider =>
                 MtlsHttpHandlerFactory.Create(provider.GetRequiredService<IOptions<UpstreamOptions>>().Value))
+            // The resilience pipeline's 2.5s total timeout is the effective bound for upstream data
+            // calls. Upstream:TimeoutSeconds also sets the outer HttpClient.Timeout and is the
+            // timeout used by the "upstream-health" client.
             .AddStandardResilienceHandler(options =>
             {
                 options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(2.5);

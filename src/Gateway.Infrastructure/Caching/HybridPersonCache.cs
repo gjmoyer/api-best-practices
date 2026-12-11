@@ -13,11 +13,18 @@ public sealed class HybridPersonCache(HybridCache cache) : IPersonCache
         LocalCacheExpiration = TimeSpan.FromMinutes(15)
     };
 
+    private static readonly HybridCacheEntryOptions ReadOptions = new()
+    {
+        Expiration = TimeSpan.FromMinutes(15),
+        LocalCacheExpiration = TimeSpan.FromMinutes(15),
+        Flags = HybridCacheEntryFlags.DisableLocalCacheWrite | HybridCacheEntryFlags.DisableDistributedCacheWrite
+    };
+
     public async Task<CachedPersonData?> GetAsync(string consumerPersonId, CancellationToken cancellationToken) =>
         await cache.GetOrCreateAsync<CachedPersonData?>(
             Key(consumerPersonId),
             _ => ValueTask.FromResult<CachedPersonData?>(null),
-            Options,
+            ReadOptions,
             cancellationToken: cancellationToken);
 
     public async Task SetAsync(

@@ -44,7 +44,6 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
 
         await using var connection = await OpenConnectionAsync(cancellationToken);
         await connection.ExecuteAsync("PRAGMA journal_mode=WAL;");
-        await connection.ExecuteAsync("PRAGMA busy_timeout=5000;");
         await MigrateAsync(connection, cancellationToken);
         await SeedAsync(connection, cancellationToken);
     }
@@ -139,6 +138,7 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
         var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(cancellationToken);
         await connection.ExecuteAsync("PRAGMA foreign_keys=ON;");
+        await connection.ExecuteAsync("PRAGMA busy_timeout=5000;");
         return connection;
     }
 

@@ -13,7 +13,7 @@ internal static class PemCertificates
                 $"Client certificate or key not found. Expected '{certificatePath}' and '{keyPath}'. Run scripts/gen-certs.sh.");
         }
 
-        var certificate = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
+        using var certificate = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
         return X509CertificateLoader.LoadPkcs12(certificate.Export(X509ContentType.Pfx), password: null);
     }
 

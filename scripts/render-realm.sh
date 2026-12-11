@@ -22,12 +22,21 @@ for name in RECORDS_READER_SECRET RECORDS_READER_LIMITED_SECRET RECORDS_WRITER_S
 done
 
 mkdir -p .generated
-sed \
-  -e "s|\${RECORDS_READER_SECRET}|${RECORDS_READER_SECRET}|g" \
-  -e "s|\${RECORDS_READER_LIMITED_SECRET}|${RECORDS_READER_LIMITED_SECRET}|g" \
-  -e "s|\${RECORDS_WRITER_SECRET}|${RECORDS_WRITER_SECRET}|g" \
-  -e "s|\${RECORDS_NO_SCOPE_SECRET}|${RECORDS_NO_SCOPE_SECRET}|g" \
-  deploy/keycloak/realm.template.json > .generated/realm.json
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+template = Path("deploy/keycloak/realm.template.json").read_text()
+for name in (
+    "RECORDS_READER_SECRET",
+    "RECORDS_READER_LIMITED_SECRET",
+    "RECORDS_WRITER_SECRET",
+    "RECORDS_NO_SCOPE_SECRET",
+):
+    template = template.replace("${" + name + "}", os.environ[name])
+
+Path(".generated/realm.json").write_text(template)
+PY
 
 python3 -m json.tool .generated/realm.json >/dev/null
 echo "Rendered Keycloak realm to .generated/realm.json"

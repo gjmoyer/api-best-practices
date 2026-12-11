@@ -241,7 +241,9 @@ Request:
 - Returns `201 Created` with `{ requestId }`.
 - Replay with the same key and same body returns the original response, with `Idempotency-Replayed: true`; no second request row.
 - Same key with a different body → `409 Conflict`.
-- Same key while the original is still in progress → `409 Conflict` with `Retry-After`.
+- Same key while the original is still in progress: the single-transaction SQLite store
+  serializes the duplicate and replays the committed `201`. A future two-phase store could
+  return `409 Conflict` with `Retry-After`, at the cost of the one-transaction guarantee.
 - Returns `201 Created` with `Location: /v{n}/correction-requests/{requestId}`. A GET on that
   resource returns status to the submitting client only and requires `corrections:write`.
   Idempotent replay returns the same Location and body.
@@ -511,9 +513,11 @@ Expected gateway behavior:
 - Scope/key: client ID + endpoint (route template) + consumer person ID + key. The person ID is part of the stored composite key, so the same key reused against a different person cannot collide.
 - Request hash computed from the body; same key + same hash → replay original `201` response with `Idempotency-Replayed: true`.
 - Same key + different hash → `409`.
-- In-progress duplicate → `409` + `Retry-After`.
+- In-progress duplicate: the single-transaction store serializes it into a `201` replay;
+  `409` in-progress would require a two-phase reservation.
 - Stored response replay includes the original request ID.
-- TTL 24 hours; expired keys cleaned up by a background job or opportunistic cleanup.
+- TTL 24 hours; expired keys are deleted opportunistically on collision. Bulk cleanup is a
+  production gap.
 - Unique constraint/transaction prevents duplicate correction rows under concurrency.
 - Tests cover sequential replay, concurrent replay, different body, missing header, and expiry behavior.
 

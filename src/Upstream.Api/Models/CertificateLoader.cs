@@ -21,7 +21,7 @@ public static class UpstreamCertificateLoader
                 keyPath);
         }
 
-        var certificate = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
+        using var certificate = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
         return X509CertificateLoader.LoadPkcs12(certificate.Export(X509ContentType.Pfx), password: null);
     }
 

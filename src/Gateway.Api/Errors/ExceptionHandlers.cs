@@ -136,6 +136,52 @@ public sealed class UpstreamContractExceptionHandler(
     }
 }
 
+public sealed class BadHttpRequestExceptionHandler(
+    IProblemDetailsService problemDetails,
+    ILogger<BadHttpRequestExceptionHandler> logger) : IExceptionHandler
+{
+    public async ValueTask<bool> TryHandleAsync(
+        HttpContext httpContext,
+        Exception exception,
+        CancellationToken cancellationToken)
+    {
+        if (exception is not BadHttpRequestException badRequest)
+        {
+            return false;
+        }
+
+        if (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            logger.LogDebug("Client disconnected while the request was being read.");
+            httpContext.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+            return true;
+        }
+
+        var status = badRequest.StatusCode == 0
+            ? StatusCodes.Status400BadRequest
+            : badRequest.StatusCode;
+        var (title, detail, code) = ProblemDetailsDescriptor.ForStatus(status);
+
+        logger.LogInformation("Rejected malformed request with status {StatusCode}.", status);
+
+        httpContext.Response.StatusCode = status;
+        await problemDetails.WriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = httpContext,
+            ProblemDetails = new ProblemDetails
+            {
+                Status = status,
+                Title = title,
+                Detail = detail,
+                Instance = httpContext.Request.Path,
+                Extensions = { ["code"] = code }
+            }
+        });
+
+        return true;
+    }
+}
+
 public sealed class UnhandledExceptionHandler(
     IProblemDetailsService problemDetails,
     ILogger<UnhandledExceptionHandler> logger) : IExceptionHandler

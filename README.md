@@ -297,10 +297,17 @@ Status mapping:
 | Missing/invalid JWT | 401 |
 | Missing scope | 403 |
 | Non-entitled or absent record | 404 |
-| Idempotency conflict / in progress | 409 + `Retry-After` when in progress |
+| Idempotency conflict (same key, different body) | 409 |
 | Client rate limit | 429 + `Retry-After` |
 | Invalid upstream contract / schema drift | 502 |
-| Upstream timeout/unavailable/circuit open, or audit store failure | 503 |
+| Upstream 5xx, or upstream 401/403 while the circuit is closed | 502 |
+| Upstream 429 | 503 + `Retry-After: 1` |
+| Upstream timeout/unavailable/circuit open, other upstream 4xx, or audit store failure | 503 |
+
+A duplicate correction request that arrives while the original transaction is still in
+progress waits on the SQLite write lock and then replays the committed `201`; SQLite does
+not return `409` for an in-progress duplicate. The `409` above is for a different body with
+the same idempotency key. See [Persistence](#persistence).
 
 Upstream internals, upstream IDs, stack traces, and raw upstream errors never appear in
 consumer responses.
@@ -416,6 +423,9 @@ correlation ID. See [ADR 0002](docs/adr/0002-fail-closed-audit.md).
 - Resilience on the upstream GET leg: 2.5 second total timeout, 1 second attempt timeout,
   up to 3 jittered exponential retries, circuit breaker (50% failure ratio, 5 minimum
   throughput, 10 second sampling/break windows), half-open probing.
+- `Upstream:TimeoutSeconds` configures the `upstream-health` probe timeout and the outer
+  `HttpClient.Timeout`; the data client's effective total timeout is the resilience
+  pipeline's 2.5 seconds.
 
 ## Observability
 
@@ -457,6 +467,12 @@ The correction transaction uses `BEGIN IMMEDIATE` plus the unique composite key.
 no process-local semaphore; the concurrency guard is a database constraint that remains
 valid for the Azure SQL provider. See
 [ADR 0003](docs/adr/0003-sqlite-and-azure-sql.md).
+
+Because the correction, audit, outbox, and idempotency rows commit in one transaction, a
+duplicate request that arrives while the first is in progress waits on the write lock and
+then replays the committed `201`; SQLite does not return `409` for an in-progress duplicate.
+A future two-phase store could add that behavior, but it would give up the single-transaction
+guarantee.
 
 ## Testing
 
@@ -580,6 +596,7 @@ This is a showcase, not a certified production deployment. Stated plainly:
 | Rate limit | in-memory fixed window | distributed limiter required for multi-replica accuracy |
 | Upstream TLS | local CA + generated certs | enterprise CA/Key Vault, overlapping rotation, ACA sidecar |
 | Audit retention | local SQLite | retention/archival/WORM storage policy; SQL backup/HA |
+| Idempotency retention | 24h TTL; expired rows are deleted opportunistically on key reuse | periodic retention/cleanup job |
 | Network | loopback-only Compose ports | private endpoints/firewall for SQL; secrets via Key Vault |
 | Deployment | Compose | ACA Bicep + ACA job for migrations/seed (optional Phase 4) |
 | Telemetry | structured logs + trace context | OpenTelemetry exporter/APM integration |
