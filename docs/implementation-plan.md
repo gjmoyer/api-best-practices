@@ -692,7 +692,6 @@ GitHub Actions workflow:
 6. Optional Compose smoke (`scripts/smoke.sh`) for local/demo verification; the automated suite does not require the full stack.
 7. License check:
    - evaluate NuGet/transitive licenses against the allowlist;
-   - GitHub dependency-review on pull requests with `allow-licenses`;
    - fail on disallowed licenses.
    - SBOM generation is optional extra, not required for the core deliverable.
 8. Publish test results and coverage artifact.

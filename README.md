@@ -507,8 +507,7 @@ GitHub Actions runs:
 - Release build with warnings as errors;
 - `dotnet format --verify-no-changes`;
 - unit and integration tests (Docker/Testcontainers);
-- `nuget-license` against an explicit allowlist;
-- dependency review on pull requests with the same allowlist.
+- `nuget-license` against an explicit allowlist.
 
 Allowed licenses: **MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, PostgreSQL, ISC**.
 No GPL/AGPL/LGPL, SSPL, RSAL, or commercial/source-available dependencies.
@@ -613,8 +612,8 @@ Dependency policy:
 2. Permissive third-party packages only: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause,
    PostgreSQL, ISC.
 3. No GPL/AGPL/LGPL, SSPL, RSAL, or commercial/source-available dependencies.
-4. Enforced in CI with `nuget-license` and GitHub dependency review; lock files are
-   committed and restored with `--locked-mode`.
+4. Enforced in CI with `nuget-license`; lock files are committed and restored with
+   `--locked-mode`.
 5. [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) records the resolved dependency
    licenses.
 
