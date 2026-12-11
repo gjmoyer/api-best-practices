@@ -7,6 +7,10 @@ public sealed record PersonSummary(
     int ExposureCount,
     DateOnly? LastExposureDate);
 
+// Deliberately a closed enum, not an open string: the gateway owns a small,
+// versioned exposure vocabulary. Clients get a stable OpenAPI contract and
+// v2 grouping stays type-safe. Adding a type is a contract change (new enum
+// value + gateway deploy), not a silent upstream passthrough.
 public enum ExposureType
 {
     BurnPit = 1,

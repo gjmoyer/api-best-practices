@@ -30,6 +30,13 @@ public static class UpstreamMapper
         {
             foreach (var exposure in period.Exposures)
             {
+                // Fail the whole response (502 upstream_contract_violation) on an
+                // unknown code rather than drop, coerce, or guess: dropping an
+                // exposure would corrupt ExposureCount/LastExposureDate, and a
+                // guessed type would mislead clients. This favours correctness
+                // over availability — one bad upstream code makes that person
+                // unavailable (and never serves stale data) until upstream is
+                // fixed and this gateway learns the new code. Trade-off accepted.
                 if (!Enum.IsDefined(typeof(ExposureType), exposure.TypeCode))
                 {
                     throw new UpstreamContractException(

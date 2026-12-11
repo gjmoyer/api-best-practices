@@ -422,7 +422,12 @@ correlation ID. See [ADR 0002](docs/adr/0002-fail-closed-audit.md).
 - Stale data is never served silently. If no cached copy exists, the request fails with
   502/503.
 - Schema drift or missing required fields return **502**; stale data is not served for an
-  invalid upstream response.
+  invalid upstream response. Exposure `type` (and `confidence`) are deliberately closed
+  enums in the OpenAPI contract, not open string codes: adding a value is a versioned
+  contract change. An unknown upstream code therefore fails that person's whole
+  response with 502 rather than being dropped or guessed, because dropping or
+  inventing an exposure would corrupt counts, dates, and grouping. That trades
+  availability for correctness until upstream and the gateway are updated together.
 - Authorization is checked before cache access, so cached records are never served to a
   non-entitled caller.
 - Resilience on the upstream GET leg: 2.5 second total timeout, 1 second attempt timeout,
@@ -609,6 +614,7 @@ This is a showcase, not a certified production deployment. Stated plainly:
 | Idempotency retention | 24h TTL; expired rows are deleted opportunistically on key reuse | periodic retention/cleanup job |
 | Network | loopback-only Compose ports | private endpoints/firewall for SQL; secrets via Key Vault |
 | Allowed hosts | Compose hostnames only (`localhost`, `127.0.0.1`, `gateway`, `upstream`) | set `AllowedHosts` to the deployed ACA FQDN |
+| Identity issuer | Compose Keycloak over `http://`; `Development` sets `RequireHttpsMetadata` to `false` and Compose overrides the authority | set HTTPS `Authority` and `MetadataAddress`, and keep `RequireHttpsMetadata` at `true` |
 | Deployment | Compose | ACA Bicep + ACA job for migrations/seed (optional Phase 4) |
 | Telemetry | structured logs + trace context | OpenTelemetry exporter/APM integration |
 | Secrets | gitignored `.env` | Key Vault/managed identity; no secrets in repo |
