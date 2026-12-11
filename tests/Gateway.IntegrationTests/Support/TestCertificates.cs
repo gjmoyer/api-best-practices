@@ -12,6 +12,7 @@ public sealed class TestCertificates : IDisposable
     public X509Certificate2 Ca { get; }
     public X509Certificate2 Server { get; }
     public X509Certificate2 Client { get; }
+    public X509Certificate2 ImpostorClient { get; }
     public string CaCertPath { get; }
     public string ClientCertPath { get; }
     public string ClientKeyPath { get; }
@@ -33,13 +34,17 @@ public sealed class TestCertificates : IDisposable
         Ca = caRequest.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(2));
         Server = CreateLeaf("CN=localhost", Ca, serverCertificate: true);
         Client = CreateLeaf("CN=gateway", Ca, serverCertificate: false);
+        ImpostorClient = CreateLeaf("CN=impostor", Ca, serverCertificate: false);
 
         File.WriteAllText(CaCertPath, Ca.ExportCertificatePem());
         File.WriteAllText(ClientCertPath, Client.ExportCertificatePem());
         File.WriteAllText(ClientKeyPath, Client.GetRSAPrivateKey()!.ExportPkcs8PrivateKeyPem());
     }
 
-    public HttpClient CreateDirectClient(bool includeClientCertificate)
+    public HttpClient CreateDirectClient(bool includeClientCertificate) =>
+        CreateDirectClient(includeClientCertificate ? Client : null);
+
+    public HttpClient CreateDirectClient(X509Certificate2? clientCertificate)
     {
         var handler = new HttpClientHandler
         {
@@ -47,15 +52,19 @@ public sealed class TestCertificates : IDisposable
                 ValidateServer(certificate, Ca, errors)
         };
 
-        if (includeClientCertificate)
+        if (clientCertificate is not null)
         {
-            handler.ClientCertificates.Add(Client);
+            handler.ClientCertificates.Add(clientCertificate);
         }
 
         return new HttpClient(handler);
     }
 
-    public static bool ValidateClient(X509Certificate2? certificate, X509Certificate2 ca)
+    public static bool ValidateClient(
+        X509Certificate2? certificate,
+        X509Certificate2 ca,
+        string allowedSubject = "gateway",
+        string? allowedThumbprint = null)
     {
         if (certificate is null)
         {
@@ -67,7 +76,19 @@ public sealed class TestCertificates : IDisposable
         chain.ChainPolicy.CustomTrustStore.Add(ca);
         chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
         chain.ChainPolicy.ApplicationPolicy.Add(new Oid("1.3.6.1.5.5.7.3.2"));
-        return chain.Build(certificate);
+        if (!chain.Build(certificate))
+        {
+            return false;
+        }
+
+        var simpleName = certificate.GetNameInfo(X509NameType.SimpleName, forIssuer: false);
+        if (!string.Equals(simpleName, allowedSubject, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        return string.IsNullOrWhiteSpace(allowedThumbprint) ||
+               string.Equals(certificate.Thumbprint, allowedThumbprint, StringComparison.OrdinalIgnoreCase);
     }
 
     public static bool ValidateServer(X509Certificate? certificate, X509Certificate2 ca, SslPolicyErrors errors)
@@ -90,6 +111,7 @@ public sealed class TestCertificates : IDisposable
         Ca.Dispose();
         Server.Dispose();
         Client.Dispose();
+        ImpostorClient.Dispose();
 
         if (Directory.Exists(_directory))
         {

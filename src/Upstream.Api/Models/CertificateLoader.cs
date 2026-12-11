@@ -37,7 +37,11 @@ public static class UpstreamCertificateLoader
         return X509Certificate2.CreateFromPem(File.ReadAllText(certificatePath));
     }
 
-    public static bool ValidateClientCertificate(X509Certificate2? certificate, X509Certificate2 caCertificate)
+    public static bool ValidateClientCertificate(
+        X509Certificate2? certificate,
+        X509Certificate2 caCertificate,
+        string allowedSubject,
+        string? allowedThumbprint)
     {
         if (certificate is null)
         {
@@ -50,6 +54,23 @@ public static class UpstreamCertificateLoader
         chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
         chain.ChainPolicy.ApplicationPolicy.Add(new Oid("1.3.6.1.5.5.7.3.2"));
 
-        return chain.Build(certificate);
+        if (!chain.Build(certificate))
+        {
+            return false;
+        }
+
+        var simpleName = certificate.GetNameInfo(X509NameType.SimpleName, forIssuer: false);
+        if (!string.Equals(simpleName, allowedSubject, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(allowedThumbprint) &&
+            !string.Equals(certificate.Thumbprint, allowedThumbprint, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return true;
     }
 }

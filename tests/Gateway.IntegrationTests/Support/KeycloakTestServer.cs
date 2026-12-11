@@ -11,9 +11,11 @@ public sealed class KeycloakTestServer : IAsyncDisposable
 {
     public const string ReaderClientId = "records-reader";
     public const string LimitedClientId = "records-reader-limited";
+    public const string WriterClientId = "records-writer";
     public const string NoScopeClientId = "records-no-scope";
     public const string ReaderSecret = "test-reader-secret";
     public const string LimitedSecret = "test-limited-secret";
+    public const string WriterSecret = "test-writer-secret";
     public const string NoScopeSecret = "test-no-scope-secret";
     public const string Realm = "api-showcase";
 
@@ -66,6 +68,7 @@ public sealed class KeycloakTestServer : IAsyncDisposable
         {
             ReaderClientId => ReaderSecret,
             LimitedClientId => LimitedSecret,
+            WriterClientId => WriterSecret,
             NoScopeClientId => NoScopeSecret,
             _ => throw new ArgumentOutOfRangeException(nameof(clientId), clientId, "Unknown test client.")
         };
@@ -113,6 +116,7 @@ public sealed class KeycloakTestServer : IAsyncDisposable
         json = json
             .Replace("${RECORDS_READER_SECRET}", ReaderSecret, StringComparison.Ordinal)
             .Replace("${RECORDS_READER_LIMITED_SECRET}", LimitedSecret, StringComparison.Ordinal)
+            .Replace("${RECORDS_WRITER_SECRET}", WriterSecret, StringComparison.Ordinal)
             .Replace("${RECORDS_NO_SCOPE_SECRET}", NoScopeSecret, StringComparison.Ordinal);
 
         var directory = Path.Combine(Path.GetTempPath(), $"gateway-test-realm-{Guid.NewGuid():N}");

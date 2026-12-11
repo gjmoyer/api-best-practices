@@ -5,14 +5,17 @@ namespace Gateway.Api.Auth;
 public static class ScopeClaims
 {
     public const string RecordsRead = "records:read";
+    public const string CorrectionsWrite = "corrections:write";
     public const string RecordsReadPolicy = "records:read";
+    public const string CorrectionsWritePolicy = "corrections:write";
 
     private static readonly string[] ScopeClaimTypes = ["gateway_scopes", "scope", "scp", "roles"];
 
     public static bool HasRecordsRead(ClaimsPrincipal principal) =>
-        GetValues(principal).Any(value =>
-            string.Equals(value, RecordsRead, StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(value, "Records.Read", StringComparison.OrdinalIgnoreCase));
+        HasScope(principal, RecordsRead, "Records.Read");
+
+    public static bool HasCorrectionsWrite(ClaimsPrincipal principal) =>
+        HasScope(principal, CorrectionsWrite, "Corrections.Write");
 
     public static string? GetClientId(ClaimsPrincipal principal)
     {
@@ -27,6 +30,10 @@ public static class ScopeClaims
 
         return null;
     }
+
+    private static bool HasScope(ClaimsPrincipal principal, params string[] acceptedValues) =>
+        GetValues(principal).Any(value =>
+            acceptedValues.Any(accepted => string.Equals(value, accepted, StringComparison.OrdinalIgnoreCase)));
 
     private static IEnumerable<string> GetValues(ClaimsPrincipal principal) =>
         principal.Claims

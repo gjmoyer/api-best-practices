@@ -58,7 +58,7 @@ public sealed class TestUpstream : IAsyncDisposable
                     https.ServerCertificate = certificates.Server;
                     https.ClientCertificateMode = ClientCertificateMode.RequireCertificate;
                     https.ClientCertificateValidation = (certificate, _, _) =>
-                        TestCertificates.ValidateClient(certificate, certificates.Ca);
+                        TestCertificates.ValidateClient(certificate, certificates.Ca, "gateway");
                 });
             });
         });
@@ -66,7 +66,9 @@ public sealed class TestUpstream : IAsyncDisposable
         var app = builder.Build();
         var upstream = new TestUpstream(app, records, string.Empty);
 
-        app.MapGet("/health/live", () => Results.Ok(new { status = "ok" }));
+        app.MapGet("/health/live", () => upstream.Scenario == UpstreamScenario.Error
+            ? Results.StatusCode(StatusCodes.Status503ServiceUnavailable)
+            : Results.Ok(new { status = "ok" }));
 
         app.MapGet("/internal/records/{recordId}", async (string recordId, CancellationToken cancellationToken) =>
         {

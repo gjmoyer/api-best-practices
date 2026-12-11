@@ -4,10 +4,18 @@ services:
       context: .
       dockerfile: src/Gateway.Api/Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Authentication__Authority: http://keycloak:8080/realms/api-showcase
+      Authentication__MetadataAddress: http://keycloak:8080/realms/api-showcase/.well-known/openid-configuration
+      Upstream__BaseUrl: https://upstream:8443
+      Upstream__ClientCertificatePath: /certs/gateway.crt
+      Upstream__ClientKeyPath: /certs/gateway.key
+      Upstream__CaCertificatePath: /certs/ca.crt
+      Store__ConnectionString: "Data Source=/data/gateway.db"
+      Store__SeedPath: /seed/upstream-persons.json
     ports:
-      - "8090:8080"
+      - "127.0.0.1:8090:8080"
     volumes:
       - gateway-data:/data
       - ./certs:/certs:ro
@@ -42,7 +50,7 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
     ports:
-      - "8081:8080"
+      - "127.0.0.1:8081:8080"
     volumes:
       - ./.generated/realm.json:/opt/keycloak/data/import/realm.json:ro
 

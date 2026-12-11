@@ -14,11 +14,11 @@ public sealed class UpstreamHealthCheck(IUpstreamHealthProbe probe) : IHealthChe
         {
             return await probe.IsHealthyAsync(cancellationToken)
                 ? HealthCheckResult.Healthy("Upstream is reachable over mTLS.")
-                : HealthCheckResult.Unhealthy("Upstream health probe failed.");
+                : HealthCheckResult.Degraded("Upstream is unavailable; stale cache remains available.");
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            return HealthCheckResult.Unhealthy("Upstream health probe failed.");
+            return HealthCheckResult.Degraded("Upstream is unavailable; stale cache remains available.");
         }
     }
 }

@@ -31,14 +31,15 @@ public static partial class PersonEndpoints
         MapExposuresV2(v2);
         MapSearch(v1, "v1", "SearchPersonsV1");
         MapSearch(v2, "v2", "SearchPersonsV2");
-        MapCorrections(v1, "v1", "CreateCorrectionV1");
-        MapCorrections(v2, "v2", "CreateCorrectionV2");
+        MapCorrections(v1, "v1", "CreateCorrectionV1", "GetCorrectionV1");
+        MapCorrections(v2, "v2", "CreateCorrectionV2", "GetCorrectionV2");
     }
 
     private static void MapSummary(RouteGroupBuilder group, string version, string operationName)
     {
         group.MapGet("/persons/{personId}", GetSummaryAsync)
             .WithName(operationName)
+            .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
             .WithSummary("Get a person summary")
             .WithDescription($"Returns the gateway-mapped person summary for API {version}.")
             .Produces<PersonSummaryResponse>()
@@ -55,6 +56,7 @@ public static partial class PersonEndpoints
     {
         group.MapGet("/persons/{personId}/exposures", GetExposuresV1Async)
             .WithName("GetPersonExposuresV1")
+            .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
             .WithSummary("Get a person's exposures")
             .WithDescription("Returns a flat exposure list.")
             .Produces<ExposureListResponse>()
@@ -70,6 +72,7 @@ public static partial class PersonEndpoints
     {
         group.MapGet("/persons/{personId}/exposures", GetExposuresV2Async)
             .WithName("GetPersonExposuresV2")
+            .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
             .WithSummary("Get a person's exposures, grouped by type")
             .WithDescription("v2 breaking change: exposures are grouped by type.")
             .Produces<ExposureGroupsResponse>()
@@ -85,6 +88,7 @@ public static partial class PersonEndpoints
     {
         group.MapGet("/persons", SearchAsync)
             .WithName(operationName)
+            .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
             .WithSummary("Search persons by name fragment")
             .WithDescription($"Search is entitlement-filtered before pagination for API {version}.")
             .Produces<SearchResponse>()
@@ -96,14 +100,20 @@ public static partial class PersonEndpoints
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
     }
 
-    private static void MapCorrections(RouteGroupBuilder group, string version, string operationName)
+    private static void MapCorrections(
+        RouteGroupBuilder group,
+        string version,
+        string createOperationName,
+        string getOperationName)
     {
         group.MapPost("/persons/{personId}/correction-requests", CreateCorrectionAsync)
-            .WithName(operationName)
+            .WithName(createOperationName)
+            .RequireAuthorization(ScopeClaims.CorrectionsWritePolicy)
             .WithSummary("Submit a correction request")
             .WithDescription(
                 $"Stores a correction request locally for API {version}. It is never written through to the upstream. " +
-                "Requires an Idempotency-Key header; replaying the same key returns the original response.")
+                "Requires an Idempotency-Key header; replaying the same key returns the original response. " +
+                "Returns 201 with a Location header for the correction resource.")
             .Accepts<CorrectionRequest>("application/json")
             .Produces<CorrectionResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
@@ -113,6 +123,17 @@ public static partial class PersonEndpoints
             .ProducesProblem(StatusCodes.Status409Conflict)
             .ProducesProblem(StatusCodes.Status429TooManyRequests)
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
+
+        group.MapGet("/correction-requests/{requestId}", GetCorrectionAsync)
+            .WithName(getOperationName)
+            .RequireAuthorization(ScopeClaims.CorrectionsWritePolicy)
+            .WithSummary("Get a correction request")
+            .WithDescription($"Returns the local correction-request status for API {version}. Only the submitting client may read it.")
+            .Produces<CorrectionStatusResponse>()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
     }
 
     private static async Task<IResult> GetSummaryAsync(
@@ -329,11 +350,37 @@ public static partial class PersonEndpoints
             httpContext.Response.Headers["Idempotency-Replayed"] = "true";
         }
 
+        var version = httpContext.Request.Path.Value?
+            .Split('/', StringSplitOptions.RemoveEmptyEntries)
+            .FirstOrDefault() ?? "v1";
+        httpContext.Response.Headers.Location = $"/{version}/correction-requests/{result.RequestId}";
+
         return Results.Content(
             result.ResponseJson,
             "application/json",
             Encoding.UTF8,
             StatusCodes.Status201Created);
+    }
+
+    private static async Task<IResult> GetCorrectionAsync(
+        HttpContext httpContext,
+        string requestId,
+        ICorrectionReader correctionReader,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetClientId(httpContext, out var clientId))
+        {
+            return ClientIdMissingProblem();
+        }
+
+        var correction = await correctionReader.GetAsync(requestId, clientId, cancellationToken);
+        return correction is null
+            ? CorrectionNotFoundProblem()
+            : Results.Ok(new CorrectionStatusResponse(
+                correction.RequestId,
+                correction.ConsumerPersonId,
+                correction.Status,
+                correction.CreatedAt));
     }
 
     private static void SetStaleHeaders(HttpContext httpContext, PersonReadResult result)
@@ -373,6 +420,13 @@ public static partial class PersonEndpoints
             title: "Not Found",
             detail: "The requested person was not found.",
             extensions: new Dictionary<string, object?> { ["code"] = "person_not_found" });
+
+    private static ProblemHttpResult CorrectionNotFoundProblem() =>
+        TypedResults.Problem(
+            statusCode: StatusCodes.Status404NotFound,
+            title: "Not Found",
+            detail: "The requested correction request was not found.",
+            extensions: new Dictionary<string, object?> { ["code"] = "correction_not_found" });
 
     [GeneratedRegex("^[A-Za-z0-9._:-]{1,128}$", RegexOptions.CultureInvariant)]
     private static partial Regex IdempotencyKeyPattern();

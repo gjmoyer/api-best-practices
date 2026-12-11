@@ -42,6 +42,23 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    public async Task SensitiveResponses_SetNoStoreCacheHeaders()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var person = await client.GetAsync("/v1/persons/PER-000001");
+        using var exposures = await client.GetAsync("/v2/persons/PER-000001/exposures");
+        using var search = await client.GetAsync("/v1/persons?query=Marcus&page=1&pageSize=5");
+
+        foreach (var response in new[] { person, exposures, search })
+        {
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Assert.IsTrue(response.Headers.CacheControl?.NoStore == true);
+        }
+    }
+
+    [TestMethod]
     public async Task MissingToken_Returns401ProblemDetails()
     {
         using var factory = CreateFactory();
@@ -83,6 +100,24 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    public async Task Search_ReturnsEntitledResults_AndAuditsEachReturnedRecord()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.GetAsync("/v1/persons?query=Marcus&page=1&pageSize=5");
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        var body = await response.Content.ReadFromJsonAsync<SearchResponse>(JsonOptions);
+        Assert.IsNotNull(body);
+        Assert.IsTrue(body.Items.Count > 0);
+        Assert.IsTrue(body.Items.All(item => int.Parse(item.PersonId[4..], System.Globalization.CultureInfo.InvariantCulture) <= 150));
+
+        var audit = await factory.QueryAuditAsync("success");
+        Assert.IsTrue(audit.Count >= body.Items.Count);
+    }
+
+    [TestMethod]
     public async Task Exposures_V2GroupsByType_WhileV1IsFlat()
     {
         using var factory = CreateFactory();
@@ -105,7 +140,7 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     public async Task CorrectionRequest_IsIdempotent_AndConflictsOnDifferentBody()
     {
         using var factory = CreateFactory();
-        using var client = await CreateAuthorizedClientAsync(factory);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
         var key = $"test-{Guid.NewGuid():N}";
 
         using var first = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "The record has an incorrect location.");
@@ -130,7 +165,7 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     public async Task CorrectionRequest_RequiresIdempotencyKey()
     {
         using var factory = CreateFactory();
-        using var client = await CreateAuthorizedClientAsync(factory);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
 
         using var response = await client.PostAsync(
             "/v1/persons/PER-000001/correction-requests",
@@ -143,21 +178,88 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
-    public async Task CorrectionRequest_OnNonEntitledPerson_CreatesNothing_AndAuditsNotFound()
+    public async Task ReadScope_CannotCreateCorrections()
     {
         using var factory = CreateFactory();
-        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.LimitedClientId);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.ReaderClientId);
 
         using var response = await PostCorrectionAsync(
             client,
-            "/v1/persons/PER-000100/correction-requests",
+            "/v1/persons/PER-000001/correction-requests",
+            $"read-only-{Guid.NewGuid():N}",
+            "The record has an incorrect location.");
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
+        var audit = await factory.QueryAuditAsync("denied");
+        Assert.IsTrue(audit.Any(row => row.ClientId == KeycloakTestServer.ReaderClientId));
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_OnNonEntitledPerson_CreatesNothing_AndAuditsNotFound()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+
+        using var response = await PostCorrectionAsync(
+            client,
+            "/v1/persons/PER-000160/correction-requests",
             $"nonentitled-{Guid.NewGuid():N}",
             "The record has an incorrect location.");
 
         Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
         var audit = await factory.QueryAuditAsync("not_found");
-        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000100"));
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000160"));
+    }
+
+    [TestMethod]
+    public async Task SameIdempotencyKey_ForDifferentPeople_CreatesBothRequests()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        var key = $"person-scope-{Guid.NewGuid():N}";
+        const string reason = "The record has an incorrect location.";
+
+        using var first = await PostCorrectionAsync(
+            client, "/v1/persons/PER-000001/correction-requests", key, reason);
+        using var second = await PostCorrectionAsync(
+            client, "/v1/persons/PER-000002/correction-requests", key, reason);
+
+        Assert.AreEqual(HttpStatusCode.Created, first.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Created, second.StatusCode);
+        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        var secondBody = await second.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        Assert.AreNotEqual(firstBody?.RequestId, secondBody?.RequestId);
+        Assert.AreEqual(2L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task CorrectionCreation_ReturnsLocation_AndOwnerCanReadIt()
+    {
+        using var factory = CreateFactory();
+        using var writer = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+
+        using var created = await PostCorrectionAsync(
+            writer,
+            "/v1/persons/PER-000001/correction-requests",
+            $"location-{Guid.NewGuid():N}",
+            "The record has an incorrect location.");
+
+        Assert.AreEqual(HttpStatusCode.Created, created.StatusCode);
+        var location = created.Headers.Location?.ToString();
+        Assert.IsFalse(string.IsNullOrWhiteSpace(location));
+
+        using var fetched = await writer.GetAsync(location);
+        Assert.AreEqual(HttpStatusCode.OK, fetched.StatusCode);
+        var body = await fetched.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
+        Assert.IsNotNull(body);
+        Assert.AreEqual("submitted", body.Status);
+        Assert.AreEqual("PER-000001", body.PersonId);
+
+        using var reader = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.ReaderClientId);
+        using var forbidden = await reader.GetAsync(location);
+        Assert.AreEqual(HttpStatusCode.Forbidden, forbidden.StatusCode);
     }
 
     [TestMethod]
@@ -265,6 +367,44 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    public async Task WrongScopeRequests_AreRateLimitedBeforeAuditFlooding()
+    {
+        using var factory = CreateFactory(rateLimit: 2);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.NoScopeClientId);
+
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 5; i++)
+        {
+            using var response = await client.GetAsync("/v1/persons/PER-000001");
+            statuses.Add(response.StatusCode);
+        }
+
+        Assert.IsTrue(statuses.Contains(HttpStatusCode.TooManyRequests));
+        Assert.AreEqual(2, statuses.Count(status => status == HttpStatusCode.Forbidden));
+        Assert.AreEqual(2, (await factory.QueryAuditAsync("denied")).Count);
+    }
+
+    [TestMethod]
+    public async Task UpstreamFailure_DegradesReadiness_ButStaleCacheStillServes()
+    {
+        using var factory = CreateFactory(freshSeconds: 0);
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var warm = await client.GetAsync("/v1/persons/PER-000001");
+        Assert.AreEqual(HttpStatusCode.OK, warm.StatusCode);
+
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Error;
+
+        using var ready = await client.GetAsync("/health/ready");
+        Assert.AreEqual(HttpStatusCode.OK, ready.StatusCode);
+        StringAssert.Contains(await ready.Content.ReadAsStringAsync(), "Degraded");
+
+        using var stale = await client.GetAsync("/v1/persons/PER-000001");
+        Assert.AreEqual(HttpStatusCode.OK, stale.StatusCode);
+        Assert.AreEqual("true", stale.Headers.GetValues("X-Data-Stale").Single());
+    }
+
+    [TestMethod]
     public async Task AuditFailure_OnSuccessfulRead_Returns503()
     {
         using var factory = CreateFactory();
@@ -294,7 +434,7 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     public async Task ConcurrentCorrectionRequests_WithSameKey_CreateOneRequest()
     {
         using var factory = CreateFactory();
-        using var client = await CreateAuthorizedClientAsync(factory);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
         var key = $"concurrent-{Guid.NewGuid():N}";
         const string reason = "The record has an incorrect location.";
 
@@ -333,6 +473,24 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    public async Task Upstream_RejectsCertificateWithUnpinnedIdentity()
+    {
+        var baseUrl = IntegrationEnvironment.Upstream.BaseUrl;
+        using var impostor = IntegrationEnvironment.Certificates.CreateDirectClient(
+            IntegrationEnvironment.Certificates.ImpostorClient);
+
+        try
+        {
+            using var response = await impostor.GetAsync($"{baseUrl}/health/live");
+            Assert.AreNotEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+        catch (HttpRequestException)
+        {
+            // TLS handshake rejection is the expected outcome.
+        }
+    }
+
+    [TestMethod]
     public async Task PersonResponse_ValidatesAgainstOpenApiSchema()
     {
         using var factory = CreateFactory();
@@ -364,6 +522,24 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadAsStringAsync();
         StringAssert.Contains(body, "Healthy");
+    }
+
+    [TestMethod]
+    public async Task ProductionEnvironment_HidesDocsAndHealthDetails()
+    {
+        using var factory = CreateFactory(environment: "Production");
+        using var client = factory.CreateClient();
+
+        using var openApi = await client.GetAsync("/openapi/v1.json");
+        using var scalar = await client.GetAsync("/scalar");
+        using var ready = await client.GetAsync("/health/ready");
+
+        Assert.AreEqual(HttpStatusCode.NotFound, openApi.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, scalar.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, ready.StatusCode);
+        var body = await ready.Content.ReadAsStringAsync();
+        StringAssert.Contains(body, "Healthy");
+        Assert.IsFalse(body.Contains("checks", StringComparison.OrdinalIgnoreCase));
     }
 
     [TestMethod]

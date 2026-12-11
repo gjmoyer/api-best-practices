@@ -29,7 +29,11 @@ builder.WebHost.ConfigureKestrel(options =>
             https.ServerCertificate = serverCertificate;
             https.ClientCertificateMode = ClientCertificateMode.RequireCertificate;
             https.ClientCertificateValidation = (certificate, _, _) =>
-                UpstreamCertificateLoader.ValidateClientCertificate(certificate, caCertificate);
+                UpstreamCertificateLoader.ValidateClientCertificate(
+                    certificate,
+                    caCertificate,
+                    tls.AllowedClientSubject,
+                    tls.AllowedClientCertificateThumbprint);
         });
     });
 });
@@ -85,4 +89,6 @@ public sealed class TlsOptions
     public required string ServerCertificatePath { get; init; }
     public required string ServerKeyPath { get; init; }
     public required string CaCertificatePath { get; init; }
+    public string AllowedClientSubject { get; init; } = "gateway";
+    public string? AllowedClientCertificateThumbprint { get; init; }
 }

@@ -27,7 +27,8 @@
       "redirectUris": [],
       "webOrigins": [],
       "defaultClientScopes": [
-        "gateway-scopes"
+        "gateway-audience",
+        "gateway-records"
       ],
       "optionalClientScopes": []
     },
@@ -47,13 +48,35 @@
       "redirectUris": [],
       "webOrigins": [],
       "defaultClientScopes": [
-        "gateway-scopes"
+        "gateway-audience",
+        "gateway-records"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "records-writer",
+      "name": "Correction writer",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${RECORDS_WRITER_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [],
+      "webOrigins": [],
+      "defaultClientScopes": [
+        "gateway-audience",
+        "gateway-corrections"
       ],
       "optionalClientScopes": []
     },
     {
       "clientId": "records-no-scope",
-      "name": "Records client without records scope",
+      "name": "Client without records or correction scope",
       "enabled": true,
       "protocol": "openid-connect",
       "publicClient": false,
@@ -66,8 +89,21 @@
       "fullScopeAllowed": true,
       "redirectUris": [],
       "webOrigins": [],
-      "defaultClientScopes": [],
-      "optionalClientScopes": [],
+      "defaultClientScopes": [
+        "gateway-audience"
+      ],
+      "optionalClientScopes": []
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "gateway-audience",
+      "description": "Gateway API audience",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
       "protocolMappers": [
         {
           "name": "gateway-audience",
@@ -82,12 +118,10 @@
           }
         }
       ]
-    }
-  ],
-  "clientScopes": [
+    },
     {
-      "name": "gateway-scopes",
-      "description": "Gateway consumer API scopes and audience",
+      "name": "gateway-records",
+      "description": "Read access to consumer records",
       "protocol": "openid-connect",
       "attributes": {
         "include.in.token.scope": "true",
@@ -95,7 +129,7 @@
       },
       "protocolMappers": [
         {
-          "name": "gateway-records-read",
+          "name": "gateway-records-claim",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-hardcoded-claim-mapper",
           "consentRequired": false,
@@ -108,16 +142,30 @@
             "userinfo.token.claim": "false",
             "introspection.token.claim": "true"
           }
-        },
+        }
+      ]
+    },
+    {
+      "name": "gateway-corrections",
+      "description": "Write access to correction requests",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
         {
-          "name": "gateway-audience",
+          "name": "gateway-corrections-claim",
           "protocol": "openid-connect",
-          "protocolMapper": "oidc-audience-mapper",
+          "protocolMapper": "oidc-hardcoded-claim-mapper",
           "consentRequired": false,
           "config": {
-            "included.custom.audience": "api-showcase-gateway",
+            "claim.name": "gateway_scopes",
+            "claim.value": "corrections:write",
+            "jsonType.label": "String",
             "access.token.claim": "true",
             "id.token.claim": "false",
+            "userinfo.token.claim": "false",
             "introspection.token.claim": "true"
           }
         }

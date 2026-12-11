@@ -22,6 +22,7 @@ expect() {
 }
 
 READER="$(./scripts/get-token.sh records-reader)"
+WRITER="$(./scripts/get-token.sh records-writer)"
 LIMITED="$(./scripts/get-token.sh records-reader-limited)"
 NOSCOPE="$(./scripts/get-token.sh records-no-scope)"
 
@@ -38,17 +39,20 @@ KEY="smoke-$(date +%s)-$RANDOM"
 BODY='{"reason":"The exposure location on this record is incorrect."}'
 
 CREATED="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
-  -H "Authorization: Bearer $READER" -H "Idempotency-Key: $KEY" \
+  -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
+  -H 'Content-Type: application/json' -d "$BODY")"
+expect "read scope cannot write" 403 "$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
+  -H "Authorization: Bearer $READER" -H "Idempotency-Key: read-only-smoke-$KEY" \
   -H 'Content-Type: application/json' -d "$BODY")"
 expect "correction created" 201 "$CREATED"
 
 REPLAYED="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
-  -H "Authorization: Bearer $READER" -H "Idempotency-Key: $KEY" \
+  -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
   -H 'Content-Type: application/json' -d "$BODY")"
 expect "correction replay" 201 "$REPLAYED"
 
 CONFLICT="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
-  -H "Authorization: Bearer $READER" -H "Idempotency-Key: $KEY" \
+  -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
   -H 'Content-Type: application/json' -d '{"reason":"A different reason entirely."}')"
 expect "idempotency conflict" 409 "$CONFLICT"
 

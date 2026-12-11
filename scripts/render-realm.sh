@@ -14,7 +14,7 @@ set -a
 source .env
 set +a
 
-for name in RECORDS_READER_SECRET RECORDS_READER_LIMITED_SECRET RECORDS_NO_SCOPE_SECRET; do
+for name in RECORDS_READER_SECRET RECORDS_READER_LIMITED_SECRET RECORDS_WRITER_SECRET RECORDS_NO_SCOPE_SECRET; do
   if [[ -z "${!name:-}" ]]; then
     echo "$name is empty in .env." >&2
     exit 1
@@ -25,6 +25,7 @@ mkdir -p .generated
 sed \
   -e "s|\${RECORDS_READER_SECRET}|${RECORDS_READER_SECRET}|g" \
   -e "s|\${RECORDS_READER_LIMITED_SECRET}|${RECORDS_READER_LIMITED_SECRET}|g" \
+  -e "s|\${RECORDS_WRITER_SECRET}|${RECORDS_WRITER_SECRET}|g" \
   -e "s|\${RECORDS_NO_SCOPE_SECRET}|${RECORDS_NO_SCOPE_SECRET}|g" \
   deploy/keycloak/realm.template.json > .generated/realm.json
 

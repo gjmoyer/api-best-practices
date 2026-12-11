@@ -19,6 +19,7 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
     private readonly KeycloakTestServer _keycloak;
     private readonly int _rateLimit;
     private readonly int _freshSeconds;
+    private readonly string _environment;
     private readonly TimeProvider _timeProvider;
 
     public GatewayTestFactory(
@@ -27,13 +28,15 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
         KeycloakTestServer keycloak,
         int rateLimit = 1000,
         int freshSeconds = 60,
-        TimeProvider? timeProvider = null)
+        TimeProvider? timeProvider = null,
+        string environment = "Testing")
     {
         _upstream = upstream;
         _certificates = certificates;
         _keycloak = keycloak;
         _rateLimit = rateLimit;
         _freshSeconds = freshSeconds;
+        _environment = environment;
         _timeProvider = timeProvider ?? TimeProvider.System;
         _databasePath = Path.Combine(Path.GetTempPath(), $"gateway-integration-{Guid.NewGuid():N}.db");
         FakeTime = timeProvider as FakeTimeProvider;
@@ -44,7 +47,7 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseEnvironment("Testing");
+        builder.UseEnvironment(_environment);
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             var seedPath = Path.Combine(AppContext.BaseDirectory, "seed", "upstream-persons.json");
@@ -55,6 +58,7 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
                 ["Store:SeedPath"] = seedPath,
                 ["Store:EntitlementCounts:records-reader"] = "150",
                 ["Store:EntitlementCounts:records-reader-limited"] = "50",
+                ["Store:EntitlementCounts:records-writer"] = "150",
                 ["Upstream:BaseUrl"] = _upstream.BaseUrl,
                 ["Upstream:ClientCertificatePath"] = _certificates.ClientCertPath,
                 ["Upstream:ClientKeyPath"] = _certificates.ClientKeyPath,

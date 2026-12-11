@@ -68,12 +68,17 @@ public sealed class PersonQueryService(
         }
 
         var upstreamRecords = await upstream.SearchAsync(query, cancellationToken);
+        var upstreamIds = upstreamRecords
+            .Select(record => record.RecordId)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        var consumerIds = await directory.GetConsumerIdsAsync(upstreamIds, cancellationToken);
         var summaries = new List<PersonSummary>(upstreamRecords.Count);
 
         foreach (var record in upstreamRecords)
         {
-            var consumerPersonId = await directory.GetConsumerIdAsync(record.RecordId, cancellationToken);
-            if (consumerPersonId is null || !entitledIds.Contains(consumerPersonId))
+            if (!consumerIds.TryGetValue(record.RecordId, out var consumerPersonId) ||
+                !entitledIds.Contains(consumerPersonId))
             {
                 continue;
             }

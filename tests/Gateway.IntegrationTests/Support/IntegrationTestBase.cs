@@ -10,9 +10,10 @@ public abstract class IntegrationTestBase
     protected static GatewayTestFactory CreateFactory(
         int rateLimit = 1000,
         int freshSeconds = 60,
-        TimeProvider? timeProvider = null) =>
+        TimeProvider? timeProvider = null,
+        string environment = "Testing") =>
         new(IntegrationEnvironment.Upstream, IntegrationEnvironment.Certificates,
-            IntegrationEnvironment.Keycloak, rateLimit, freshSeconds, timeProvider);
+            IntegrationEnvironment.Keycloak, rateLimit, freshSeconds, timeProvider, environment);
 
     protected static async Task<HttpClient> CreateAuthorizedClientAsync(
         GatewayTestFactory factory,

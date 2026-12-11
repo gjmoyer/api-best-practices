@@ -1,3 +1,4 @@
+using System.Data;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
@@ -15,11 +16,9 @@ using Microsoft.Extensions.Options;
 
 namespace Gateway.Infrastructure.Persistence.Sqlite;
 
-public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IStoreInitializer, IStoreHealthCheck, IAuditWriter, ICorrectionWriter
+public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IStoreInitializer, IStoreHealthCheck, IAuditWriter, ICorrectionWriter, ICorrectionReader
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
-    private static readonly SemaphoreSlim CorrectionLock = new(1, 1);
-
     private readonly string _connectionString;
     private readonly string _seedPath;
     private readonly IReadOnlyDictionary<string, int> _entitlementCounts;
@@ -64,6 +63,37 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
         return await connection.QuerySingleOrDefaultAsync<string?>(
             "SELECT consumer_person_id FROM person_id_map WHERE upstream_person_id = @upstreamPersonId",
             new { upstreamPersonId });
+    }
+
+    public async Task<IReadOnlyDictionary<string, string>> GetConsumerIdsAsync(
+        IReadOnlyCollection<string> upstreamPersonIds,
+        CancellationToken cancellationToken)
+    {
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        var ids = upstreamPersonIds.Distinct(StringComparer.Ordinal).ToArray();
+        if (ids.Length == 0)
+        {
+            return result;
+        }
+
+        await using var connection = await OpenConnectionAsync(cancellationToken);
+        foreach (var batch in ids.Chunk(500))
+        {
+            var rows = await connection.QueryAsync<PersonIdPair>(
+                """
+                SELECT upstream_person_id AS UpstreamPersonId, consumer_person_id AS ConsumerPersonId
+                FROM person_id_map
+                WHERE upstream_person_id IN @Ids
+                """,
+                new { Ids = batch });
+
+            foreach (var row in rows)
+            {
+                result[row.UpstreamPersonId] = row.ConsumerPersonId;
+            }
+        }
+
+        return result;
     }
 
     public async Task<bool> IsEntitledAsync(string clientId, string consumerPersonId, CancellationToken cancellationToken)
@@ -287,11 +317,14 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
         CorrectionSubmission submission,
         CancellationToken cancellationToken)
     {
-        await CorrectionLock.WaitAsync(cancellationToken);
         try
         {
             await using var connection = await OpenConnectionAsync(cancellationToken);
-            await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+
+            // BEGIN IMMEDIATE serializes writers inside SQLite. The composite idempotency
+            // key plus a unique constraint is the real concurrency guard; it is a database
+            // constraint, not a process-local lock, so it survives a future Azure SQL provider.
+            await using var transaction = connection.BeginTransaction(IsolationLevel.Serializable, deferred: false);
             var now = _timeProvider.GetUtcNow();
             var nowText = now.ToString("O", CultureInfo.InvariantCulture);
             var expiresAt = now.AddHours(24).ToString("O", CultureInfo.InvariantCulture);
@@ -418,10 +451,34 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
             _logger.LogError(exception, "Correction request transaction failed.");
             throw new AuditUnavailableException("The correction request could not be persisted.", exception);
         }
-        finally
+    }
+
+    public async Task<CorrectionRecord?> GetAsync(
+        string requestId,
+        string clientId,
+        CancellationToken cancellationToken)
+    {
+        await using var connection = await OpenConnectionAsync(cancellationToken);
+        var row = await connection.QuerySingleOrDefaultAsync<CorrectionRow>(
+            """
+            SELECT id AS RequestId, consumer_person_id AS ConsumerPersonId, client_id AS ClientId,
+                   status AS Status, created_at AS CreatedAt
+            FROM correction_requests
+            WHERE id = @RequestId AND client_id = @ClientId
+            """,
+            new { RequestId = requestId, ClientId = clientId });
+
+        if (row is null)
         {
-            CorrectionLock.Release();
+            return null;
         }
+
+        return new CorrectionRecord(
+            row.RequestId,
+            row.ConsumerPersonId,
+            row.ClientId,
+            row.Status,
+            DateTimeOffset.Parse(row.CreatedAt, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind));
     }
 
     public async Task<IReadOnlyList<OutboxMessage>> GetPendingOutboxAsync(
@@ -552,6 +609,21 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
     private sealed record CorrectionResponse(string RequestId);
 
     private sealed record CorrectionOutboxPayload(string CorrectionRequestId, string PersonId, string ClientId);
+
+    private sealed class CorrectionRow
+    {
+        public required string RequestId { get; set; }
+        public required string ConsumerPersonId { get; set; }
+        public required string ClientId { get; set; }
+        public required string Status { get; set; }
+        public required string CreatedAt { get; set; }
+    }
+
+    private sealed class PersonIdPair
+    {
+        public required string UpstreamPersonId { get; set; }
+        public required string ConsumerPersonId { get; set; }
+    }
 
     private sealed class SeedFile
     {

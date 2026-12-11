@@ -210,9 +210,10 @@ Both versions unless noted.
 | GET | `/v{n}/persons/{personId}` | Person summary |
 | GET | `/v{n}/persons/{personId}/exposures` | Exposure list |
 | GET | `/v{n}/persons?query=&page=&pageSize=` | Search by name fragment, paginated |
-| POST | `/v{n}/persons/{personId}/correction-requests` | The one write |
+| POST | `/v{n}/persons/{personId}/correction-requests` | The one write; `corrections:write`, idempotency key, 201 + Location |
+| GET | `/v{n}/correction-requests/{requestId}` | Owner-only correction status; `corrections:write` |
 | GET | `/health/live` | Liveness, no dependencies |
-| GET | `/health/ready` | Readiness: audit store, upstream, IdP discovery |
+| GET | `/health/ready` | Readiness: audit store + IdP hard; upstream Degraded; details Development/Testing only |
 
 ### 6.2 Versioning
 
@@ -241,7 +242,9 @@ Request:
 - Replay with the same key and same body returns the original response, with `Idempotency-Replayed: true`; no second request row.
 - Same key with a different body → `409 Conflict`.
 - Same key while the original is still in progress → `409 Conflict` with `Retry-After`.
-- No correction read endpoint is required by the spec. The request ID and idempotent replay are the contract; this is documented.
+- Returns `201 Created` with `Location: /v{n}/correction-requests/{requestId}`. A GET on that
+  resource returns status to the submitting client only and requires `corrections:write`.
+  Idempotent replay returns the same Location and body.
 
 ### 6.4 Search
 
@@ -312,9 +315,10 @@ Status mapping:
 - Realm imported as code from `deploy/keycloak/realm.template.json`.
 - Dev-file store; no database.
 - Clients (confidential, service accounts, client credentials only):
-  - `records-reader` — scope `records:read`; entitled to subset A.
-  - `records-reader-limited` — scope `records:read`; entitled to subset B (smaller).
-  - `records-no-scope` — no `records:read`; proves 403.
+  - `records-reader` — scope `records:read`; entitled to subset A; read-only.
+  - `records-reader-limited` — scope `records:read`; entitled to subset B; read-only.
+  - `records-writer` — scope `corrections:write`; entitled to subset A; cannot read records.
+  - `records-no-scope` — neither scope; proves 403.
 - Client secrets are templated from environment variables by `scripts/render-realm.sh`; no secrets committed.
 - Keycloak admin dev credentials come from environment with clearly marked dev-only defaults.
 - Audience mapper ensures tokens are valid for the gateway API.
@@ -425,7 +429,7 @@ Audit fields: UTC timestamp, client ID, consumer person ID, endpoint, HTTP metho
 - **Denied access:** attempt to write the audit + outbox row. If it fails, still return `403`/`404`, emit a critical structured log/alert. An audit failure must never turn a denial into a success or a success into a silent one.
 - **Correction request:** correction row + audit row + outbox row + idempotency row commit in one transaction. Failure returns `503` and creates no correction.
 - **Relay failure:** separate concern. Requests proceed; outbox rows accumulate until the relay drains. Durability is synchronous; delivery is not.
-- **Readiness:** the audit store is a hard dependency and is checked by `/health/ready`. Relay health is observable via logs/outbox backlog but does not fail readiness.
+- **Readiness:** the audit store and IdP discovery are hard dependencies checked by `/health/ready`. Upstream failure is reported as Degraded so stale-cache serving remains reachable. Relay health is observable via logs/outbox backlog but does not fail readiness.
 
 ### 9.3 Relay
 
@@ -528,7 +532,10 @@ Expected gateway behavior:
 - Audit relay sink writes structured JSON lines for audit/correction events.
 - Health endpoints:
   - `/health/live` — process only.
-  - `/health/ready` — audit store (SQLite/Azure SQL), upstream via mTLS, IdP discovery. Relay backlog is observable but not a readiness dependency.
+  - `/health/ready` — audit store and IdP discovery are hard dependencies. Upstream failure
+    is reported as Degraded, not Unhealthy, so an instance can still serve marked stale data.
+    Relay backlog is observable but not a readiness dependency. Detailed check results are
+    Development/Testing only; Production exposes overall status only.
 - Graceful shutdown: stop accepting work, stop the relay, checkpoint SQLite WAL where applicable.
 
 ---
@@ -625,7 +632,7 @@ Use:
 - `scripts/smoke.sh`:
   - starts/uses the Compose stack;
   - waits for readiness;
-  - obtains real tokens from Keycloak for the three clients;
+  - obtains real tokens from Keycloak for the four clients;
   - exercises authorized/denied reads and a correction replay;
   - checks the upstream rejects plain HTTP/no client cert;
   - checks audit/outbox rows (via SQLite volume) or relay logs;
@@ -935,7 +942,7 @@ Where the specification leaves a choice open, pick the simpler option and record
 | Stale response signaling | `X-Data-Stale: true`, `X-Data-Age: <seconds>` |
 | Cache TTLs | 60s fresh, 15m stale (configurable) |
 | Audit relay sink | Structured JSON log sink |
-| Search audit granularity | One audit row per returned person |
+| Search audit granularity | One audit row per returned person; bulk consumer-ID lookup |
 | Synthetic data seeding | Shared deterministic fixture; gateway maps upstream IDs to gateway IDs |
 | Person ID format | `PER-000001` … `PER-000200` |
 | Entitlement subsets | `records-reader` broader; `records-reader-limited` smaller |
@@ -946,13 +953,13 @@ Where the specification leaves a choice open, pick the simpler option and record
 | Integration test identity | Testcontainers Keycloak with real client-credentials tokens |
 | Integration test upstream | Real Kestrel HTTPS stub requiring client cert; in-test certificates |
 | Contract validation | `Microsoft.OpenApi` + `JsonSchema.Net`, test-only |
-| ACA mTLS | Upstream sidecar to preserve end-to-end mTLS |
+| ACA mTLS | Upstream sidecar to preserve end-to-end mTLS; client identity pinned (CN=gateway, optional thumbprint) |
 | Client→gateway mTLS | Not included; JWT only |
-| Developer docs UI | Scalar optional, Development only; not a product UI |
+| Developer docs UI | Scalar/OpenAPI mapped only in Development/Testing; Production returns 404 |
 | Observability | Structured JSON logs + correlation + built-in Activity trace context; no OTel collector |
 | Local bootstrap | `./scripts/up.sh` wraps Compose because certs/realm are generated |
 | Azure SQL tests | Local tests use SQLite; Azure SQL path validated by deployment smoke/unit dialect tests |
-| No correction read endpoint | Request ID + idempotent replay are the contract |
+| Correction resource | 201 + `Location`; owner-only GET status endpoint |
 
 ---
 

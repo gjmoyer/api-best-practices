@@ -18,6 +18,9 @@ less obvious.
 - Isolate provider differences (identity, paging, locking, timestamps) in the
   infrastructure layer.
 - Keep the demo single-writer/single-replica. Document the scale-out path.
+- Correction idempotency is enforced by a unique composite key
+  (client + endpoint + person + key) inside a `BEGIN IMMEDIATE` transaction. There is no
+  process-local semaphore; the same constraint shape carries to Azure SQL.
 
 ## Consequences
 

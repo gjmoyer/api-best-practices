@@ -104,7 +104,10 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy(ScopeClaims.RecordsReadPolicy, policy =>
         policy.RequireAuthenticatedUser()
-            .RequireAssertion(context => ScopeClaims.HasRecordsRead(context.User)));
+            .RequireAssertion(context => ScopeClaims.HasRecordsRead(context.User)))
+    .AddPolicy(ScopeClaims.CorrectionsWritePolicy, policy =>
+        policy.RequireAuthenticatedUser()
+            .RequireAssertion(context => ScopeClaims.HasCorrectionsWrite(context.User)));
 
 builder.Services.AddOpenApi("v1", options => options.AddDocumentTransformer((document, _, _) =>
 {
@@ -201,9 +204,22 @@ app.UseStatusCodePages(async context =>
         }
     });
 });
+
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/v1") ||
+        context.Request.Path.StartsWithSegments("/v2"))
+    {
+        context.Response.Headers.CacheControl = "no-store";
+        context.Response.Headers.Pragma = "no-cache";
+    }
+
+    await next(context);
+});
+
 app.UseAuthentication();
-app.UseAuthorization();
 app.UseRateLimiter();
+app.UseAuthorization();
 
 app.MapGet("/health/live", () => Results.Ok(new { status = "ok" }))
     .AllowAnonymous();
@@ -214,19 +230,23 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
     ResponseWriter = HealthResponseWriter.WriteAsync
 }).AllowAnonymous();
 
-app.MapOpenApi("/openapi/{documentName}.json");
-app.MapScalarApiReference("/scalar");
+var developerDocsEnabled = app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing");
+if (developerDocsEnabled)
+{
+    app.MapOpenApi("/openapi/{documentName}.json");
+    app.MapScalarApiReference("/scalar");
+}
 
 var v1 = app.MapGroup("/v1")
     .WithGroupName("v1")
     .WithTags("Persons")
-    .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
+    .RequireAuthorization()
     .RequireRateLimiting("per-client");
 
 var v2 = app.MapGroup("/v2")
     .WithGroupName("v2")
     .WithTags("Persons")
-    .RequireAuthorization(ScopeClaims.RecordsReadPolicy)
+    .RequireAuthorization()
     .RequireRateLimiting("per-client");
 
 PersonEndpoints.Map(v1, v2);

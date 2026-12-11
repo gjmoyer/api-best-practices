@@ -19,9 +19,10 @@ set +a
 case "$CLIENT" in
   records-reader) SECRET="$RECORDS_READER_SECRET" ;;
   records-reader-limited) SECRET="$RECORDS_READER_LIMITED_SECRET" ;;
+  records-writer) SECRET="$RECORDS_WRITER_SECRET" ;;
   records-no-scope) SECRET="$RECORDS_NO_SCOPE_SECRET" ;;
   *)
-    echo "Unknown client '$CLIENT'. Use records-reader, records-reader-limited, or records-no-scope." >&2
+    echo "Unknown client '$CLIENT'. Use records-reader, records-reader-limited, records-writer, or records-no-scope." >&2
     exit 2
     ;;
 esac
