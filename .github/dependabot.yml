@@ -16,6 +16,9 @@ updates:
       - dependency-name: "JsonSchema.Net"
         versions:
           - ">=9.0.0"
+      - dependency-name: "Microsoft.OpenApi"
+        versions:
+          - ">=3.0.0"
       - dependency-name: "Microsoft.Data.Sqlite"
         update-types:
           - version-update:semver-major
