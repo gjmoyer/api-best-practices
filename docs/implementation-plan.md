@@ -2,7 +2,7 @@
 
 - **Status:** Plan for approval
 - **Date:** 2026-12-11
-- **Source specification:** `2026-12-11-api-showcase-spec.md` (authoritative)
+- **Source specification:** [`docs/specification.md`](specification.md) (authoritative)
 - **Stack:** .NET 10 LTS, C#, ASP.NET Core Minimal APIs
 - **Repository license:** Apache-2.0
 - **Local runtime:** Docker Compose (gateway, upstream, Keycloak)
@@ -959,7 +959,7 @@ Where the specification leaves a choice open, pick the simpler option and record
 | Observability | Structured JSON logs + correlation + built-in Activity trace context; no OTel collector |
 | Local bootstrap | `./scripts/up.sh` wraps Compose because certs/realm are generated |
 | Azure SQL tests | Local tests use SQLite; Azure SQL path validated by deployment smoke/unit dialect tests |
-| Correction resource | 201 + `Location`; owner-only GET status endpoint |
+| Correction resource | 201 returns full representation + `Location`; owner-only GET; read audited fail-closed |
 
 ---
 

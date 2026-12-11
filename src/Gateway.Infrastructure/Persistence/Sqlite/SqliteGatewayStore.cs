@@ -385,7 +385,9 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
             }
 
             var requestId = Guid.NewGuid().ToString("N");
-            var responseJson = JsonSerializer.Serialize(new CorrectionResponse(requestId), JsonOptions);
+            var responseJson = JsonSerializer.Serialize(
+                new CorrectionResponse(requestId, submission.ConsumerPersonId, "submitted", now),
+                JsonOptions);
             var auditEntry = CreateAuditEntry(submission, "created", 201);
 
             await connection.ExecuteAsync(
@@ -606,7 +608,11 @@ public sealed class SqliteGatewayStore : IPersonDirectory, IEntitlementStore, IS
         public required string ExpiresAt { get; set; }
     }
 
-    private sealed record CorrectionResponse(string RequestId);
+    private sealed record CorrectionResponse(
+        string RequestId,
+        string PersonId,
+        string Status,
+        DateTimeOffset CreatedAt);
 
     private sealed record CorrectionOutboxPayload(string CorrectionRequestId, string PersonId, string ClientId);
 

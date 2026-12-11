@@ -183,9 +183,21 @@ curl -i -X POST http://localhost:8090/v1/persons/PER-000001/correction-requests 
   -d "$BODY"
 ```
 
-The correction is stored locally. It is **never** written through to the upstream. The
-idempotency key is scoped to client + endpoint + **person** + key, so the same key used
-against a different person creates a distinct request rather than colliding.
+A successful `201` returns the full correction representation, not just an ID:
+
+```json
+{
+  "requestId": "0ee1dbc638284e7cb39a0ac329cef1ea",
+  "personId": "PER-000001",
+  "status": "submitted",
+  "createdAt": "2026-12-11T16:05:00.0000000+00:00"
+}
+```
+
+The same representation is returned by the owner-only GET. The correction is stored
+locally. It is **never** written through to the upstream. The idempotency key is scoped to
+client + endpoint + **person** + key, so the same key used against a different person
+creates a distinct request rather than colliding.
 
 ### Prove mTLS is enforced
 
@@ -360,6 +372,8 @@ transaction:
 - stale-cache responses (including the stale age);
 - denied access (403/404), including non-entitled correction attempts;
 - correction creation and idempotent replay;
+- correction-status reads (owner-only, including the person ID), with the same fail-closed
+  behavior when the audit write fails;
 - upstream contract/availability failures where a record was requested.
 
 Audit fields: UTC timestamp, client ID, consumer person ID, endpoint, HTTP method, outcome,
@@ -448,7 +462,7 @@ valid for the Azure SQL provider. See
 
 MSTest 4 is used deliberately (not xUnit). The README, tests, and CI use one framework
 only. Tests are written with built-in `Assert` rather than an assertion framework. The
-current suite is 7 unit tests and 30 integration tests.
+current suite is 7 unit tests and 31 integration tests.
 
 - **Unit tests** cover upstream date/name/code mapping, contract violations, nesting,
   SQLite migrations, deterministic ID mapping, and entitlement seeding.
@@ -463,7 +477,8 @@ current suite is 7 unit tests and 30 integration tests.
 - Covered scenarios: 401, 403 scope denial, read scope cannot write corrections, 404
   non-entitlement, denied-access audit, idempotent correction replay/conflict, the same
   key against different people, concurrent idempotent submissions, correction `Location`
-  and owner-only read, audit fail-closed on success, denial preserved when audit fails,
+  and owner-only read, correction-read audit fail-closed, audit fail-closed on success,
+  denial preserved when audit fails,
   stale marker, circuit open, rate limiting before authorization-failure audit writes,
   upstream-degraded readiness while stale cache serves, certificate identity pinning,
   Production docs/health gating, Cache-Control, OpenAPI document shape, and response

@@ -115,7 +115,7 @@ public static partial class PersonEndpoints
                 "Requires an Idempotency-Key header; replaying the same key returns the original response. " +
                 "Returns 201 with a Location header for the correction resource.")
             .Accepts<CorrectionRequest>("application/json")
-            .Produces<CorrectionResponse>(StatusCodes.Status201Created)
+            .Produces<CorrectionStatusResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -366,6 +366,7 @@ public static partial class PersonEndpoints
         HttpContext httpContext,
         string requestId,
         ICorrectionReader correctionReader,
+        AuditRecorder audit,
         CancellationToken cancellationToken)
     {
         if (!TryGetClientId(httpContext, out var clientId))
@@ -374,13 +375,23 @@ public static partial class PersonEndpoints
         }
 
         var correction = await correctionReader.GetAsync(requestId, clientId, cancellationToken);
-        return correction is null
-            ? CorrectionNotFoundProblem()
-            : Results.Ok(new CorrectionStatusResponse(
-                correction.RequestId,
-                correction.ConsumerPersonId,
-                correction.Status,
-                correction.CreatedAt));
+        if (correction is null)
+        {
+            await audit.TryWriteAsync(clientId, null, "not_found", StatusCodes.Status404NotFound);
+            return CorrectionNotFoundProblem();
+        }
+
+        await audit.WriteAsync(
+            clientId,
+            correction.ConsumerPersonId,
+            "success",
+            StatusCodes.Status200OK);
+
+        return Results.Ok(new CorrectionStatusResponse(
+            correction.RequestId,
+            correction.ConsumerPersonId,
+            correction.Status,
+            correction.CreatedAt));
     }
 
     private static void SetStaleHeaders(HttpContext httpContext, PersonReadResult result)

@@ -145,13 +145,13 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
 
         using var first = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "The record has an incorrect location.");
         Assert.AreEqual(HttpStatusCode.Created, first.StatusCode);
-        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
         Assert.IsNotNull(firstBody);
 
         using var replay = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "The record has an incorrect location.");
         Assert.AreEqual(HttpStatusCode.Created, replay.StatusCode);
         Assert.AreEqual("true", replay.Headers.GetValues("Idempotency-Replayed").Single());
-        var replayBody = await replay.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        var replayBody = await replay.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
         Assert.AreEqual(firstBody.RequestId, replayBody?.RequestId);
 
         Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
@@ -228,8 +228,8 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
 
         Assert.AreEqual(HttpStatusCode.Created, first.StatusCode);
         Assert.AreEqual(HttpStatusCode.Created, second.StatusCode);
-        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
-        var secondBody = await second.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
+        var secondBody = await second.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
         Assert.AreNotEqual(firstBody?.RequestId, secondBody?.RequestId);
         Assert.AreEqual(2L, await factory.CountCorrectionsAsync());
     }
@@ -249,6 +249,11 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(HttpStatusCode.Created, created.StatusCode);
         var location = created.Headers.Location?.ToString();
         Assert.IsFalse(string.IsNullOrWhiteSpace(location));
+        var createdBody = await created.Content.ReadFromJsonAsync<CorrectionStatusResponse>(JsonOptions);
+        Assert.IsNotNull(createdBody);
+        Assert.AreEqual("PER-000001", createdBody.PersonId);
+        Assert.AreEqual("submitted", createdBody.Status);
+        Assert.IsTrue(createdBody.CreatedAt > DateTimeOffset.MinValue);
 
         using var fetched = await writer.GetAsync(location);
         Assert.AreEqual(HttpStatusCode.OK, fetched.StatusCode);
@@ -257,9 +262,34 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual("submitted", body.Status);
         Assert.AreEqual("PER-000001", body.PersonId);
 
+        var audit = await factory.QueryAuditAsync("success");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000001" && row.Endpoint == location));
+
         using var reader = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.ReaderClientId);
         using var forbidden = await reader.GetAsync(location);
         Assert.AreEqual(HttpStatusCode.Forbidden, forbidden.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task CorrectionRead_AuditFailure_Returns503()
+    {
+        using var factory = CreateFactory();
+        using var writer = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+
+        using var created = await PostCorrectionAsync(
+            writer,
+            "/v1/persons/PER-000001/correction-requests",
+            $"audit-read-{Guid.NewGuid():N}",
+            "The record has an incorrect location.");
+        var location = created.Headers.Location?.ToString();
+        Assert.IsFalse(string.IsNullOrWhiteSpace(location));
+
+        await factory.ExecuteSqlAsync("DROP TABLE audit_log;");
+
+        using var fetched = await writer.GetAsync(location);
+        Assert.AreEqual(HttpStatusCode.ServiceUnavailable, fetched.StatusCode);
+        var problem = await fetched.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.AreEqual("audit_unavailable", problem?.Code);
     }
 
     [TestMethod]
