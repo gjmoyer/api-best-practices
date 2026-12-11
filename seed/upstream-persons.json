@@ -1,0 +1,7232 @@
+{
+  "schemaVersion": "1.0",
+  "records": [
+    {
+      "recordId": "A-100001",
+      "firstName": "Marcus",
+      "middleName": "P.",
+      "lastName": "Farrell",
+      "dateOfBirth": "12/02/1970",
+      "servicePeriods": [
+        {
+          "startDate": 1415923200,
+          "endDate": "11/14/2020",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 1466640000,
+              "endDate": 1524614400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": "05/27/2019",
+              "endDate": 1593993600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": "11/18/2014",
+              "endDate": 1454889600,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100002",
+      "firstName": "Marcus",
+      "lastName": "Hargrove",
+      "dateOfBirth": 638236800,
+      "servicePeriods": [
+        {
+          "startDate": "11/12/2010",
+          "endDate": "11/12/2014",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Ramadi",
+              "startDate": 1374883200,
+              "endDate": "07/27/2013",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 1287792000,
+              "endDate": 1390694400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100003",
+      "firstName": "Rafael",
+      "middleName": "P.",
+      "lastName": "Zimmerman",
+      "dateOfBirth": 305856000,
+      "servicePeriods": [
+        {
+          "startDate": "12/08/2004",
+          "endDate": "12/08/2008",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": "04/06/2007",
+              "endDate": 1206489600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 1076544000,
+              "endDate": 1183680000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1279238400,
+          "endDate": "07/16/2014",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100004",
+      "firstName": "Cyrus",
+      "lastName": "Mensah",
+      "dateOfBirth": -691286400,
+      "servicePeriods": [
+        {
+          "startDate": "06/03/2008",
+          "endDate": 1464912000,
+          "exposures": []
+        },
+        {
+          "startDate": "11/19/2001",
+          "endDate": "11/19/2004",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 1013817600,
+              "endDate": 1018569600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 989625600,
+              "endDate": 1071964800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 989020800,
+              "endDate": "02/04/2004",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100005",
+      "firstName": "Grant",
+      "lastName": "Elliott",
+      "dateOfBirth": -344995200,
+      "servicePeriods": [
+        {
+          "startDate": 454896000,
+          "endDate": 644198400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Phu Cat",
+              "startDate": "10/03/1987",
+              "endDate": 600307200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Bagram",
+              "startDate": "05/09/1984",
+              "endDate": "11/01/1986",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 568684800,
+              "endDate": 624758400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100006",
+      "firstName": "Nora",
+      "lastName": "Garcia",
+      "dateOfBirth": "04/22/1982",
+      "servicePeriods": [
+        {
+          "startDate": "12/06/2013",
+          "endDate": "12/06/2019",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 1476662400,
+              "endDate": 1511308800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "03/17/2013",
+          "endDate": "03/17/2019",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 1533945600,
+              "endDate": "08/03/2019",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": "08/24/2013",
+              "endDate": 1529366400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1452902400,
+              "endDate": 1482451200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100007",
+      "firstName": "Marcus",
+      "middleName": "P.",
+      "lastName": "Vargas",
+      "dateOfBirth": 530150400,
+      "servicePeriods": [
+        {
+          "startDate": "07/20/2005",
+          "endDate": 1342742400,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Rocky Flats",
+              "startDate": "11/18/2005",
+              "endDate": "01/18/2012",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 1290816000,
+              "endDate": 1352678400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": 1205280000,
+              "endDate": "03/25/2008",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100008",
+      "firstName": "Marcus",
+      "middleName": "D.",
+      "lastName": "Silva",
+      "dateOfBirth": "02/17/1987",
+      "servicePeriods": [
+        {
+          "startDate": "04/02/2010",
+          "endDate": 1301702400,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1284508800,
+              "endDate": 1284508800,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "09/11/2013",
+          "endDate": 1536624000,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1470960000,
+              "endDate": 1488412800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 1509667200,
+              "endDate": 1509667200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100009",
+      "firstName": "Simon",
+      "middleName": "C.",
+      "lastName": "Ibrahim",
+      "dateOfBirth": "08/18/1991",
+      "servicePeriods": [
+        {
+          "startDate": "02/17/2011",
+          "endDate": "02/17/2016",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 1368835200,
+              "endDate": "06/01/2016",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100010",
+      "firstName": "Camille",
+      "middleName": "B.",
+      "lastName": "Garcia",
+      "dateOfBirth": -444009600,
+      "servicePeriods": [
+        {
+          "startDate": 1448150400,
+          "endDate": "11/22/2019",
+          "exposures": []
+        },
+        {
+          "startDate": "07/09/2007",
+          "endDate": "07/09/2012",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100011",
+      "firstName": "Iris",
+      "middleName": "H.",
+      "lastName": "Brooks",
+      "dateOfBirth": "01/26/1980",
+      "servicePeriods": [
+        {
+          "startDate": 1034380800,
+          "endDate": "10/12/2009",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": "04/08/2003",
+              "endDate": "11/26/2006",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100012",
+      "firstName": "Noah",
+      "lastName": "Fischer",
+      "dateOfBirth": "06/04/1985",
+      "servicePeriods": [
+        {
+          "startDate": "02/28/2015",
+          "endDate": "02/28/2016",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": "09/16/2015",
+              "endDate": 1442361600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100013",
+      "firstName": "Ruth",
+      "lastName": "Sato",
+      "dateOfBirth": "06/11/1987",
+      "servicePeriods": [
+        {
+          "startDate": 1352419200,
+          "endDate": 1383955200,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ramadi",
+              "startDate": 1342051200,
+              "endDate": 1384646400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": "11/09/2012",
+              "endDate": "01/19/2013",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": "01/21/2012",
+              "endDate": "10/05/2013",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100014",
+      "firstName": "June",
+      "lastName": "Whitfield",
+      "dateOfBirth": 344908800,
+      "servicePeriods": [
+        {
+          "startDate": "06/11/2004",
+          "endDate": 1149984000,
+          "exposures": []
+        },
+        {
+          "startDate": 976924800,
+          "endDate": "12/16/2001",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 958608000,
+              "endDate": 958608000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Gulf Task Force",
+              "startDate": 946944000,
+              "endDate": 994204800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Ali Al Salem",
+              "startDate": 962668800,
+              "endDate": 962668800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100015",
+      "firstName": "Miles",
+      "lastName": "Bennett",
+      "dateOfBirth": "11/11/1984",
+      "servicePeriods": [
+        {
+          "startDate": 1422057600,
+          "endDate": "01/24/2021",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": 1508284800,
+              "endDate": 1508284800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Kandahar",
+              "startDate": 1538524800,
+              "endDate": "12/21/2021",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1531353600,
+              "endDate": "08/20/2018",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1106611200,
+          "endDate": "01/25/2010",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": 1219276800,
+              "endDate": "08/21/2008",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": 1142726400,
+              "endDate": 1162512000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Gulf Task Force",
+              "startDate": 1187308800,
+              "endDate": "12/07/2009",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100016",
+      "firstName": "Rosa",
+      "middleName": "J.",
+      "lastName": "Mercer",
+      "dateOfBirth": 702604800,
+      "servicePeriods": [
+        {
+          "startDate": "06/05/2013",
+          "endDate": 1591315200,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Al Asad",
+              "startDate": "10/14/2016",
+              "endDate": 1506124800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": 1488585600,
+              "endDate": 1574899200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100017",
+      "firstName": "Camille",
+      "lastName": "Mensah",
+      "dateOfBirth": "06/04/1946",
+      "servicePeriods": [
+        {
+          "startDate": 42076800,
+          "endDate": 263001600,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Da Nang",
+              "startDate": 61344000,
+              "endDate": "11/24/1972",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": 172454400,
+              "endDate": "06/05/1977",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 65404800,
+              "endDate": 165888000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 491702400,
+          "endDate": 586396800,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ali Al Salem",
+              "startDate": 533001600,
+              "endDate": 599184000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100018",
+      "firstName": "Jonah",
+      "lastName": "Kowalski",
+      "dateOfBirth": -372038400,
+      "servicePeriods": [
+        {
+          "startDate": 301536000,
+          "endDate": "07/23/1983",
+          "exposures": []
+        },
+        {
+          "startDate": "09/20/1983",
+          "endDate": 653788800,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Oak Ridge",
+              "startDate": "02/02/1985",
+              "endDate": 636336000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": 572832000,
+              "endDate": 625276800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Nevada Test Site",
+              "startDate": 447206400,
+              "endDate": 520646400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100019",
+      "firstName": "Owen",
+      "lastName": "Okafor",
+      "dateOfBirth": -498787200,
+      "servicePeriods": [
+        {
+          "startDate": 1260316800,
+          "endDate": 1323388800,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1263254400,
+              "endDate": "05/02/2010",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": "03/17/2010",
+              "endDate": 1318032000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": "12/15/2010",
+              "endDate": 1292371200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100020",
+      "firstName": "Simon",
+      "lastName": "Vargas",
+      "dateOfBirth": "06/17/1984",
+      "servicePeriods": [
+        {
+          "startDate": 1240531200,
+          "endDate": 1429833600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 1417392000,
+              "endDate": 1450224000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Bagram",
+              "startDate": "12/22/2009",
+              "endDate": 1302998400,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1242777600,
+          "endDate": "05/20/2016",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": 1314316800,
+              "endDate": 1408665600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100021",
+      "firstName": "Iris",
+      "middleName": "S.",
+      "lastName": "Moreau",
+      "dateOfBirth": "07/16/1964",
+      "servicePeriods": [
+        {
+          "startDate": "01/26/2015",
+          "endDate": 1611619200,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": 1431648000,
+              "endDate": 1591488000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": 1609027200,
+              "endDate": 1609977600,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100022",
+      "firstName": "Caleb",
+      "lastName": "Moreau",
+      "dateOfBirth": "02/04/1982",
+      "servicePeriods": [
+        {
+          "startDate": 1253750400,
+          "endDate": 1379980800,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Gulf Task Force",
+              "startDate": 1246406400,
+              "endDate": 1261180800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": "05/17/2009",
+              "endDate": "06/08/2013",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "02/02/2003",
+          "endDate": "02/02/2009",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": "09/24/2005",
+              "endDate": 1127520000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": "04/02/2003",
+              "endDate": 1120867200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100023",
+      "firstName": "Rafael",
+      "lastName": "Alvarez",
+      "dateOfBirth": "09/04/1979",
+      "servicePeriods": [
+        {
+          "startDate": "08/24/2004",
+          "endDate": "08/24/2006",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": 1081382400,
+              "endDate": 1107561600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1126569600,
+              "endDate": 1128556800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100024",
+      "firstName": "Cyrus",
+      "lastName": "Hassan",
+      "dateOfBirth": -703382400,
+      "servicePeriods": [
+        {
+          "startDate": "03/17/2011",
+          "endDate": 1489708800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Kandahar",
+              "startDate": 1384473600,
+              "endDate": 1499558400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100025",
+      "firstName": "Devon",
+      "lastName": "Castillo",
+      "dateOfBirth": "10/23/1990",
+      "servicePeriods": [
+        {
+          "startDate": 1363996800,
+          "endDate": "03/23/2015",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": 1392508800,
+              "endDate": 1421452800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1392422400,
+              "endDate": "03/03/2014",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100026",
+      "firstName": "Tessa",
+      "middleName": "D.",
+      "lastName": "Dawson",
+      "dateOfBirth": -180921600,
+      "servicePeriods": [
+        {
+          "startDate": "07/19/2011",
+          "endDate": 1405728000,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1311206400,
+              "endDate": 1311206400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Kandahar",
+              "startDate": 1308355200,
+              "endDate": 1342310400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100027",
+      "firstName": "Jonah",
+      "middleName": "G.",
+      "lastName": "Mercer",
+      "dateOfBirth": "06/25/1986",
+      "servicePeriods": [
+        {
+          "startDate": 1176422400,
+          "endDate": 1239580800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": 1208390400,
+              "endDate": 1208390400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 1219190400,
+              "endDate": 1219190400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100028",
+      "firstName": "Ingrid",
+      "middleName": "E.",
+      "lastName": "Lopez",
+      "dateOfBirth": "08/28/1975",
+      "servicePeriods": [
+        {
+          "startDate": "11/18/2000",
+          "endDate": "11/18/2008",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100029",
+      "firstName": "Cyrus",
+      "middleName": "N.",
+      "lastName": "Garcia",
+      "dateOfBirth": "05/02/1987",
+      "servicePeriods": [
+        {
+          "startDate": 1442880000,
+          "endDate": 1695340800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1619568000,
+              "endDate": 1683849600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Bagram",
+              "startDate": 1642118400,
+              "endDate": "02/20/2023",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "02/26/2010",
+          "endDate": 1361836800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1283904000,
+              "endDate": 1296950400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Rocky Flats",
+              "startDate": 1303430400,
+              "endDate": "10/26/2012",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100030",
+      "firstName": "Rafael",
+      "middleName": "K.",
+      "lastName": "Farrell",
+      "dateOfBirth": "02/27/1952",
+      "servicePeriods": [
+        {
+          "startDate": "05/07/2004",
+          "endDate": 1304726400,
+          "exposures": []
+        },
+        {
+          "startDate": 112579200,
+          "endDate": "07/27/1981",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 179798400,
+              "endDate": 256694400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 229737600,
+              "endDate": 253843200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": 297388800,
+              "endDate": 326073600,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100031",
+      "firstName": "Malik",
+      "lastName": "Alvarez",
+      "dateOfBirth": 240105600,
+      "servicePeriods": [
+        {
+          "startDate": "01/28/2012",
+          "endDate": 1580169600,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100032",
+      "firstName": "Ruth",
+      "lastName": "Hargrove",
+      "dateOfBirth": 598406400,
+      "servicePeriods": [
+        {
+          "startDate": 1437523200,
+          "endDate": 1500681600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Hanford Site",
+              "startDate": 1476230400,
+              "endDate": 1487030400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": "01/14/2016",
+              "endDate": 1500768000,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1353715200,
+          "endDate": 1574553600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": 1448928000,
+              "endDate": "01/24/2017",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100033",
+      "firstName": "Delia",
+      "lastName": "Vargas",
+      "dateOfBirth": "11/03/1974",
+      "servicePeriods": [
+        {
+          "startDate": "07/04/1995",
+          "endDate": 1025740800,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 879638400,
+              "endDate": 885168000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": "05/20/1995",
+              "endDate": 966643200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Ali Al Salem",
+              "startDate": "03/14/1996",
+              "endDate": 979689600,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "08/08/1993",
+          "endDate": "08/08/1998",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100034",
+      "firstName": "June",
+      "middleName": "E.",
+      "lastName": "Zimmerman",
+      "dateOfBirth": "06/06/1970",
+      "servicePeriods": [
+        {
+          "startDate": 1224374400,
+          "endDate": 1255910400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100035",
+      "firstName": "Luis",
+      "middleName": "R.",
+      "lastName": "Vargas",
+      "dateOfBirth": -668822400,
+      "servicePeriods": [
+        {
+          "startDate": 970444800,
+          "endDate": "10/02/2003",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1034294400,
+              "endDate": "10/11/2002",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 717120000,
+          "endDate": 874886400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100036",
+      "firstName": "Jonah",
+      "middleName": "M.",
+      "lastName": "Young",
+      "dateOfBirth": "10/02/1980",
+      "servicePeriods": [
+        {
+          "startDate": "09/19/2015",
+          "endDate": "09/19/2020",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": 1521331200,
+              "endDate": 1521331200,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "05/03/2007",
+          "endDate": "05/03/2013",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": "10/16/2007",
+              "endDate": 1197676800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100037",
+      "firstName": "Theo",
+      "middleName": "H.",
+      "lastName": "Lopez",
+      "dateOfBirth": 800323200,
+      "servicePeriods": [
+        {
+          "startDate": "08/25/2015",
+          "endDate": "08/25/2016",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 1435363200,
+              "endDate": "12/23/2015",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Al Asad",
+              "startDate": "05/15/2015",
+              "endDate": "10/21/2016",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Fallujah",
+              "startDate": 1434672000,
+              "endDate": 1440115200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "11/25/2014",
+          "endDate": "11/25/2016",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100038",
+      "firstName": "Jordan",
+      "lastName": "Adebayo",
+      "dateOfBirth": -160790400,
+      "servicePeriods": [
+        {
+          "startDate": "10/24/2003",
+          "endDate": "10/24/2005",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Kandahar",
+              "startDate": "05/18/2003",
+              "endDate": 1071619200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 746841600,
+          "endDate": 967766400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": "07/26/1995",
+              "endDate": 977356800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100039",
+      "firstName": "Kai",
+      "middleName": "M.",
+      "lastName": "Moreau",
+      "dateOfBirth": 472176000,
+      "servicePeriods": [
+        {
+          "startDate": 1156204800,
+          "endDate": 1313971200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Rocky Flats",
+              "startDate": 1153353600,
+              "endDate": "01/12/2011",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": 1198022400,
+              "endDate": 1268870400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": 1222473600,
+              "endDate": 1224374400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "03/04/2004",
+          "endDate": "03/04/2012",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100040",
+      "firstName": "Iris",
+      "lastName": "Alvarez",
+      "dateOfBirth": "10/11/1990",
+      "servicePeriods": [
+        {
+          "startDate": 1341619200,
+          "endDate": "07/07/2020",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 1357430400,
+              "endDate": 1574380800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 1561593600,
+              "endDate": "09/03/2019",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 1443139200,
+              "endDate": "05/05/2018",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1290211200,
+          "endDate": "11/20/2013",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": "04/25/2010",
+              "endDate": 1362268800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100041",
+      "firstName": "Camille",
+      "middleName": "G.",
+      "lastName": "Sato",
+      "dateOfBirth": "07/03/1975",
+      "servicePeriods": [
+        {
+          "startDate": 1362614400,
+          "endDate": "03/07/2015",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": 1382572800,
+              "endDate": 1382572800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": 1410566400,
+              "endDate": 1410566400,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "06/05/2009",
+          "endDate": "06/05/2017",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": "11/02/2014",
+              "endDate": 1492819200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": 1244332800,
+              "endDate": 1458518400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": "11/28/2011",
+              "endDate": 1417737600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100042",
+      "firstName": "Elena",
+      "middleName": "T.",
+      "lastName": "Okafor",
+      "dateOfBirth": 63417600,
+      "servicePeriods": [
+        {
+          "startDate": "11/23/2015",
+          "endDate": 1700697600,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1430092800,
+              "endDate": "11/26/2019",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 1542758400,
+              "endDate": 1609113600,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 646012800,
+          "endDate": 866937600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": 846460800,
+              "endDate": 858297600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 788400000,
+              "endDate": 841536000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100043",
+      "firstName": "Owen",
+      "middleName": "D.",
+      "lastName": "Adebayo",
+      "dateOfBirth": "07/27/1957",
+      "servicePeriods": [
+        {
+          "startDate": 499219200,
+          "endDate": "10/27/1990",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 558835200,
+              "endDate": 617328000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 265939200,
+          "endDate": 423705600,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100044",
+      "firstName": "Caleb",
+      "lastName": "Garcia",
+      "dateOfBirth": "06/25/1946",
+      "servicePeriods": [
+        {
+          "startDate": 1098921600,
+          "endDate": 1351382400,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Bagram",
+              "startDate": 1284422400,
+              "endDate": 1321228800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100045",
+      "firstName": "Elena",
+      "middleName": "M.",
+      "lastName": "Alvarez",
+      "dateOfBirth": -292291200,
+      "servicePeriods": [
+        {
+          "startDate": "07/06/1989",
+          "endDate": "07/06/1996",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100046",
+      "firstName": "Felix",
+      "lastName": "Lindqvist",
+      "dateOfBirth": "01/22/1990",
+      "servicePeriods": [
+        {
+          "startDate": "08/24/2011",
+          "endDate": 1377302400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ramadi",
+              "startDate": 1310947200,
+              "endDate": 1315872000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Ali Al Salem",
+              "startDate": 1299888000,
+              "endDate": "07/23/2012",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "10/22/2012",
+          "endDate": 1508630400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100047",
+      "firstName": "Theo",
+      "lastName": "Ivanova",
+      "dateOfBirth": 157420800,
+      "servicePeriods": [
+        {
+          "startDate": "03/17/2009",
+          "endDate": 1300320000,
+          "exposures": []
+        },
+        {
+          "startDate": "06/25/2002",
+          "endDate": 1056499200,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100048",
+      "firstName": "Marcus",
+      "middleName": "K.",
+      "lastName": "Silva",
+      "dateOfBirth": 592876800,
+      "servicePeriods": [
+        {
+          "startDate": "03/10/2012",
+          "endDate": "03/10/2016",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100049",
+      "firstName": "Caleb",
+      "lastName": "Dawson",
+      "dateOfBirth": "07/19/1963",
+      "servicePeriods": [
+        {
+          "startDate": 595900800,
+          "endDate": "11/19/1994",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": "03/26/1990",
+              "endDate": 776131200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Ramadi",
+              "startDate": 739497600,
+              "endDate": "10/12/1994",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "04/20/1997",
+          "endDate": "04/20/2004",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Ali Al Salem",
+              "startDate": 942192000,
+              "endDate": "09/09/2004",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100050",
+      "firstName": "Delia",
+      "middleName": "G.",
+      "lastName": "Brooks",
+      "dateOfBirth": 185587200,
+      "servicePeriods": [
+        {
+          "startDate": "04/05/2009",
+          "endDate": 1428192000,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100051",
+      "firstName": "June",
+      "middleName": "B.",
+      "lastName": "Fischer",
+      "dateOfBirth": -327974400,
+      "servicePeriods": [
+        {
+          "startDate": 1219881600,
+          "endDate": "08/28/2011",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": 1279497600,
+              "endDate": 1279497600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Rocky Flats",
+              "startDate": 1248480000,
+              "endDate": "03/09/2011",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": "12/14/2008",
+              "endDate": 1231200000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100052",
+      "firstName": "Delia",
+      "middleName": "C.",
+      "lastName": "Jensen",
+      "dateOfBirth": -634176000,
+      "servicePeriods": [
+        {
+          "startDate": "06/28/1984",
+          "endDate": 488764800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 445046400,
+              "endDate": 494726400,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "01/28/1975",
+          "endDate": 286329600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": 244080000,
+              "endDate": 261360000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": "11/10/1975",
+              "endDate": 271728000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": 215222400,
+              "endDate": 299894400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100053",
+      "firstName": "Priya",
+      "middleName": "R.",
+      "lastName": "Haddad",
+      "dateOfBirth": "05/21/1963",
+      "servicePeriods": [
+        {
+          "startDate": "08/12/2010",
+          "endDate": 1407801600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 1295308800,
+              "endDate": "11/13/2013",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Phu Cat",
+              "startDate": 1357516800,
+              "endDate": 1369526400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": 1367625600,
+              "endDate": 1402012800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1315008000,
+          "endDate": 1535932800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 1434672000,
+              "endDate": 1470614400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": 1399507200,
+              "endDate": 1434067200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100054",
+      "firstName": "Andre",
+      "lastName": "Chen",
+      "dateOfBirth": 397526400,
+      "servicePeriods": [
+        {
+          "startDate": 1136851200,
+          "endDate": 1231545600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ramadi",
+              "startDate": 1177200000,
+              "endDate": "06/16/2009",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1242172800,
+          "endDate": 1305244800,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100055",
+      "firstName": "Grant",
+      "lastName": "Castillo",
+      "dateOfBirth": "01/01/1962",
+      "servicePeriods": [
+        {
+          "startDate": "03/22/1981",
+          "endDate": 574992000,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Balad",
+              "startDate": 466905600,
+              "endDate": 590716800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1124668800,
+          "endDate": "08/22/2011",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1215475200,
+              "endDate": 1293235200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": "03/22/2006",
+              "endDate": "06/16/2010",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100056",
+      "firstName": "Elliot",
+      "lastName": "Coleman",
+      "dateOfBirth": -6307200,
+      "servicePeriods": [
+        {
+          "startDate": 851644800,
+          "endDate": 1104105600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 1039564800,
+              "endDate": 1039564800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": "02/02/1996",
+              "endDate": 1035590400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": 993600000,
+              "endDate": 1100476800,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "08/02/1993",
+          "endDate": "08/02/1995",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 773020800,
+              "endDate": "11/28/1994",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 763948800,
+              "endDate": 816480000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100057",
+      "firstName": "Iris",
+      "middleName": "G.",
+      "lastName": "Silva",
+      "dateOfBirth": "01/08/1973",
+      "servicePeriods": [
+        {
+          "startDate": "04/16/2001",
+          "endDate": 1176681600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Nevada Test Site",
+              "startDate": "09/12/2003",
+              "endDate": "03/21/2005",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Rocky Flats",
+              "startDate": 1082505600,
+              "endDate": "08/26/2004",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100058",
+      "firstName": "Victor",
+      "middleName": "B.",
+      "lastName": "Chen",
+      "dateOfBirth": "04/01/1964",
+      "servicePeriods": [
+        {
+          "startDate": "12/09/2010",
+          "endDate": "12/09/2012",
+          "exposures": []
+        },
+        {
+          "startDate": "04/28/2006",
+          "endDate": 1335571200,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Ali Al Salem",
+              "startDate": 1181088000,
+              "endDate": 1339113600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100059",
+      "firstName": "Marcus",
+      "middleName": "N.",
+      "lastName": "Kim",
+      "dateOfBirth": -506217600,
+      "servicePeriods": [
+        {
+          "startDate": "12/01/1979",
+          "endDate": "12/01/1987",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": 332553600,
+              "endDate": 338515200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": 405734400,
+              "endDate": 459388800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 445564800,
+              "endDate": "09/05/1987",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "06/23/2000",
+          "endDate": 1182556800,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100060",
+      "firstName": "Noah",
+      "middleName": "K.",
+      "lastName": "Bennett",
+      "dateOfBirth": "12/14/1964",
+      "servicePeriods": [
+        {
+          "startDate": "06/22/1992",
+          "endDate": "06/22/1994",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100061",
+      "firstName": "Camille",
+      "lastName": "Okafor",
+      "dateOfBirth": -479952000,
+      "servicePeriods": [
+        {
+          "startDate": "08/18/1989",
+          "endDate": 682473600,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Kandahar",
+              "startDate": 641001600,
+              "endDate": "10/22/1990",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "02/18/1992",
+          "endDate": "02/18/1994",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 734572800,
+              "endDate": 785980800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": "11/24/1992",
+              "endDate": 729216000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Bagram",
+              "startDate": 719798400,
+              "endDate": 729820800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100062",
+      "firstName": "Hana",
+      "lastName": "Bennett",
+      "dateOfBirth": "07/24/1949",
+      "servicePeriods": [
+        {
+          "startDate": "02/09/2010",
+          "endDate": 1423440000,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": "04/14/2014",
+              "endDate": 1416096000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100063",
+      "firstName": "Kai",
+      "lastName": "Adebayo",
+      "dateOfBirth": 795052800,
+      "servicePeriods": [
+        {
+          "startDate": "05/01/2013",
+          "endDate": "05/01/2015",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": 1405555200,
+              "endDate": "11/04/2015",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": "06/22/2014",
+              "endDate": "06/22/2014",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1407196800,
+          "endDate": "08/05/2021",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Phu Cat",
+              "startDate": "11/03/2020",
+              "endDate": "09/09/2021",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": "11/14/2020",
+              "endDate": 1605312000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100064",
+      "firstName": "Cyrus",
+      "middleName": "L.",
+      "lastName": "Sato",
+      "dateOfBirth": 447033600,
+      "servicePeriods": [
+        {
+          "startDate": 1362960000,
+          "endDate": "03/11/2016",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": "11/13/2015",
+              "endDate": 1447372800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Rocky Flats",
+              "startDate": "11/22/2015",
+              "endDate": 1478217600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Phu Cat",
+              "startDate": "12/02/2013",
+              "endDate": "12/23/2014",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1186444800,
+          "endDate": "08/07/2011",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Oak Ridge",
+              "startDate": 1172880000,
+              "endDate": 1254873600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Ali Al Salem",
+              "startDate": 1252454400,
+              "endDate": "12/20/2009",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100065",
+      "firstName": "Malik",
+      "lastName": "Chen",
+      "dateOfBirth": -545011200,
+      "servicePeriods": [
+        {
+          "startDate": 850867200,
+          "endDate": 913939200,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Cam Ranh Bay",
+              "startDate": 872294400,
+              "endDate": 885081600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Rocky Flats",
+              "startDate": 857606400,
+              "endDate": 860803200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Phu Cat",
+              "startDate": 838166400,
+              "endDate": 839808000,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 325728000,
+          "endDate": 451958400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 407808000,
+              "endDate": 466128000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": 330393600,
+              "endDate": 415238400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100066",
+      "firstName": "Victor",
+      "lastName": "Brennan",
+      "dateOfBirth": "07/19/1949",
+      "servicePeriods": [
+        {
+          "startDate": "09/18/1986",
+          "endDate": "09/18/1994",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100067",
+      "firstName": "Victor",
+      "lastName": "Sullivan",
+      "dateOfBirth": 44755200,
+      "servicePeriods": [
+        {
+          "startDate": "05/26/2004",
+          "endDate": "05/26/2011",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100068",
+      "firstName": "Andre",
+      "lastName": "Lindqvist",
+      "dateOfBirth": -457401600,
+      "servicePeriods": [
+        {
+          "startDate": 304041600,
+          "endDate": "08/21/1987",
+          "exposures": []
+        },
+        {
+          "startDate": "03/19/1987",
+          "endDate": "03/19/1994",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 653702400,
+              "endDate": 786585600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 612921600,
+              "endDate": 684892800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100069",
+      "firstName": "Ruth",
+      "lastName": "Sullivan",
+      "dateOfBirth": "12/09/1966",
+      "servicePeriods": [
+        {
+          "startDate": "01/11/1998",
+          "endDate": 1073779200,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 931564800,
+              "endDate": 1026604800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 939600000,
+              "endDate": 1014681600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": 932947200,
+              "endDate": 932947200,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "10/08/1984",
+          "endDate": "10/08/1987",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 478310400,
+              "endDate": 531792000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Al Asad",
+              "startDate": 505612800,
+              "endDate": 525571200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 454291200,
+              "endDate": 478742400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100070",
+      "firstName": "Jonah",
+      "lastName": "Silva",
+      "dateOfBirth": "03/13/1964",
+      "servicePeriods": [
+        {
+          "startDate": 553046400,
+          "endDate": "07/12/1992",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": 600048000,
+              "endDate": 657936000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": 583977600,
+              "endDate": 618192000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100071",
+      "firstName": "Theo",
+      "middleName": "H.",
+      "lastName": "Young",
+      "dateOfBirth": 398304000,
+      "servicePeriods": [
+        {
+          "startDate": "06/24/2006",
+          "endDate": "06/24/2012",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": "11/16/2010",
+              "endDate": 1296086400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Balad",
+              "startDate": 1161734400,
+              "endDate": 1340064000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1293062400,
+              "endDate": 1334188800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100072",
+      "firstName": "Leila",
+      "middleName": "D.",
+      "lastName": "Fischer",
+      "dateOfBirth": 593395200,
+      "servicePeriods": [
+        {
+          "startDate": 1176076800,
+          "endDate": "04/09/2012",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Nevada Test Site",
+              "startDate": 1316131200,
+              "endDate": 1318204800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100073",
+      "firstName": "Elliot",
+      "middleName": "E.",
+      "lastName": "Jensen",
+      "dateOfBirth": -435369600,
+      "servicePeriods": [
+        {
+          "startDate": "07/18/2008",
+          "endDate": "07/18/2014",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 1378339200,
+              "endDate": "10/17/2014",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Bagram",
+              "startDate": "07/13/2013",
+              "endDate": 1391385600,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 209952000,
+          "endDate": "08/27/1979",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": "11/04/1978",
+              "endDate": "11/04/1978",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100074",
+      "firstName": "Delia",
+      "middleName": "H.",
+      "lastName": "Patel",
+      "dateOfBirth": -237600000,
+      "servicePeriods": [
+        {
+          "startDate": 609724800,
+          "endDate": "04/28/1997",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Ramadi",
+              "startDate": 798163200,
+              "endDate": 862617600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": "07/28/1992",
+              "endDate": 818899200,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "02/01/1987",
+          "endDate": "02/01/1992",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": 558057600,
+              "endDate": 612144000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100075",
+      "firstName": "Elliot",
+      "middleName": "A.",
+      "lastName": "Dawson",
+      "dateOfBirth": 363744000,
+      "servicePeriods": [
+        {
+          "startDate": 1235347200,
+          "endDate": 1266883200,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100076",
+      "firstName": "Elliot",
+      "middleName": "E.",
+      "lastName": "Silva",
+      "dateOfBirth": 705369600,
+      "servicePeriods": [
+        {
+          "startDate": "09/24/2015",
+          "endDate": "09/24/2017",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": 1437004800,
+              "endDate": 1463961600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Balad",
+              "startDate": "08/27/2016",
+              "endDate": 1481760000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1424563200,
+          "endDate": "02/22/2016",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": "04/22/2015",
+              "endDate": "03/24/2016",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Ramadi",
+              "startDate": 1431043200,
+              "endDate": 1475020800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100077",
+      "firstName": "Sofia",
+      "lastName": "Tanaka",
+      "dateOfBirth": "06/07/1983",
+      "servicePeriods": [
+        {
+          "startDate": "12/06/2015",
+          "endDate": "12/06/2018",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Da Nang",
+              "startDate": "05/05/2017",
+              "endDate": 1519776000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Cam Ranh Bay",
+              "startDate": "03/18/2017",
+              "endDate": "07/28/2018",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1499385600,
+              "endDate": 1514160000,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "08/18/2003",
+          "endDate": "08/18/2005",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": "07/27/2003",
+              "endDate": "07/27/2003",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 1068336000,
+              "endDate": "09/28/2005",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100078",
+      "firstName": "Malik",
+      "middleName": "D.",
+      "lastName": "Brennan",
+      "dateOfBirth": "04/05/1980",
+      "servicePeriods": [
+        {
+          "startDate": 1155254400,
+          "endDate": 1186790400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Phu Cat",
+              "startDate": 1156204800,
+              "endDate": 1156204800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": 1150243200,
+              "endDate": 1150243200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100079",
+      "firstName": "Simon",
+      "middleName": "E.",
+      "lastName": "Jensen",
+      "dateOfBirth": "01/15/1962",
+      "servicePeriods": [
+        {
+          "startDate": "11/26/2008",
+          "endDate": 1353888000,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 1249084800,
+              "endDate": 1249084800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100080",
+      "firstName": "Caleb",
+      "lastName": "Ivanova",
+      "dateOfBirth": -368755200,
+      "servicePeriods": [
+        {
+          "startDate": "11/10/1992",
+          "endDate": "11/10/1993",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": "04/04/1992",
+              "endDate": 710380800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Da Nang",
+              "startDate": 706579200,
+              "endDate": 738201600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100081",
+      "firstName": "Iris",
+      "lastName": "Tanaka",
+      "dateOfBirth": 361497600,
+      "servicePeriods": [
+        {
+          "startDate": 1114387200,
+          "endDate": "04/25/2010",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": 1242000000,
+              "endDate": 1288051200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": 1182211200,
+              "endDate": "04/10/2009",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Kandahar",
+              "startDate": 1259020800,
+              "endDate": 1270684800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100082",
+      "firstName": "Nora",
+      "middleName": "E.",
+      "lastName": "Elliott",
+      "dateOfBirth": -599961600,
+      "servicePeriods": [
+        {
+          "startDate": 1445299200,
+          "endDate": "10/20/2018",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100083",
+      "firstName": "Owen",
+      "middleName": "G.",
+      "lastName": "Nguyen",
+      "dateOfBirth": "11/09/1952",
+      "servicePeriods": [
+        {
+          "startDate": 779760000,
+          "endDate": 1032220800,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": 932860800,
+              "endDate": 951696000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Balad",
+              "startDate": 986083200,
+              "endDate": 1033689600,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "07/21/1980",
+          "endDate": "07/21/1988",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Rocky Flats",
+              "startDate": 470966400,
+              "endDate": 484790400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 342144000,
+              "endDate": "03/14/1986",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100084",
+      "firstName": "Miles",
+      "middleName": "N.",
+      "lastName": "Ibrahim",
+      "dateOfBirth": "02/03/1976",
+      "servicePeriods": [
+        {
+          "startDate": 827366400,
+          "endDate": "03/21/2001",
+          "exposures": []
+        },
+        {
+          "startDate": "06/07/2008",
+          "endDate": 1307404800,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 1226188800,
+              "endDate": 1226188800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100085",
+      "firstName": "Marlene",
+      "lastName": "Lopez",
+      "dateOfBirth": 211852800,
+      "servicePeriods": [
+        {
+          "startDate": "01/05/2013",
+          "endDate": "01/05/2021",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": "06/12/2015",
+              "endDate": "01/25/2017",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1124064000,
+          "endDate": "08/15/2009",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Kandahar",
+              "startDate": 1223164800,
+              "endDate": 1229558400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": 1123545600,
+              "endDate": 1259884800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": 1115683200,
+              "endDate": 1216252800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100086",
+      "firstName": "June",
+      "middleName": "J.",
+      "lastName": "Coleman",
+      "dateOfBirth": -587260800,
+      "servicePeriods": [
+        {
+          "startDate": 778809600,
+          "endDate": "09/06/1995",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": 781833600,
+              "endDate": "01/10/1995",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Bagram",
+              "startDate": "08/25/1994",
+              "endDate": 792892800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 786240000,
+              "endDate": 790560000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100087",
+      "firstName": "Ingrid",
+      "middleName": "D.",
+      "lastName": "Mensah",
+      "dateOfBirth": "08/12/1954",
+      "servicePeriods": [
+        {
+          "startDate": 1360195200,
+          "endDate": "02/07/2017",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 1476835200,
+              "endDate": 1476835200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100088",
+      "firstName": "Marlene",
+      "middleName": "S.",
+      "lastName": "Lindqvist",
+      "dateOfBirth": "12/02/1967",
+      "servicePeriods": [
+        {
+          "startDate": 1305331200,
+          "endDate": "05/14/2016",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1400371200,
+              "endDate": "04/09/2016",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "03/23/1989",
+          "endDate": "03/23/1995",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 611884800,
+              "endDate": 629596800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100089",
+      "firstName": "Ruth",
+      "lastName": "Farrell",
+      "dateOfBirth": -220320000,
+      "servicePeriods": [
+        {
+          "startDate": "05/16/2006",
+          "endDate": 1305504000,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 1277683200,
+              "endDate": 1310688000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 1175817600,
+              "endDate": 1248134400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": 1157241600,
+              "endDate": 1300060800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100090",
+      "firstName": "Esme",
+      "lastName": "Garcia",
+      "dateOfBirth": -126835200,
+      "servicePeriods": [
+        {
+          "startDate": 1328140800,
+          "endDate": "02/02/2014",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": 1332201600,
+              "endDate": "10/16/2014",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": "08/01/2013",
+              "endDate": 1413936000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1351296000,
+              "endDate": 1351296000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100091",
+      "firstName": "Simon",
+      "middleName": "H.",
+      "lastName": "Lindqvist",
+      "dateOfBirth": 384566400,
+      "servicePeriods": [
+        {
+          "startDate": 1239408000,
+          "endDate": 1491868800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 1308268800,
+              "endDate": "01/21/2013",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Phu Cat",
+              "startDate": "12/16/2013",
+              "endDate": 1435449600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Kandahar",
+              "startDate": "01/21/2011",
+              "endDate": 1316736000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100092",
+      "firstName": "Iris",
+      "lastName": "Whitfield",
+      "dateOfBirth": "04/28/1966",
+      "servicePeriods": [
+        {
+          "startDate": "04/06/2006",
+          "endDate": "04/06/2014",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Gulf Task Force",
+              "startDate": 1136592000,
+              "endDate": 1274227200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "10/27/1999",
+          "endDate": 1193443200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 960681600,
+              "endDate": 1087689600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1074384000,
+              "endDate": 1090108800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100093",
+      "firstName": "Jonah",
+      "middleName": "S.",
+      "lastName": "Garcia",
+      "dateOfBirth": -93484800,
+      "servicePeriods": [
+        {
+          "startDate": 1140220800,
+          "endDate": "02/18/2010",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": "02/19/2008",
+              "endDate": 1224374400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": 1140566400,
+              "endDate": "03/02/2006",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": 1210204800,
+              "endDate": 1217203200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100094",
+      "firstName": "Avery",
+      "middleName": "L.",
+      "lastName": "Sato",
+      "dateOfBirth": "11/19/1968",
+      "servicePeriods": [
+        {
+          "startDate": "11/11/1992",
+          "endDate": "11/11/1999",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": "01/08/1992",
+              "endDate": 901929600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100095",
+      "firstName": "Malik",
+      "lastName": "Sato",
+      "dateOfBirth": "06/02/1966",
+      "servicePeriods": [
+        {
+          "startDate": "06/18/1992",
+          "endDate": 771897600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Balad",
+              "startDate": 755308800,
+              "endDate": 755308800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 697507200,
+              "endDate": "05/22/1992",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 739756800,
+              "endDate": 739756800,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 451958400,
+          "endDate": "04/28/1987",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Da Nang",
+              "startDate": 510278400,
+              "endDate": 514684800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100096",
+      "firstName": "Luis",
+      "lastName": "Coleman",
+      "dateOfBirth": "11/16/1971",
+      "servicePeriods": [
+        {
+          "startDate": 1158451200,
+          "endDate": "09/17/2013",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": "10/01/2008",
+              "endDate": 1372291200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1283299200,
+              "endDate": 1293840000,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1055030400,
+          "endDate": "06/08/2006",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100097",
+      "firstName": "Ruth",
+      "middleName": "C.",
+      "lastName": "Brennan",
+      "dateOfBirth": "01/12/1981",
+      "servicePeriods": [
+        {
+          "startDate": 1317427200,
+          "endDate": "10/01/2015",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": "02/12/2012",
+              "endDate": 1423267200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 1302739200,
+              "endDate": "05/20/2012",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 1311292800,
+              "endDate": 1421798400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "07/14/2001",
+          "endDate": 1247529600,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1093564800,
+              "endDate": "12/27/2009",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 1086825600,
+              "endDate": 1138752000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100098",
+      "firstName": "Hana",
+      "lastName": "Brennan",
+      "dateOfBirth": -558316800,
+      "servicePeriods": [
+        {
+          "startDate": 1342310400,
+          "endDate": "07/15/2014",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ali Al Salem",
+              "startDate": 1334361600,
+              "endDate": "03/27/2014",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Rocky Flats",
+              "startDate": "03/02/2012",
+              "endDate": "12/01/2013",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "06/26/2015",
+          "endDate": "06/26/2019",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Phu Cat",
+              "startDate": 1457481600,
+              "endDate": "05/28/2018",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100099",
+      "firstName": "Owen",
+      "lastName": "Adebayo",
+      "dateOfBirth": "07/07/1956",
+      "servicePeriods": [
+        {
+          "startDate": "08/04/2005",
+          "endDate": "08/04/2013",
+          "exposures": []
+        },
+        {
+          "startDate": 813283200,
+          "endDate": 1065744000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Hanford Site",
+              "startDate": 891734400,
+              "endDate": 1026864000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Oak Ridge",
+              "startDate": 959040000,
+              "endDate": "08/07/2003",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100100",
+      "firstName": "Rafael",
+      "lastName": "Tanaka",
+      "dateOfBirth": 450316800,
+      "servicePeriods": [
+        {
+          "startDate": "07/28/2012",
+          "endDate": "07/28/2015",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": 1414022400,
+              "endDate": 1420588800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "04/12/2008",
+          "endDate": "04/12/2015",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 1319068800,
+              "endDate": 1382400000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100101",
+      "firstName": "Andre",
+      "lastName": "Haddad",
+      "dateOfBirth": 476841600,
+      "servicePeriods": [
+        {
+          "startDate": 1164240000,
+          "endDate": 1322006400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1262995200,
+              "endDate": "12/10/2011",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 1246752000,
+              "endDate": "07/05/2009",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": "12/25/2006",
+              "endDate": 1210118400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1206403200,
+          "endDate": 1458864000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ali Al Salem",
+              "startDate": "09/04/2008",
+              "endDate": "02/05/2014",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Gulf Task Force",
+              "startDate": 1225584000,
+              "endDate": 1249776000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": 1224460800,
+              "endDate": "12/24/2012",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100102",
+      "firstName": "Caleb",
+      "lastName": "Kim",
+      "dateOfBirth": "04/09/1983",
+      "servicePeriods": [
+        {
+          "startDate": 1086825600,
+          "endDate": 1181433600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 1165017600,
+              "endDate": "05/11/2007",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1310774400,
+          "endDate": 1500163200,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1367625600,
+              "endDate": "03/09/2014",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 1405814400,
+              "endDate": 1405814400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100103",
+      "firstName": "Miles",
+      "lastName": "Sullivan",
+      "dateOfBirth": 166147200,
+      "servicePeriods": [
+        {
+          "startDate": 1018569600,
+          "endDate": 1207958400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100104",
+      "firstName": "Devon",
+      "middleName": "J.",
+      "lastName": "Kowalski",
+      "dateOfBirth": "07/25/1951",
+      "servicePeriods": [
+        {
+          "startDate": "03/17/2008",
+          "endDate": 1268784000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 1200355200,
+              "endDate": 1265068800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 1200528000,
+              "endDate": "01/19/2008",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 145238400,
+          "endDate": "08/09/1981",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": 243734400,
+              "endDate": "06/19/1981",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100105",
+      "firstName": "Victor",
+      "middleName": "P.",
+      "lastName": "Patel",
+      "dateOfBirth": -197337600,
+      "servicePeriods": [
+        {
+          "startDate": 1304467200,
+          "endDate": "05/04/2018",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1294185600,
+              "endDate": 1354838400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100106",
+      "firstName": "Miles",
+      "middleName": "K.",
+      "lastName": "Okafor",
+      "dateOfBirth": "01/23/1994",
+      "servicePeriods": [
+        {
+          "startDate": 1366675200,
+          "endDate": "04/23/2020",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Kandahar",
+              "startDate": 1436832000,
+              "endDate": 1518566400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Camp Victory",
+              "startDate": 1431129600,
+              "endDate": 1532131200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "02/01/2015",
+          "endDate": 1548979200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": "10/04/2018",
+              "endDate": 1573344000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100107",
+      "firstName": "Jonah",
+      "lastName": "Silva",
+      "dateOfBirth": 302659200,
+      "servicePeriods": [
+        {
+          "startDate": "03/25/1999",
+          "endDate": "03/25/2002",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": 985478400,
+              "endDate": 985478400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Phu Cat",
+              "startDate": "05/03/2000",
+              "endDate": 1014595200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100108",
+      "firstName": "Victor",
+      "lastName": "Brooks",
+      "dateOfBirth": 78019200,
+      "servicePeriods": [
+        {
+          "startDate": 880416000,
+          "endDate": 1101340800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": 960595200,
+              "endDate": 960595200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 911692800,
+              "endDate": 1099872000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 1004054400,
+              "endDate": 1004054400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "11/21/1997",
+          "endDate": "11/21/2003",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ramadi",
+              "startDate": 937526400,
+              "endDate": 1027728000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Kandahar",
+              "startDate": "11/14/1998",
+              "endDate": "02/22/2003",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": 857001600,
+              "endDate": 939945600,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100109",
+      "firstName": "Kai",
+      "lastName": "Coleman",
+      "dateOfBirth": "11/21/1949",
+      "servicePeriods": [
+        {
+          "startDate": 1173225600,
+          "endDate": 1204848000,
+          "exposures": []
+        },
+        {
+          "startDate": 680400000,
+          "endDate": 901324800,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100110",
+      "firstName": "Sofia",
+      "middleName": "G.",
+      "lastName": "Brennan",
+      "dateOfBirth": "05/05/1958",
+      "servicePeriods": [
+        {
+          "startDate": 961977600,
+          "endDate": 1025049600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": 977702400,
+              "endDate": 1007596800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100111",
+      "firstName": "Cyrus",
+      "lastName": "Jensen",
+      "dateOfBirth": "06/19/1967",
+      "servicePeriods": [
+        {
+          "startDate": 1426032000,
+          "endDate": "03/11/2019",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": 1476057600,
+              "endDate": 1493942400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 1433980800,
+              "endDate": 1439078400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 1473379200,
+              "endDate": 1538784000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "12/26/1986",
+          "endDate": "12/26/1990",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 513561600,
+              "endDate": "08/23/1987",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": "03/23/1989",
+              "endDate": "09/08/1990",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100112",
+      "firstName": "Jordan",
+      "lastName": "Hassan",
+      "dateOfBirth": -510796800,
+      "servicePeriods": [
+        {
+          "startDate": "11/19/2003",
+          "endDate": "11/19/2008",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": "10/14/2005",
+              "endDate": "03/07/2007",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Balad",
+              "startDate": "08/05/2007",
+              "endDate": 1186272000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": "06/25/2004",
+              "endDate": "09/10/2008",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "04/25/1995",
+          "endDate": 1019692800,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Kandahar",
+              "startDate": 837907200,
+              "endDate": "01/13/1998",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": "01/16/2001",
+              "endDate": 1008979200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100113",
+      "firstName": "June",
+      "middleName": "P.",
+      "lastName": "Haddad",
+      "dateOfBirth": -116467200,
+      "servicePeriods": [
+        {
+          "startDate": "08/14/2015",
+          "endDate": 1660435200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1426809600,
+              "endDate": 1634860800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1452988800,
+              "endDate": 1607558400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": "01/09/2016",
+              "endDate": 1509494400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1214438400,
+          "endDate": "06/26/2011",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": 1227139200,
+              "endDate": 1239667200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Ramadi",
+              "startDate": 1291680000,
+              "endDate": "05/06/2011",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": "01/09/2008",
+              "endDate": "12/22/2010",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100114",
+      "firstName": "Tessa",
+      "middleName": "K.",
+      "lastName": "Young",
+      "dateOfBirth": -557625600,
+      "servicePeriods": [
+        {
+          "startDate": 95904000,
+          "endDate": 127440000,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 125798400,
+              "endDate": "12/27/1973",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 125884800,
+              "endDate": 148176000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100115",
+      "firstName": "Camille",
+      "lastName": "Hassan",
+      "dateOfBirth": -26524800,
+      "servicePeriods": [
+        {
+          "startDate": 689990400,
+          "endDate": 816220800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": "03/14/1991",
+              "endDate": 795052800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1139097600,
+          "endDate": "02/05/2009",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": 1204070400,
+              "endDate": 1248307200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1201046400,
+              "endDate": 1222041600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": "01/19/2006",
+              "endDate": "08/16/2007",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100116",
+      "firstName": "Felix",
+      "lastName": "Hassan",
+      "dateOfBirth": -381369600,
+      "servicePeriods": [
+        {
+          "startDate": "03/28/2015",
+          "endDate": 1490659200,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Camp Victory",
+              "startDate": 1430784000,
+              "endDate": 1497571200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100117",
+      "firstName": "Luis",
+      "lastName": "Whitfield",
+      "dateOfBirth": 263520000,
+      "servicePeriods": [
+        {
+          "startDate": "09/19/1998",
+          "endDate": 1158624000,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": "07/06/2003",
+              "endDate": 1165795200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": 1015804800,
+              "endDate": 1059782400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": 937872000,
+              "endDate": 1035763200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 902880000,
+          "endDate": "08/12/1999",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100118",
+      "firstName": "Elena",
+      "middleName": "C.",
+      "lastName": "Kim",
+      "dateOfBirth": "06/20/1982",
+      "servicePeriods": [
+        {
+          "startDate": 974419200,
+          "endDate": "11/17/2008",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 1108339200,
+              "endDate": "06/10/2006",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Gulf Task Force",
+              "startDate": "02/06/2002",
+              "endDate": 1177718400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100119",
+      "firstName": "Iris",
+      "middleName": "C.",
+      "lastName": "Hargrove",
+      "dateOfBirth": -520819200,
+      "servicePeriods": [
+        {
+          "startDate": 658022400,
+          "endDate": 847411200,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": "09/28/1993",
+              "endDate": 757728000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Forward Operating Base Falcon",
+              "startDate": "05/02/1990",
+              "endDate": 768268800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1335916800,
+          "endDate": "05/02/2015",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": 1340064000,
+              "endDate": 1395360000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100120",
+      "firstName": "Esme",
+      "lastName": "Jensen",
+      "dateOfBirth": "07/20/1945",
+      "servicePeriods": [
+        {
+          "startDate": "04/07/2003",
+          "endDate": "04/07/2007",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": "01/24/2005",
+              "endDate": "12/22/2007",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100121",
+      "firstName": "Jonah",
+      "middleName": "R.",
+      "lastName": "Mercer",
+      "dateOfBirth": "09/24/1957",
+      "servicePeriods": [
+        {
+          "startDate": "09/12/1996",
+          "endDate": "09/12/2002",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Ali Al Salem",
+              "startDate": "04/02/1997",
+              "endDate": 873417600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 939600000,
+              "endDate": 1013385600,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 937612800,
+          "endDate": "09/18/2001",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100122",
+      "firstName": "Hana",
+      "lastName": "Young",
+      "dateOfBirth": -710553600,
+      "servicePeriods": [
+        {
+          "startDate": "05/20/1983",
+          "endDate": 674697600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": "10/13/1989",
+              "endDate": "04/25/1990",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100123",
+      "firstName": "Malik",
+      "middleName": "M.",
+      "lastName": "Dupont",
+      "dateOfBirth": "12/04/1947",
+      "servicePeriods": [
+        {
+          "startDate": "07/27/1978",
+          "endDate": "07/27/1979",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 257212800,
+              "endDate": "05/28/1978",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 268963200,
+              "endDate": 286243200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 265852800,
+              "endDate": 310262400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "01/09/1981",
+          "endDate": 600307200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": 581558400,
+              "endDate": 627091200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Fallujah",
+              "startDate": 552355200,
+              "endDate": "11/22/1987",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100124",
+      "firstName": "Victor",
+      "lastName": "Dawson",
+      "dateOfBirth": -215136000,
+      "servicePeriods": [
+        {
+          "startDate": "08/23/2012",
+          "endDate": "08/23/2015",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1372636800,
+              "endDate": 1407628800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 1345507200,
+              "endDate": 1359936000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Nevada Test Site",
+              "startDate": "04/18/2012",
+              "endDate": 1386115200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100125",
+      "firstName": "Leila",
+      "middleName": "B.",
+      "lastName": "Garcia",
+      "dateOfBirth": 5270400,
+      "servicePeriods": [
+        {
+          "startDate": 1086825600,
+          "endDate": 1339286400,
+          "exposures": []
+        },
+        {
+          "startDate": 703036800,
+          "endDate": "04/12/1994",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": "10/02/1993",
+              "endDate": 749520000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": 743644800,
+              "endDate": "12/21/1993",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": 727833600,
+              "endDate": 731203200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100126",
+      "firstName": "Miles",
+      "middleName": "S.",
+      "lastName": "Jensen",
+      "dateOfBirth": -786585600,
+      "servicePeriods": [
+        {
+          "startDate": 1448928000,
+          "endDate": 1480550400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1445212800,
+              "endDate": "10/19/2015",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100127",
+      "firstName": "Luis",
+      "middleName": "A.",
+      "lastName": "Castillo",
+      "dateOfBirth": -609120000,
+      "servicePeriods": [
+        {
+          "startDate": "09/16/1984",
+          "endDate": "09/16/1987",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": "02/18/1985",
+              "endDate": "03/19/1986",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "07/13/1986",
+          "endDate": "07/13/1993",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": 694656000,
+              "endDate": 703468800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100128",
+      "firstName": "Cyrus",
+      "lastName": "Fischer",
+      "dateOfBirth": -55900800,
+      "servicePeriods": [
+        {
+          "startDate": "11/11/2012",
+          "endDate": "11/11/2014",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ramadi",
+              "startDate": 1376956800,
+              "endDate": 1389484800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Balad",
+              "startDate": 1329868800,
+              "endDate": 1339027200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100129",
+      "firstName": "Nora",
+      "lastName": "Okafor",
+      "dateOfBirth": "04/02/1982",
+      "servicePeriods": [
+        {
+          "startDate": 1062806400,
+          "endDate": 1283731200,
+          "exposures": []
+        },
+        {
+          "startDate": 1027209600,
+          "endDate": "07/21/2003",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Gulf Task Force",
+              "startDate": "02/20/2002",
+              "endDate": 1027296000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100130",
+      "firstName": "Andre",
+      "lastName": "Young",
+      "dateOfBirth": "07/23/1976",
+      "servicePeriods": [
+        {
+          "startDate": 1222041600,
+          "endDate": 1442880000,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": 1242172800,
+              "endDate": "06/08/2010",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": "01/14/2011",
+              "endDate": 1316044800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Ramadi",
+              "startDate": 1248480000,
+              "endDate": "08/04/2010",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100131",
+      "firstName": "Felix",
+      "lastName": "Young",
+      "dateOfBirth": -643507200,
+      "servicePeriods": [
+        {
+          "startDate": "10/04/1979",
+          "endDate": "10/04/1985",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 285811200,
+              "endDate": 480384000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100132",
+      "firstName": "Marcus",
+      "middleName": "M.",
+      "lastName": "Tanaka",
+      "dateOfBirth": -204854400,
+      "servicePeriods": [
+        {
+          "startDate": 852508800,
+          "endDate": "01/06/2002",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": 929923200,
+              "endDate": 938304000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100133",
+      "firstName": "Nadia",
+      "lastName": "Silva",
+      "dateOfBirth": -89251200,
+      "servicePeriods": [
+        {
+          "startDate": "04/17/1998",
+          "endDate": "04/17/2006",
+          "exposures": []
+        },
+        {
+          "startDate": 520300800,
+          "endDate": 741225600,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Gulf Task Force",
+              "startDate": "12/11/1991",
+              "endDate": "02/24/1992",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Balad",
+              "startDate": 689904000,
+              "endDate": 689904000,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100134",
+      "firstName": "Marcus",
+      "lastName": "Patel",
+      "dateOfBirth": 566006400,
+      "servicePeriods": [
+        {
+          "startDate": 1321401600,
+          "endDate": "11/16/2016",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100135",
+      "firstName": "Maya",
+      "lastName": "Young",
+      "dateOfBirth": -141091200,
+      "servicePeriods": [
+        {
+          "startDate": "12/03/1990",
+          "endDate": 912643200,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": 753494400,
+              "endDate": "10/05/1997",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100136",
+      "firstName": "Jordan",
+      "middleName": "L.",
+      "lastName": "Okafor",
+      "dateOfBirth": "09/19/1952",
+      "servicePeriods": [
+        {
+          "startDate": "08/25/1997",
+          "endDate": "08/25/2005",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Rocky Flats",
+              "startDate": 925084800,
+              "endDate": "11/02/2002",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Gulf Task Force",
+              "startDate": 855360000,
+              "endDate": 1077235200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 1045958400,
+              "endDate": 1133913600,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100137",
+      "firstName": "Maya",
+      "middleName": "E.",
+      "lastName": "Kowalski",
+      "dateOfBirth": -781142400,
+      "servicePeriods": [
+        {
+          "startDate": "08/12/1974",
+          "endDate": 271728000,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Gulf Task Force",
+              "startDate": "08/12/1974",
+              "endDate": 145497600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Kandahar",
+              "startDate": 160617600,
+              "endDate": "07/23/1976",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "06/23/1984",
+          "endDate": 488332800,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 453859200,
+              "endDate": "11/20/1985",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Rocky Flats",
+              "startDate": 458265600,
+              "endDate": "08/17/1985",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100138",
+      "firstName": "Victor",
+      "middleName": "K.",
+      "lastName": "Hassan",
+      "dateOfBirth": "09/10/1963",
+      "servicePeriods": [
+        {
+          "startDate": 1198540800,
+          "endDate": "12/25/2008",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 1171065600,
+              "endDate": 1207094400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Kandahar",
+              "startDate": 1179878400,
+              "endDate": 1217116800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Phu Cat",
+              "startDate": 1188000000,
+              "endDate": 1198540800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100139",
+      "firstName": "Owen",
+      "lastName": "Young",
+      "dateOfBirth": -496195200,
+      "servicePeriods": [
+        {
+          "startDate": "09/14/1997",
+          "endDate": 1000425600,
+          "exposures": []
+        },
+        {
+          "startDate": "09/08/1993",
+          "endDate": 873676800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": 732758400,
+              "endDate": 874281600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": "06/19/1994",
+              "endDate": 853804800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100140",
+      "firstName": "Caleb",
+      "middleName": "S.",
+      "lastName": "Whitfield",
+      "dateOfBirth": 718156800,
+      "servicePeriods": [
+        {
+          "startDate": 1366416000,
+          "endDate": 1461110400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Nevada Test Site",
+              "startDate": 1402617600,
+              "endDate": 1406851200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": 1385337600,
+              "endDate": 1452038400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": 1364947200,
+              "endDate": 1455148800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100141",
+      "firstName": "Iris",
+      "middleName": "E.",
+      "lastName": "Lindqvist",
+      "dateOfBirth": 582336000,
+      "servicePeriods": [
+        {
+          "startDate": "05/08/2012",
+          "endDate": 1399507200,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1326585600,
+              "endDate": 1374019200,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1215734400,
+          "endDate": 1436572800,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": "12/03/2011",
+              "endDate": 1331164800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": "03/28/2012",
+              "endDate": 1337817600,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100142",
+      "firstName": "Cyrus",
+      "middleName": "R.",
+      "lastName": "Young",
+      "dateOfBirth": 101606400,
+      "servicePeriods": [
+        {
+          "startDate": 739497600,
+          "endDate": "06/08/1994",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Nevada Test Site",
+              "startDate": 732931200,
+              "endDate": 759196800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Gulf Task Force",
+              "startDate": "09/19/1993",
+              "endDate": "10/21/1993",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100143",
+      "firstName": "Kai",
+      "lastName": "Hargrove",
+      "dateOfBirth": -337824000,
+      "servicePeriods": [
+        {
+          "startDate": 593740800,
+          "endDate": "10/25/1991",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Da Nang",
+              "startDate": 594432000,
+              "endDate": 674956800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "07/01/1990",
+          "endDate": 836179200,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 737337600,
+              "endDate": 801187200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": 803606400,
+              "endDate": 803606400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100144",
+      "firstName": "Luis",
+      "lastName": "Tanaka",
+      "dateOfBirth": 254102400,
+      "servicePeriods": [
+        {
+          "startDate": 1276732800,
+          "endDate": "06/17/2013",
+          "exposures": []
+        },
+        {
+          "startDate": 866937600,
+          "endDate": "06/22/1999",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": 878860800,
+              "endDate": 885600000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": "03/20/1998",
+              "endDate": "08/20/1998",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100145",
+      "firstName": "Jordan",
+      "lastName": "Garcia",
+      "dateOfBirth": 202435200,
+      "servicePeriods": [
+        {
+          "startDate": "06/12/1998",
+          "endDate": 1118534400,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": 936662400,
+              "endDate": 1081641600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 977788800,
+              "endDate": 1097107200,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100146",
+      "firstName": "June",
+      "lastName": "Elliott",
+      "dateOfBirth": 245376000,
+      "servicePeriods": [
+        {
+          "startDate": "01/17/2000",
+          "endDate": "01/17/2005",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1057968000,
+              "endDate": "12/08/2005",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "03/18/2015",
+          "endDate": "03/18/2021",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": 1458604800,
+              "endDate": "12/13/2016",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Balad",
+              "startDate": "04/04/2016",
+              "endDate": "09/22/2021",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100147",
+      "firstName": "Luis",
+      "middleName": "R.",
+      "lastName": "Brennan",
+      "dateOfBirth": 550195200,
+      "servicePeriods": [
+        {
+          "startDate": "12/22/2010",
+          "endDate": "12/22/2012",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": 1291334400,
+              "endDate": "12/03/2010",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": 1303430400,
+              "endDate": 1308873600,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1320192000,
+              "endDate": 1344902400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100148",
+      "firstName": "Grant",
+      "middleName": "H.",
+      "lastName": "Lindqvist",
+      "dateOfBirth": "02/12/1991",
+      "servicePeriods": [
+        {
+          "startDate": 1300233600,
+          "endDate": "03/16/2015",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": "03/07/2014",
+              "endDate": 1394323200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": 1324771200,
+              "endDate": "09/02/2013",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "10/11/2013",
+          "endDate": "10/11/2021",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fallujah",
+              "startDate": 1512259200,
+              "endDate": 1549065600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": 1468540800,
+              "endDate": 1626393600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1358899200,
+              "endDate": 1584662400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100149",
+      "firstName": "Malik",
+      "lastName": "Chen",
+      "dateOfBirth": "06/24/1962",
+      "servicePeriods": [
+        {
+          "startDate": 368755200,
+          "endDate": 463449600,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 395539200,
+              "endDate": 443491200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": 393206400,
+              "endDate": 393465600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 422409600,
+              "endDate": "08/02/1983",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100150",
+      "firstName": "Iris",
+      "lastName": "Haddad",
+      "dateOfBirth": 177811200,
+      "servicePeriods": [
+        {
+          "startDate": 1030320000,
+          "endDate": 1251244800,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": 1214524800,
+              "endDate": 1214524800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 1013385600,
+              "endDate": 1082937600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Al Asad",
+              "startDate": "05/14/2006",
+              "endDate": 1258675200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "09/05/1997",
+          "endDate": 1031184000,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": 880502400,
+              "endDate": "02/23/2002",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 876528000,
+              "endDate": 994636800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100151",
+      "firstName": "Owen",
+      "lastName": "Fischer",
+      "dateOfBirth": "05/19/1980",
+      "servicePeriods": [
+        {
+          "startDate": "10/02/2006",
+          "endDate": "10/02/2014",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1205193600,
+              "endDate": 1245801600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": "08/18/2008",
+              "endDate": 1371254400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Nevada Test Site",
+              "startDate": "12/02/2008",
+              "endDate": "05/15/2010",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100152",
+      "firstName": "Delia",
+      "lastName": "Adebayo",
+      "dateOfBirth": -180576000,
+      "servicePeriods": [
+        {
+          "startDate": "12/05/1990",
+          "endDate": "12/05/1993",
+          "exposures": []
+        },
+        {
+          "startDate": "01/15/1996",
+          "endDate": 1011052800,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100153",
+      "firstName": "Camille",
+      "middleName": "H.",
+      "lastName": "Ivanova",
+      "dateOfBirth": 60566400,
+      "servicePeriods": [
+        {
+          "startDate": 627868800,
+          "endDate": 754099200,
+          "exposures": []
+        },
+        {
+          "startDate": "05/02/2010",
+          "endDate": "05/02/2016",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Balad",
+              "startDate": "03/11/2011",
+              "endDate": "03/11/2011",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Kandahar",
+              "startDate": 1418428800,
+              "endDate": "12/20/2014",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": 1346025600,
+              "endDate": 1446681600,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100154",
+      "firstName": "Jordan",
+      "middleName": "R.",
+      "lastName": "Chen",
+      "dateOfBirth": "05/26/1977",
+      "servicePeriods": [
+        {
+          "startDate": 1011657600,
+          "endDate": "01/22/2008",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 1108944000,
+              "endDate": 1160697600,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100155",
+      "firstName": "Luis",
+      "lastName": "Dawson",
+      "dateOfBirth": "10/07/1986",
+      "servicePeriods": [
+        {
+          "startDate": "02/04/2015",
+          "endDate": 1580774400,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": 1451865600,
+              "endDate": 1566864000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": "12/14/2018",
+              "endDate": 1596412800,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100156",
+      "firstName": "Noah",
+      "middleName": "D.",
+      "lastName": "Dawson",
+      "dateOfBirth": 4492800,
+      "servicePeriods": [
+        {
+          "startDate": "10/18/1990",
+          "endDate": 719366400,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Ali Al Salem",
+              "startDate": 648518400,
+              "endDate": "12/04/1992",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "11/26/1999",
+          "endDate": "11/26/2004",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": 925776000,
+              "endDate": 938908800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1013040000,
+              "endDate": "03/03/2002",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Fort McClellan",
+              "startDate": 1006387200,
+              "endDate": "09/13/2004",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100157",
+      "firstName": "Caleb",
+      "middleName": "K.",
+      "lastName": "Brennan",
+      "dateOfBirth": -19872000,
+      "servicePeriods": [
+        {
+          "startDate": 579225600,
+          "endDate": 673833600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": 596937600,
+              "endDate": 596937600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": "02/12/1989",
+              "endDate": 632966400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": 574214400,
+              "endDate": 653184000,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1118707200,
+          "endDate": "06/14/2006",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1125187200,
+              "endDate": 1149292800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Kandahar",
+              "startDate": 1118620800,
+              "endDate": 1153958400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Nevada Test Site",
+              "startDate": "12/23/2005",
+              "endDate": 1135296000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100158",
+      "firstName": "Devon",
+      "lastName": "Hassan",
+      "dateOfBirth": "01/11/1969",
+      "servicePeriods": [
+        {
+          "startDate": "06/17/1996",
+          "endDate": 961200000,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": "07/10/1999",
+              "endDate": "02/25/2000",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 591408000,
+          "endDate": 843868800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 680486400,
+              "endDate": 752112000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 723513600,
+              "endDate": "09/26/1993",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100159",
+      "firstName": "Malik",
+      "lastName": "Chen",
+      "dateOfBirth": "04/21/1972",
+      "servicePeriods": [
+        {
+          "startDate": 858816000,
+          "endDate": 1048118400,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Phu Cat",
+              "startDate": 921369600,
+              "endDate": 981331200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Balad",
+              "startDate": 1024099200,
+              "endDate": 1063584000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 891561600,
+              "endDate": "04/03/1998",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100160",
+      "firstName": "Elena",
+      "lastName": "Hargrove",
+      "dateOfBirth": -689472000,
+      "servicePeriods": [
+        {
+          "startDate": "03/25/1993",
+          "endDate": 859248000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": 798336000,
+              "endDate": 876614400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100161",
+      "firstName": "Rafael",
+      "middleName": "G.",
+      "lastName": "Brennan",
+      "dateOfBirth": -235267200,
+      "servicePeriods": [
+        {
+          "startDate": "01/24/1990",
+          "endDate": "01/24/1994",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 635644800,
+              "endDate": "03/11/1991",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Oak Ridge",
+              "startDate": 703296000,
+              "endDate": "02/22/1993",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100162",
+      "firstName": "Priya",
+      "middleName": "N.",
+      "lastName": "Alvarez",
+      "dateOfBirth": "01/22/1966",
+      "servicePeriods": [
+        {
+          "startDate": 605750400,
+          "endDate": 700444800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": 608169600,
+              "endDate": 654825600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Da Nang",
+              "startDate": "09/10/1989",
+              "endDate": 692409600,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100163",
+      "firstName": "Devon",
+      "middleName": "C.",
+      "lastName": "Vargas",
+      "dateOfBirth": 388627200,
+      "servicePeriods": [
+        {
+          "startDate": 1180051200,
+          "endDate": "05/25/2009",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 1181779200,
+              "endDate": 1257120000,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100164",
+      "firstName": "Miles",
+      "lastName": "Hargrove",
+      "dateOfBirth": -296611200,
+      "servicePeriods": [
+        {
+          "startDate": "03/07/1983",
+          "endDate": "03/07/1988",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 458092800,
+              "endDate": 464832000,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Da Nang",
+              "startDate": 420336000,
+              "endDate": 420336000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "07/02/1993",
+          "endDate": 773107200,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": "07/01/1993",
+              "endDate": 768268800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 748742400,
+              "endDate": 750124800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Oak Ridge",
+              "startDate": 748656000,
+              "endDate": 762912000,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100165",
+      "firstName": "Caleb",
+      "middleName": "B.",
+      "lastName": "Farrell",
+      "dateOfBirth": "12/07/1951",
+      "servicePeriods": [
+        {
+          "startDate": "05/11/1988",
+          "endDate": "05/11/1995",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": "07/06/1988",
+              "endDate": "07/06/1988",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 3,
+              "location": "Bagram",
+              "startDate": 576547200,
+              "endDate": 784252800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": "11/07/1989",
+              "endDate": "02/13/1993",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100166",
+      "firstName": "Devon",
+      "middleName": "K.",
+      "lastName": "Jensen",
+      "dateOfBirth": 745977600,
+      "servicePeriods": [
+        {
+          "startDate": "06/22/2014",
+          "endDate": 1466553600,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Bagram",
+              "startDate": 1448409600,
+              "endDate": "11/25/2015",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "09/06/2015",
+          "endDate": "09/06/2017",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ali Al Salem",
+              "startDate": 1475884800,
+              "endDate": 1482019200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Nevada Test Site",
+              "startDate": 1448928000,
+              "endDate": 1487030400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100167",
+      "firstName": "Nora",
+      "middleName": "B.",
+      "lastName": "Chen",
+      "dateOfBirth": -305856000,
+      "servicePeriods": [
+        {
+          "startDate": "07/04/2008",
+          "endDate": 1246665600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": "09/20/2008",
+              "endDate": "11/23/2009",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 721094400,
+          "endDate": 910396800,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 766627200,
+              "endDate": 851644800,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Forward Operating Base Falcon",
+              "startDate": "07/19/1992",
+              "endDate": 906854400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100168",
+      "firstName": "Grant",
+      "lastName": "Sato",
+      "dateOfBirth": "05/26/1990",
+      "servicePeriods": [
+        {
+          "startDate": 1445817600,
+          "endDate": "10/26/2017",
+          "exposures": []
+        },
+        {
+          "startDate": "09/05/2008",
+          "endDate": "09/05/2010",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100169",
+      "firstName": "Maya",
+      "middleName": "E.",
+      "lastName": "Hassan",
+      "dateOfBirth": 645321600,
+      "servicePeriods": [
+        {
+          "startDate": "02/10/2010",
+          "endDate": "02/10/2012",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Fort McClellan",
+              "startDate": "03/26/2011",
+              "endDate": 1343174400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 1290124800,
+              "endDate": "03/06/2012",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": "02/16/2010",
+              "endDate": "08/09/2012",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1257292800,
+          "endDate": "11/04/2010",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": "08/16/2009",
+              "endDate": 1250380800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100170",
+      "firstName": "Nora",
+      "middleName": "S.",
+      "lastName": "Silva",
+      "dateOfBirth": "02/01/1972",
+      "servicePeriods": [
+        {
+          "startDate": 1154822400,
+          "endDate": 1186358400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100171",
+      "firstName": "Ingrid",
+      "middleName": "E.",
+      "lastName": "Elliott",
+      "dateOfBirth": 744940800,
+      "servicePeriods": [
+        {
+          "startDate": 1337731200,
+          "endDate": "05/23/2018",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": "12/19/2013",
+              "endDate": "09/25/2017",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Oak Ridge",
+              "startDate": "10/01/2013",
+              "endDate": "10/02/2014",
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "05/04/2012",
+          "endDate": 1462320000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1387324800,
+              "endDate": "09/02/2014",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 1430006400,
+              "endDate": 1430438400,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100172",
+      "firstName": "Priya",
+      "middleName": "T.",
+      "lastName": "Adebayo",
+      "dateOfBirth": "01/19/1969",
+      "servicePeriods": [
+        {
+          "startDate": 1375747200,
+          "endDate": "08/06/2021",
+          "exposures": []
+        },
+        {
+          "startDate": "06/20/1991",
+          "endDate": "06/20/1998",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Gulf Task Force",
+              "startDate": 821145600,
+              "endDate": "04/15/1997",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100173",
+      "firstName": "Elliot",
+      "lastName": "Dupont",
+      "dateOfBirth": "03/27/1951",
+      "servicePeriods": [
+        {
+          "startDate": 1451260800,
+          "endDate": 1640649600,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100174",
+      "firstName": "Nadia",
+      "middleName": "P.",
+      "lastName": "Dawson",
+      "dateOfBirth": "11/28/1988",
+      "servicePeriods": [
+        {
+          "startDate": "09/17/2006",
+          "endDate": 1410912000,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": "03/07/2013",
+              "endDate": 1412294400,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": "11/23/2008",
+          "endDate": 1448236800,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Ali Al Salem",
+              "startDate": 1216339200,
+              "endDate": "06/12/2015",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Fallujah",
+              "startDate": 1260057600,
+              "endDate": 1340236800,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100175",
+      "firstName": "Malik",
+      "lastName": "Mercer",
+      "dateOfBirth": "02/06/1971",
+      "servicePeriods": [
+        {
+          "startDate": "01/13/1993",
+          "endDate": 853113600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": 826156800,
+              "endDate": "03/23/1996",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Gulf Task Force",
+              "startDate": 834105600,
+              "endDate": 834105600,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": "03/28/1994",
+              "endDate": 787190400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100176",
+      "firstName": "Ruth",
+      "lastName": "Moreau",
+      "dateOfBirth": "01/20/1954",
+      "servicePeriods": [
+        {
+          "startDate": 1061769600,
+          "endDate": "08/25/2010",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1072137600,
+              "endDate": "04/18/2008",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100177",
+      "firstName": "Cyrus",
+      "lastName": "Castillo",
+      "dateOfBirth": "06/16/1950",
+      "servicePeriods": [
+        {
+          "startDate": "12/25/1982",
+          "endDate": 504316800,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 421200000,
+              "endDate": 462499200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Camp Victory",
+              "startDate": 471830400,
+              "endDate": 493084800,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "12/16/1968",
+          "endDate": "12/16/1969",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Balad",
+              "startDate": -59529600,
+              "endDate": -9417600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 1,
+              "location": "Nevada Test Site",
+              "startDate": "07/20/1968",
+              "endDate": "09/01/1968",
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100178",
+      "firstName": "Priya",
+      "middleName": "N.",
+      "lastName": "Farrell",
+      "dateOfBirth": "10/19/1954",
+      "servicePeriods": [
+        {
+          "startDate": 809913600,
+          "endDate": "09/01/1998",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Rocky Flats",
+              "startDate": 803952000,
+              "endDate": 861235200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100179",
+      "firstName": "June",
+      "middleName": "H.",
+      "lastName": "Hassan",
+      "dateOfBirth": "09/04/1951",
+      "servicePeriods": [
+        {
+          "startDate": 1177718400,
+          "endDate": "04/28/2011",
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100180",
+      "firstName": "Marcus",
+      "lastName": "Okafor",
+      "dateOfBirth": -576806400,
+      "servicePeriods": [
+        {
+          "startDate": 535161600,
+          "endDate": 787622400,
+          "exposures": []
+        },
+        {
+          "startDate": 512265600,
+          "endDate": "03/27/1993",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Al Asad",
+              "startDate": "04/07/1991",
+              "endDate": 670982400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100181",
+      "firstName": "Jonah",
+      "lastName": "Brennan",
+      "dateOfBirth": -331257600,
+      "servicePeriods": [
+        {
+          "startDate": "09/02/1995",
+          "endDate": "09/02/2002",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": 877564800,
+              "endDate": 977875200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 3,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 886291200,
+              "endDate": "05/11/2000",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 5,
+              "location": "Rocky Flats",
+              "startDate": 832636800,
+              "endDate": "04/16/1997",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 390355200,
+          "endDate": "05/16/1988",
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Fort McClellan",
+              "startDate": 563241600,
+              "endDate": "11/07/1987",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100182",
+      "firstName": "Simon",
+      "lastName": "Bennett",
+      "dateOfBirth": -557366400,
+      "servicePeriods": [
+        {
+          "startDate": 1292112000,
+          "endDate": 1418342400,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100183",
+      "firstName": "Jordan",
+      "middleName": "C.",
+      "lastName": "Whitfield",
+      "dateOfBirth": "02/27/1974",
+      "servicePeriods": [
+        {
+          "startDate": 771292800,
+          "endDate": "06/11/1996",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Cam Ranh Bay",
+              "startDate": 778550400,
+              "endDate": 778550400,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "01/24/2007",
+          "endDate": 1232755200,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": 1187913600,
+              "endDate": "07/03/2008",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Al Asad",
+              "startDate": 1183593600,
+              "endDate": 1245110400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Cam Ranh Bay",
+              "startDate": "05/16/2007",
+              "endDate": 1230163200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100184",
+      "firstName": "Iris",
+      "middleName": "M.",
+      "lastName": "Elliott",
+      "dateOfBirth": 116726400,
+      "servicePeriods": [
+        {
+          "startDate": 861321600,
+          "endDate": "04/18/2003",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Bagram",
+              "startDate": 903916800,
+              "endDate": 1064707200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": 981676800,
+              "endDate": 1066867200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": 955497600,
+              "endDate": 1053561600,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 794620800,
+          "endDate": 952473600,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": 905558400,
+              "endDate": "10/26/2000",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100185",
+      "firstName": "Tessa",
+      "middleName": "C.",
+      "lastName": "Mercer",
+      "dateOfBirth": "05/17/1969",
+      "servicePeriods": [
+        {
+          "startDate": "03/21/1999",
+          "endDate": "03/21/2002",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Ramadi",
+              "startDate": 920764800,
+              "endDate": 990489600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": "05/11/2000",
+              "endDate": 958003200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": "02/15/1999",
+              "endDate": "05/22/2002",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1389657600,
+          "endDate": 1610582400,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Da Nang",
+              "startDate": 1401235200,
+              "endDate": 1577923200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Fort McClellan",
+              "startDate": 1474675200,
+              "endDate": "12/20/2019",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100186",
+      "firstName": "Miles",
+      "lastName": "Kowalski",
+      "dateOfBirth": -477964800,
+      "servicePeriods": [
+        {
+          "startDate": 91152000,
+          "endDate": 280454400,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 143596800,
+              "endDate": 159235200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Hanford Site",
+              "startDate": "11/13/1972",
+              "endDate": 161308800,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": 145843200,
+              "endDate": 161136000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": "03/07/2006",
+          "endDate": "03/07/2010",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": "10/04/2009",
+              "endDate": "10/04/2009",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Al Asad",
+              "startDate": 1210118400,
+              "endDate": 1279584000,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Cam Ranh Bay",
+              "startDate": "09/17/2006",
+              "endDate": "04/19/2007",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100187",
+      "firstName": "Rafael",
+      "lastName": "Farrell",
+      "dateOfBirth": "02/07/1995",
+      "servicePeriods": [
+        {
+          "startDate": "04/03/2013",
+          "endDate": "04/03/2021",
+          "exposures": []
+        },
+        {
+          "startDate": 1367884800,
+          "endDate": 1430956800,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100188",
+      "firstName": "Luis",
+      "lastName": "Elliott",
+      "dateOfBirth": "05/15/1976",
+      "servicePeriods": [
+        {
+          "startDate": "04/28/2003",
+          "endDate": 1083110400,
+          "exposures": []
+        },
+        {
+          "startDate": "05/27/2012",
+          "endDate": 1590537600,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": "12/10/2018",
+              "endDate": 1574467200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 1538784000,
+              "endDate": "11/14/2020",
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 2
+    },
+    {
+      "recordId": "A-100189",
+      "firstName": "Theo",
+      "lastName": "Castillo",
+      "dateOfBirth": 704160000,
+      "servicePeriods": [
+        {
+          "startDate": "10/05/2012",
+          "endDate": "10/05/2019",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Phu Cat",
+              "startDate": 1521072000,
+              "endDate": 1548288000,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1345766400,
+          "endDate": 1471996800,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Oak Ridge",
+              "startDate": 1431734400,
+              "endDate": 1431734400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100190",
+      "firstName": "Tessa",
+      "middleName": "D.",
+      "lastName": "Farrell",
+      "dateOfBirth": "12/04/1989",
+      "servicePeriods": [
+        {
+          "startDate": "08/06/2013",
+          "endDate": "08/06/2016",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": 1426550400,
+              "endDate": 1426550400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": "06/23/2013",
+              "endDate": 1424390400,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 4,
+              "location": "Ramadi",
+              "startDate": "05/27/2015",
+              "endDate": "05/27/2015",
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1347408000,
+          "endDate": "09/12/2016",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Kandahar",
+              "startDate": 1333584000,
+              "endDate": 1370822400,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100191",
+      "firstName": "Caleb",
+      "lastName": "Whitfield",
+      "dateOfBirth": -48729600,
+      "servicePeriods": [
+        {
+          "startDate": "12/05/2005",
+          "endDate": 1386201600,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Rocky Flats",
+              "startDate": 1344556800,
+              "endDate": 1346889600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Camp Victory",
+              "startDate": "01/10/2011",
+              "endDate": "10/26/2013",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 4,
+              "location": "Fallujah",
+              "startDate": 1182643200,
+              "endDate": 1210636800,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100192",
+      "firstName": "Victor",
+      "lastName": "Rivas",
+      "dateOfBirth": 444009600,
+      "servicePeriods": [
+        {
+          "startDate": "12/12/2002",
+          "endDate": "12/12/2004",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fallujah",
+              "startDate": 1035331200,
+              "endDate": 1091404800,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": 1268265600,
+          "endDate": 1331424000,
+          "exposures": [
+            {
+              "typeCode": 5,
+              "location": "Al Asad",
+              "startDate": 1309478400,
+              "endDate": 1309478400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100193",
+      "firstName": "June",
+      "lastName": "Sullivan",
+      "dateOfBirth": 676857600,
+      "servicePeriods": [
+        {
+          "startDate": 1272153600,
+          "endDate": "04/25/2015",
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Rocky Flats",
+              "startDate": 1298851200,
+              "endDate": 1418169600,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 1373846400,
+              "endDate": 1418601600,
+              "confidenceCode": 1
+            }
+          ]
+        },
+        {
+          "startDate": 1279584000,
+          "endDate": 1437350400,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Cam Ranh Bay",
+              "startDate": 1289865600,
+              "endDate": 1346025600,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100194",
+      "firstName": "Leila",
+      "middleName": "P.",
+      "lastName": "Whitfield",
+      "dateOfBirth": -627609600,
+      "servicePeriods": [
+        {
+          "startDate": 330912000,
+          "endDate": 520214400,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Oak Ridge",
+              "startDate": "06/24/1985",
+              "endDate": "01/14/1986",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Ramadi",
+              "startDate": 470016000,
+              "endDate": "11/23/1984",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Gulf Task Force",
+              "startDate": 439344000,
+              "endDate": 505699200,
+              "confidenceCode": 1
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100195",
+      "firstName": "Tessa",
+      "middleName": "P.",
+      "lastName": "Jensen",
+      "dateOfBirth": -498614400,
+      "servicePeriods": [
+        {
+          "startDate": 260496000,
+          "endDate": 292032000,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Hanford Site",
+              "startDate": 255484800,
+              "endDate": "05/03/1978",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": 265075200,
+              "endDate": "08/19/1978",
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 1,
+              "location": "Al Asad",
+              "startDate": 282009600,
+              "endDate": 283651200,
+              "confidenceCode": 2
+            }
+          ]
+        },
+        {
+          "startDate": 1403308800,
+          "endDate": 1624233600,
+          "exposures": []
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100196",
+      "firstName": "Andre",
+      "middleName": "L.",
+      "lastName": "Tanaka",
+      "dateOfBirth": "01/12/1964",
+      "servicePeriods": [
+        {
+          "startDate": 836956800,
+          "endDate": "07/10/1999",
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Camp Victory",
+              "startDate": 858470400,
+              "endDate": 906508800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Ramadi",
+              "startDate": 898732800,
+              "endDate": "06/25/1998",
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "04/25/2009",
+          "endDate": 1272153600,
+          "exposures": [
+            {
+              "typeCode": 4,
+              "location": "Camp Victory",
+              "startDate": "02/11/2009",
+              "endDate": 1262304000,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 2,
+              "location": "Hanford Site",
+              "startDate": 1241395200,
+              "endDate": 1288828800,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 1,
+              "location": "Forward Operating Base Falcon",
+              "startDate": 1252627200,
+              "endDate": 1252627200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100197",
+      "firstName": "Delia",
+      "middleName": "A.",
+      "lastName": "Lindqvist",
+      "dateOfBirth": -78019200,
+      "servicePeriods": [
+        {
+          "startDate": 1255996800,
+          "endDate": 1508457600,
+          "exposures": [
+            {
+              "typeCode": 3,
+              "location": "Nevada Test Site",
+              "startDate": 1304899200,
+              "endDate": 1494806400,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": 1465603200,
+              "endDate": 1465603200,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": 1424995200,
+              "endDate": 1441411200,
+              "confidenceCode": 3
+            }
+          ]
+        },
+        {
+          "startDate": "06/19/1988",
+          "endDate": "06/19/1991",
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Oak Ridge",
+              "startDate": "06/26/1990",
+              "endDate": 646358400,
+              "confidenceCode": 3
+            },
+            {
+              "typeCode": 4,
+              "location": "Gulf Task Force",
+              "startDate": "03/15/1989",
+              "endDate": 637459200,
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 2,
+              "location": "Da Nang",
+              "startDate": 659750400,
+              "endDate": 659750400,
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100198",
+      "firstName": "Rafael",
+      "lastName": "Vargas",
+      "dateOfBirth": -693878400,
+      "servicePeriods": [
+        {
+          "startDate": "09/25/1997",
+          "endDate": 938217600,
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Hanford Site",
+              "startDate": "02/14/1998",
+              "endDate": 902275200,
+              "confidenceCode": 3
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100199",
+      "firstName": "Theo",
+      "lastName": "Castillo",
+      "dateOfBirth": 696470400,
+      "servicePeriods": [
+        {
+          "startDate": "02/25/2014",
+          "endDate": "02/25/2016",
+          "exposures": [
+            {
+              "typeCode": 1,
+              "location": "Fort McClellan",
+              "startDate": 1398643200,
+              "endDate": "04/28/2014",
+              "confidenceCode": 1
+            },
+            {
+              "typeCode": 5,
+              "location": "Gulf Task Force",
+              "startDate": "01/23/2014",
+              "endDate": "07/22/2014",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    },
+    {
+      "recordId": "A-100200",
+      "firstName": "Grant",
+      "lastName": "Hassan",
+      "dateOfBirth": "04/02/1971",
+      "servicePeriods": [
+        {
+          "startDate": 1403049600,
+          "endDate": 1466208000,
+          "exposures": [
+            {
+              "typeCode": 2,
+              "location": "Fallujah",
+              "startDate": 1410220800,
+              "endDate": "07/25/2016",
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 5,
+              "location": "Ali Al Salem",
+              "startDate": "10/10/2015",
+              "endDate": 1444435200,
+              "confidenceCode": 2
+            },
+            {
+              "typeCode": 3,
+              "location": "Oak Ridge",
+              "startDate": 1432425600,
+              "endDate": "08/25/2016",
+              "confidenceCode": 2
+            }
+          ]
+        }
+      ],
+      "recordStatus": 1
+    }
+  ]
+}

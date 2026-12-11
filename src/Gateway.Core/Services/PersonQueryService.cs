@@ -1,0 +1,102 @@
+using Gateway.Core.Models;
+using Gateway.Core.Ports;
+using Gateway.Core.Upstream;
+
+namespace Gateway.Core.Services;
+
+public sealed class PersonQueryService(
+    IPersonDirectory directory,
+    IEntitlementStore entitlements,
+    IUpstreamRecordSource upstream,
+    IPersonCache cache,
+    TimeProvider timeProvider,
+    TimeSpan? freshTtl = null)
+{
+    private readonly TimeSpan _freshTtl = freshTtl ?? TimeSpan.FromSeconds(60);
+
+    public async Task<PersonReadResult?> GetPersonAsync(
+        string clientId,
+        string consumerPersonId,
+        CancellationToken cancellationToken)
+    {
+        if (!await entitlements.IsEntitledAsync(clientId, consumerPersonId, cancellationToken))
+        {
+            return null;
+        }
+
+        var cached = await cache.GetAsync(consumerPersonId, cancellationToken);
+        var now = timeProvider.GetUtcNow();
+
+        if (cached is not null && now - cached.FetchedAt <= _freshTtl)
+        {
+            return new PersonReadResult(cached.Summary, cached.Exposures, IsStale: false, StaleAgeSeconds: 0);
+        }
+
+        try
+        {
+            var record = await GetRecordAsync(consumerPersonId, cancellationToken);
+            if (record is null)
+            {
+                return null;
+            }
+
+            var summary = UpstreamMapper.MapSummary(record, consumerPersonId);
+            var exposures = UpstreamMapper.MapExposures(record);
+            var data = new CachedPersonData(summary, exposures, now);
+            await cache.SetAsync(consumerPersonId, data, cancellationToken);
+
+            return new PersonReadResult(summary, exposures, IsStale: false, StaleAgeSeconds: 0);
+        }
+        catch (UpstreamUnavailableException) when (cached is not null)
+        {
+            var age = Math.Max(0, (int)(now - cached.FetchedAt).TotalSeconds);
+            return new PersonReadResult(cached.Summary, cached.Exposures, IsStale: true, age);
+        }
+    }
+
+    public async Task<PagedResult<PersonSummary>> SearchAsync(
+        string clientId,
+        string query,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken)
+    {
+        var entitledIds = await entitlements.GetEntitledPersonIdsAsync(clientId, cancellationToken);
+        if (entitledIds.Count == 0)
+        {
+            return new PagedResult<PersonSummary>([], page, pageSize, 0);
+        }
+
+        var upstreamRecords = await upstream.SearchAsync(query, cancellationToken);
+        var summaries = new List<PersonSummary>(upstreamRecords.Count);
+
+        foreach (var record in upstreamRecords)
+        {
+            var consumerPersonId = await directory.GetConsumerIdAsync(record.RecordId, cancellationToken);
+            if (consumerPersonId is null || !entitledIds.Contains(consumerPersonId))
+            {
+                continue;
+            }
+
+            summaries.Add(UpstreamMapper.MapSummary(record, consumerPersonId));
+        }
+
+        var total = summaries.Count;
+        var items = summaries
+            .OrderBy(summary => summary.FullName, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(summary => summary.PersonId, StringComparer.Ordinal)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToArray();
+
+        return new PagedResult<PersonSummary>(items, page, pageSize, total);
+    }
+
+    private async Task<UpstreamRecord?> GetRecordAsync(string consumerPersonId, CancellationToken cancellationToken)
+    {
+        var upstreamPersonId = await directory.GetUpstreamIdAsync(consumerPersonId, cancellationToken);
+        return upstreamPersonId is null
+            ? null
+            : await upstream.GetRecordAsync(upstreamPersonId, cancellationToken);
+    }
+}

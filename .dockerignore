@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.generated
+.data
+certs
+docs
+**/bin
+**/obj
+**/TestResults
+**/node_modules
+README.md
+2026-12-11-*.md

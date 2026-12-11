@@ -1,0 +1,407 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+using Gateway.Api.Contracts;
+using Gateway.IntegrationTests.Support;
+
+using Json.Schema;
+
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Gateway.IntegrationTests;
+
+[TestClass]
+public sealed class GatewayBehaviorTests : IntegrationTestBase
+{
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    [TestMethod]
+    public async Task AuthorizedRead_ReturnsCanonicalSummary_AndAuditsSuccess()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.GetAsync("/v1/persons/PER-000001");
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.IsTrue(response.Headers.Contains("X-Correlation-ID"));
+        var body = await response.Content.ReadFromJsonAsync<PersonSummaryResponse>(JsonOptions);
+        Assert.IsNotNull(body);
+        Assert.AreEqual("PER-000001", body.PersonId);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(body.FullName));
+        Assert.IsTrue(body.ExposureCount >= 0);
+
+        var audit = await factory.QueryAuditAsync("success");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000001" && row.ClientId == KeycloakTestServer.ReaderClientId));
+    }
+
+    [TestMethod]
+    public async Task MissingToken_Returns401ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/v1/persons/PER-000001");
+
+        Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.IsNotNull(problem);
+        Assert.AreEqual(401, problem.Status);
+        Assert.AreEqual("authentication_required", problem.Code);
+    }
+
+    [TestMethod]
+    public async Task WrongScope_Returns403_AndAuditsDeniedAccess()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.NoScopeClientId);
+
+        using var response = await client.GetAsync("/v1/persons/PER-000001");
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, response.StatusCode);
+        var audit = await factory.QueryAuditAsync("denied");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000001" && row.ClientId == KeycloakTestServer.NoScopeClientId));
+    }
+
+    [TestMethod]
+    public async Task NonEntitledPerson_Returns404_AndAuditsNotFound()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.LimitedClientId);
+
+        using var response = await client.GetAsync("/v1/persons/PER-000100");
+
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        var audit = await factory.QueryAuditAsync("not_found");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000100" && row.ClientId == KeycloakTestServer.LimitedClientId));
+    }
+
+    [TestMethod]
+    public async Task Exposures_V2GroupsByType_WhileV1IsFlat()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var v1Response = await client.GetAsync("/v1/persons/PER-000001/exposures");
+        using var v2Response = await client.GetAsync("/v2/persons/PER-000001/exposures");
+
+        Assert.AreEqual(HttpStatusCode.OK, v1Response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, v2Response.StatusCode);
+
+        var v1 = await v1Response.Content.ReadFromJsonAsync<ExposureListResponse>(JsonOptions);
+        var v2 = await v2Response.Content.ReadFromJsonAsync<ExposureGroupsResponse>(JsonOptions);
+        Assert.IsNotNull(v1);
+        Assert.IsNotNull(v2);
+        Assert.AreEqual(v1.Exposures.Count, v2.ExposureGroups.Sum(group => group.Exposures.Count));
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_IsIdempotent_AndConflictsOnDifferentBody()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        var key = $"test-{Guid.NewGuid():N}";
+
+        using var first = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "The record has an incorrect location.");
+        Assert.AreEqual(HttpStatusCode.Created, first.StatusCode);
+        var firstBody = await first.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        Assert.IsNotNull(firstBody);
+
+        using var replay = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "The record has an incorrect location.");
+        Assert.AreEqual(HttpStatusCode.Created, replay.StatusCode);
+        Assert.AreEqual("true", replay.Headers.GetValues("Idempotency-Replayed").Single());
+        var replayBody = await replay.Content.ReadFromJsonAsync<CorrectionResponse>(JsonOptions);
+        Assert.AreEqual(firstBody.RequestId, replayBody?.RequestId);
+
+        Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
+
+        using var conflict = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "A different reason entirely.");
+        Assert.AreEqual(HttpStatusCode.Conflict, conflict.StatusCode);
+        Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_RequiresIdempotencyKey()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.PostAsync(
+            "/v1/persons/PER-000001/correction-requests",
+            new StringContent("""{"reason":"A valid reason of sufficient length."}""", Encoding.UTF8, "application/json"));
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.AreEqual("idempotency_key_required", problem?.Code);
+        Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_OnNonEntitledPerson_CreatesNothing_AndAuditsNotFound()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.LimitedClientId);
+
+        using var response = await PostCorrectionAsync(
+            client,
+            "/v1/persons/PER-000100/correction-requests",
+            $"nonentitled-{Guid.NewGuid():N}",
+            "The record has an incorrect location.");
+
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
+        var audit = await factory.QueryAuditAsync("not_found");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000100"));
+    }
+
+    [TestMethod]
+    public async Task StaleCache_IsServedAndMarked_WhenUpstreamFails()
+    {
+        using var factory = CreateFactory(freshSeconds: 0);
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var warm = await client.GetAsync("/v1/persons/PER-000001");
+        Assert.AreEqual(HttpStatusCode.OK, warm.StatusCode);
+
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Timeout;
+        await Task.Delay(TimeSpan.FromSeconds(1));
+
+        using var stale = await client.GetAsync("/v1/persons/PER-000001");
+
+        Assert.AreEqual(HttpStatusCode.OK, stale.StatusCode);
+        Assert.AreEqual("true", stale.Headers.GetValues("X-Data-Stale").Single());
+        Assert.IsTrue(int.Parse(stale.Headers.GetValues("X-Data-Age").Single()) >= 1);
+        var audit = await factory.QueryAuditAsync("stale");
+        Assert.IsTrue(audit.Any(row => row.PersonId == "PER-000001"));
+    }
+
+    [TestMethod]
+    public async Task SchemaDrift_Returns502_WithoutLeakingUpstreamDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.SchemaDrift;
+
+        using var response = await client.GetAsync("/v1/persons/PER-000002");
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, response.StatusCode);
+        var body = await response.Content.ReadAsStringAsync();
+        StringAssert.Contains(body, "upstream_contract_violation");
+        Assert.IsFalse(body.Contains("not-a-date", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [TestMethod]
+    public async Task PartialPayload_Returns502_WithoutLeakingUpstreamDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Partial;
+
+        using var response = await client.GetAsync("/v1/persons/PER-000004");
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.AreEqual("upstream_contract_violation", problem?.Code);
+    }
+
+    [TestMethod]
+    public async Task UpstreamTimeout_WithColdCache_Returns503()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Timeout;
+
+        using var response = await client.GetAsync("/v1/persons/PER-000004");
+
+        Assert.AreEqual(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.AreEqual("upstream_unavailable", problem?.Code);
+    }
+
+    [TestMethod]
+    public async Task CircuitBreaker_OpensUnderRepeatedUpstreamFailures()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Error;
+
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 7; i++)
+        {
+            using var response = await client.GetAsync("/v1/persons/PER-000050");
+            statuses.Add(response.StatusCode);
+        }
+
+        Assert.IsTrue(statuses.Contains(HttpStatusCode.ServiceUnavailable),
+            $"Expected a circuit-open 503, got: {string.Join(", ", statuses)}");
+    }
+
+    [TestMethod]
+    public async Task RateLimit_Returns429WithRetryAfter()
+    {
+        using var factory = CreateFactory(rateLimit: 3);
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 5; i++)
+        {
+            using var response = await client.GetAsync("/v1/persons/PER-000001");
+            statuses.Add(response.StatusCode);
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+            {
+                Assert.IsTrue(response.Headers.Contains("Retry-After"));
+                var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+                Assert.AreEqual("rate_limited", problem?.Code);
+            }
+        }
+
+        Assert.IsTrue(statuses.Contains(HttpStatusCode.TooManyRequests));
+    }
+
+    [TestMethod]
+    public async Task AuditFailure_OnSuccessfulRead_Returns503()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        await factory.ExecuteSqlAsync("DROP TABLE audit_log;");
+
+        using var response = await client.GetAsync("/v1/persons/PER-000003");
+
+        Assert.AreEqual(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
+        Assert.AreEqual("audit_unavailable", problem?.Code);
+    }
+
+    [TestMethod]
+    public async Task AuditFailure_OnDeniedRead_StillReturns403()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.NoScopeClientId);
+        await factory.ExecuteSqlAsync("DROP TABLE audit_log;");
+
+        using var response = await client.GetAsync("/v1/persons/PER-000003");
+
+        Assert.AreEqual(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task ConcurrentCorrectionRequests_WithSameKey_CreateOneRequest()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        var key = $"concurrent-{Guid.NewGuid():N}";
+        const string reason = "The record has an incorrect location.";
+
+        var first = PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, reason);
+        var second = PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, reason);
+
+        await Task.WhenAll(first, second);
+        using var firstResponse = await first;
+        using var secondResponse = await second;
+
+        Assert.AreEqual(HttpStatusCode.Created, firstResponse.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Created, secondResponse.StatusCode);
+        Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task Upstream_RejectsConnectionsWithoutClientCertificate()
+    {
+        var baseUrl = IntegrationEnvironment.Upstream.BaseUrl;
+
+        using var withoutCertificate = IntegrationEnvironment.Certificates.CreateDirectClient(includeClientCertificate: false);
+        try
+        {
+            using var response = await withoutCertificate.GetAsync($"{baseUrl}/health/live");
+            Assert.AreNotEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+        catch (HttpRequestException)
+        {
+            // TLS handshake rejection is the expected outcome.
+        }
+
+        using var withCertificate = IntegrationEnvironment.Certificates.CreateDirectClient(includeClientCertificate: true);
+        using var success = await withCertificate.GetAsync($"{baseUrl}/health/live");
+
+        Assert.AreEqual(HttpStatusCode.OK, success.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task PersonResponse_ValidatesAgainstOpenApiSchema()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var openApi = JsonDocument.Parse(await client.GetStringAsync("/openapi/v1.json"));
+        var componentSchema = openApi.RootElement
+            .GetProperty("components")
+            .GetProperty("schemas")
+            .GetProperty("PersonSummaryResponse")
+            .GetRawText();
+        var schema = JsonSchema.FromText(componentSchema);
+
+        var responseJson = await client.GetStringAsync("/v1/persons/PER-000001");
+        using var instance = JsonDocument.Parse(responseJson);
+        var evaluation = schema.Evaluate(instance.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
+
+        Assert.IsTrue(evaluation.IsValid, "The person response did not validate against the OpenAPI schema.");
+    }
+
+    [TestMethod]
+    public async Task Readiness_ReportsHealthy()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/health/ready");
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        var body = await response.Content.ReadAsStringAsync();
+        StringAssert.Contains(body, "Healthy");
+    }
+
+    [TestMethod]
+    public async Task OpenApiDocuments_ExposeBothVersionedContracts()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+
+        using var v1 = await client.GetAsync("/openapi/v1.json");
+        using var v2 = await client.GetAsync("/openapi/v2.json");
+
+        Assert.AreEqual(HttpStatusCode.OK, v1.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, v2.StatusCode);
+
+        using var v1Document = JsonDocument.Parse(await v1.Content.ReadAsStringAsync());
+        using var v2Document = JsonDocument.Parse(await v2.Content.ReadAsStringAsync());
+
+        Assert.IsTrue(v1Document.RootElement.GetProperty("paths").TryGetProperty("/v1/persons/{personId}", out _));
+        Assert.IsTrue(v1Document.RootElement.GetProperty("paths").TryGetProperty("/v1/persons/{personId}/correction-requests", out _));
+        Assert.IsTrue(v2Document.RootElement.GetProperty("paths").TryGetProperty("/v2/persons/{personId}/exposures", out _));
+    }
+
+    private static async Task<HttpResponseMessage> PostCorrectionAsync(
+        HttpClient client,
+        string path,
+        string key,
+        string reason)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, path)
+        {
+            Content = new StringContent(
+                JsonSerializer.Serialize(new { reason }, JsonOptions),
+                Encoding.UTF8,
+                "application/json")
+        };
+        request.Headers.Add("Idempotency-Key", key);
+        return await client.SendAsync(request);
+    }
+
+    private sealed record ProblemResponse(int Status, string? Code);
+}

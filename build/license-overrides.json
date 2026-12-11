@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "Microsoft.Data.SqlClient.SNI.runtime",
+    "Version": "8.0.0",
+    "License": "MIT",
+    "LicenseUrl": "https://github.com/dotnet/SqlClient/blob/main/LICENSE.txt"
+  },
+  {
+    "Id": "Microsoft.Testing.Extensions.CodeCoverage",
+    "Version": "18.12.0",
+    "License": "MIT",
+    "LicenseUrl": "https://github.com/microsoft/codecoverage/blob/main/LICENSE.txt"
+  }
+]
