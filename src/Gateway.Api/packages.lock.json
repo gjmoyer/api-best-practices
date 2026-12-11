@@ -304,12 +304,6 @@
           "Microsoft.Extensions.Http.Diagnostics": "10.11.1",
           "Microsoft.Extensions.Resilience": "10.11.1"
         }
-      },
-      "Microsoft.OpenApi": {
-        "type": "CentralTransitive",
-        "requested": "[2.13.1, )",
-        "resolved": "2.13.1",
-        "contentHash": "qPyM4L+CQvM7ljcJN15e3lTx3439fBZoGs03OlpfxiUUxxhPJX+7h8BCJQO1z6ANQbxBAirMA4JkHq7j/naA/A=="
       }
     }
   }
