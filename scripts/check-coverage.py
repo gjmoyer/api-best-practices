@@ -32,6 +32,37 @@ def find_reports(roots):
     return reports
 
 
+def assembly_of(filename):
+    """Assembly name from a Cobertura filename.
+
+    Coverlet emits src-relative paths locally ("Gateway.Api/Program.cs")
+    but absolute paths on CI runners
+    ("home/runner/work/<repo>/<repo>/src/Gateway.Api/Program.cs"), so key
+    off the segment following "src" when present.
+    """
+    parts = [part for part in filename.split("/") if part]
+    if "src" in parts:
+        index = parts.index("src")
+        if index + 1 < len(parts):
+            return parts[index + 1]
+    return parts[0] if parts else ""
+
+
+def canonical_filename(filename):
+    """Normalize absolute and src-relative paths to the same key.
+
+    Without this, the same file reported as "Gateway.Core/X.cs" by one
+    suite and "/home/runner/.../src/Gateway.Core/X.cs" by another would
+    be counted twice instead of unioned.
+    """
+    parts = [part for part in filename.split("/") if part]
+    if "src" in parts:
+        index = parts.index("src")
+        if index + 1 < len(parts):
+            return "/".join(parts[index + 1 :])
+    return filename
+
+
 def merge(reports):
     hits = {}
     for report in reports:
@@ -40,6 +71,7 @@ def merge(reports):
             filename = (cls.get("filename") or "").replace("\\", "/")
             if "/obj/" in filename or filename.endswith(".generated.cs"):
                 continue
+            filename = canonical_filename(filename)
             for line in cls.iter("line"):
                 key = (filename, int(line.get("number")))
                 hits[key] = max(hits.get(key, 0), int(line.get("hits", 0)))
@@ -73,7 +105,7 @@ def main():
     hits = merge(reports)
     by_assembly = defaultdict(lambda: [0, 0])
     for (filename, _), count in hits.items():
-        assembly = filename.split("/", 1)[0]
+        assembly = assembly_of(filename)
         by_assembly[assembly][1] += 1
         by_assembly[assembly][0] += count > 0
 
