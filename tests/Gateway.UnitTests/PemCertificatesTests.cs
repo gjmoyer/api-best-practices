@@ -134,10 +134,17 @@ public sealed class PemCertificatesTests
         san.AddIpAddress(IPAddress.Loopback);
         request.CertificateExtensions.Add(san.Build());
 
+        // Cap the leaf at the issuer expiry: certificate times are truncated
+        // to seconds, so an independent UtcNow here can land one second past
+        // the issuer's NotAfter and Create throws.
+        var requestedExpiry = DateTimeOffset.UtcNow.AddYears(1);
+        var issuerExpiry = new DateTimeOffset(issuer.NotAfter);
+        var leafExpiry = requestedExpiry <= issuerExpiry ? requestedExpiry : issuerExpiry;
+
         using var certificate = request.Create(
             issuer,
             DateTimeOffset.UtcNow.AddDays(-1),
-            DateTimeOffset.UtcNow.AddYears(1),
+            leafExpiry,
             RandomNumberGenerator.GetBytes(16));
         using var withKey = certificate.CopyWithPrivateKey(key);
         return X509CertificateLoader.LoadPkcs12(

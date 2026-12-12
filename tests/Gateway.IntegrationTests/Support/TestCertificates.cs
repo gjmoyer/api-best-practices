@@ -141,11 +141,17 @@ public sealed class TestCertificates : IDisposable
             request.CertificateExtensions.Add(san.Build());
         }
 
+        // Cap the leaf at the issuer expiry, as in PemCertificatesTests: an
+        // independent UtcNow can otherwise land past the issuer's NotAfter.
+        var requestedExpiry = DateTimeOffset.UtcNow.AddYears(1);
+        var issuerExpiry = new DateTimeOffset(issuer.NotAfter);
+        var leafExpiry = requestedExpiry <= issuerExpiry ? requestedExpiry : issuerExpiry;
+
         var serial = RandomNumberGenerator.GetBytes(16);
         using var certificate = request.Create(
             issuer,
             DateTimeOffset.UtcNow.AddDays(-1),
-            DateTimeOffset.UtcNow.AddYears(1),
+            leafExpiry,
             serial);
         using var withKey = certificate.CopyWithPrivateKey(key);
         return X509CertificateLoader.LoadPkcs12(
