@@ -12,6 +12,16 @@ public static class UpstreamMapper
         string consumerPersonId,
         IReadOnlyList<Exposure> exposures)
     {
+        // RecordStatus is a closed upstream code (the synthetic upstream emits
+        // 1 and 2). The gateway does not interpret its meaning, but an unknown
+        // value is schema drift and fails the response with 502, consistent
+        // with unknown exposure type/confidence codes.
+        if (record.RecordStatus is not (1 or 2))
+        {
+            throw new UpstreamContractException(
+                $"Upstream record '{record.RecordId}' contains unknown record status code {record.RecordStatus}.");
+        }
+
         var dateOfBirth = UpstreamDate.Parse(record.DateOfBirth, "dateOfBirth");
 
         return new PersonSummary(

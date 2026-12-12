@@ -361,8 +361,9 @@ thumbprint setting for production rotation). Any other CA-signed certificate, su
 the same CA and the expected hostname. Certificate validation is never disabled.
 Certificates are gitignored and generated.
 
-Development-only cert keys are chmod 644 so the non-root containers can read the
-read-only bind mount. Do not use these certificates outside local development. Production
+Development-only leaf cert keys are chmod 644 so the non-root containers can read the
+read-only bind mount; the CA key is never mounted into a container and stays chmod 600.
+Do not use these certificates outside local development. Production
 rotation uses an enterprise CA/Key Vault and overlapping certificate revisions.
 
 Client → gateway mTLS is deliberately out of scope; callers use JWT, and ACA ingress
@@ -455,7 +456,8 @@ correlation ID. See [ADR 0002](docs/adr/0002-fail-closed-audit.md).
 - Search is a stub: it loads the full upstream match set, resolves consumer IDs in one bulk
   lookup, checks only those candidate IDs against entitlements in SQL, then sorts and
   paginates in memory. It has no stale-cache fallback. Production would push paging into
-  the data source and add a search cache path.
+  the data source and add a search cache path. Because summary counts are derived from
+  mapped exposures, one drifted record among the hits fails the whole search with 502.
 
 ## Observability
 
@@ -508,7 +510,7 @@ guarantee.
 
 MSTest 4 is used deliberately (not xUnit). The README, tests, and CI use one framework
 only. Tests are written with built-in `Assert` rather than an assertion framework. The
-current suite is 19 unit tests and 53 integration tests.
+current suite is 47 unit tests and 99 integration tests.
 
 - **Unit tests** cover upstream date/name/code mapping, contract violations, nesting,
   SQLite migrations, deterministic ID mapping, entitlement seeding, person query
@@ -520,6 +522,8 @@ current suite is 19 unit tests and 53 integration tests.
   - a real Kestrel upstream over HTTPS that **requires a client certificate**, with
     in-test generated CA/server/client certificates;
   - `WebApplicationFactory` for the gateway with a temporary SQLite database;
+  - `WebApplicationFactory` hosting the **real `Upstream.Api` program** (its own
+    `Program.cs`/`RecordStore`/certificate loader, not only the scenario stub below);
   - direct SQLite assertions for audit rows and correction counts;
   - scenario switches on the upstream stub for timeout, 500s, partial payload, and schema
     drift.
@@ -557,6 +561,9 @@ GitHub Actions runs:
 - Release build with warnings as errors;
 - `dotnet format --verify-no-changes`;
 - unit and integration tests (Docker/Testcontainers);
+- a coverage gate (`scripts/check-coverage.py`) merging both Cobertura reports and
+  requiring at least 85% line coverage in each of `Gateway.Api`, `Gateway.Core`, and
+  `Gateway.Infrastructure` (generated sources excluded);
 - `nuget-license` against an explicit allowlist.
 
 Allowed licenses: **MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, PostgreSQL, ISC**.
@@ -632,7 +639,7 @@ This is a showcase, not a certified production deployment. Stated plainly:
 | Audit retention | local SQLite | retention/archival/WORM storage policy; SQL backup/HA |
 | Idempotency retention | 24h TTL; expired rows are deleted opportunistically on key reuse | periodic retention/cleanup job |
 | Network | loopback-only Compose ports | private endpoints/firewall for SQL; secrets via Key Vault |
-| Allowed hosts | Compose hostnames only (`localhost`, `127.0.0.1`, `gateway`, `upstream`) | set `AllowedHosts` to the deployed ACA FQDN |
+| Allowed hosts | Compose hostnames only (`localhost`, `127.0.0.1`, `gateway`) | set `AllowedHosts` to the deployed ACA FQDN |
 | Identity issuer | Compose Keycloak over `http://`; `Development` sets `RequireHttpsMetadata` to `false` and Compose overrides the authority | set HTTPS `Authority` and `MetadataAddress`, and keep `RequireHttpsMetadata` at `true` |
 | Deployment | Compose | ACA Bicep + ACA job for migrations/seed (optional Phase 4) |
 | Telemetry | structured logs + trace context | OpenTelemetry exporter/APM integration |

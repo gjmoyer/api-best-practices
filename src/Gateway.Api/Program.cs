@@ -7,12 +7,14 @@ using Gateway.Api.Endpoints;
 using Gateway.Api.Errors;
 using Gateway.Api.Health;
 using Gateway.Api.Middleware;
+using Gateway.Api.Options;
 using Gateway.Core.Ports;
 using Gateway.Infrastructure;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 
@@ -151,6 +153,12 @@ builder.Services.AddOpenApi("v2", options => options.AddDocumentTransformer((doc
     return Task.CompletedTask;
 }));
 
+builder.Services.AddOptions<RateLimitingOptions>()
+    .Bind(builder.Configuration.GetSection(RateLimitingOptions.SectionName))
+    .Validate(options => options.PermitLimitPerMinute > 0,
+        "RateLimiting:PermitLimitPerMinute must be greater than zero.")
+    .ValidateOnStart();
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -160,7 +168,8 @@ builder.Services.AddRateLimiter(options =>
         var partitionKey = ScopeClaims.GetClientId(httpContext.User)
             ?? httpContext.Connection.RemoteIpAddress?.ToString()
             ?? "anonymous";
-        var permitLimit = builder.Configuration.GetValue("RateLimiting:PermitLimitPerMinute", 60);
+        var permitLimit = httpContext.RequestServices
+            .GetRequiredService<IOptions<RateLimitingOptions>>().Value.PermitLimitPerMinute;
 
         return RateLimitPartition.GetFixedWindowLimiter(partitionKey, _ => new FixedWindowRateLimiterOptions
         {

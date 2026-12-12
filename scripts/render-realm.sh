@@ -21,6 +21,8 @@ for name in RECORDS_READER_SECRET RECORDS_READER_LIMITED_SECRET RECORDS_WRITER_S
   fi
 done
 
+# The rendered realm embeds every client secret; keep it owner-only like .env.
+umask 077
 mkdir -p .generated
 python3 - <<'PY'
 import os
@@ -38,5 +40,6 @@ for name in (
 Path(".generated/realm.json").write_text(template)
 PY
 
+chmod 600 .generated/realm.json
 python3 -m json.tool .generated/realm.json >/dev/null
 echo "Rendered Keycloak realm to .generated/realm.json"

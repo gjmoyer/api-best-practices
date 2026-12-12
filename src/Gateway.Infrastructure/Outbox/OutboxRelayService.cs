@@ -65,7 +65,8 @@ public sealed class OutboxRelayService(
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 logger.LogError(exception, "Outbox delivery failed for {OutboxMessageId}.", message.Id);
-                await store.MarkOutboxFailedAsync(message.Id, exception.Message, message.Attempts, cancellationToken);
+                var attempts = message.Attempts > int.MaxValue ? int.MaxValue : (int)message.Attempts;
+                await store.MarkOutboxFailedAsync(message.Id, exception.Message, attempts, cancellationToken);
             }
         }
     }

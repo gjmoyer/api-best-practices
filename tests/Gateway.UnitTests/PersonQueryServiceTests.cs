@@ -194,6 +194,27 @@ public sealed class PersonQueryServiceTests
     }
 
     [TestMethod]
+    public async Task SearchAsync_WithHugePage_ReturnsEmptyInsteadOfFirstPage()
+    {
+        var directory = new FakePersonDirectory();
+        directory.UpstreamByConsumer["PER-000001"] = "A-100001";
+        var entitlements = new FakeEntitlementStore();
+        entitlements.Entitled.Add("PER-000001");
+        var upstream = new FakeUpstreamRecordSource
+        {
+            Search = _ => [CreateRecord("A-100001", "Zulu", "Person", Exposure())]
+        };
+        var service = CreateService(directory, entitlements, upstream, new FakePersonCache());
+
+        // (int.MaxValue - 1) * 50 overflows int; this must saturate to an empty page.
+        var result = await service.SearchAsync(
+            "records-reader", "Person", int.MaxValue, 50, CancellationToken.None);
+
+        Assert.AreEqual(1, result.TotalItems);
+        Assert.AreEqual(0, result.Items.Count);
+    }
+
+    [TestMethod]
     public async Task SearchAsync_WithNoEntitlements_ReturnsEmptyWithoutUpstreamCall()
     {
         var directory = new FakePersonDirectory();
@@ -279,6 +300,7 @@ public sealed class PersonQueryServiceTests
             RecordId = recordId,
             FirstName = firstName,
             LastName = lastName,
+            RecordStatus = 1,
             DateOfBirth = JsonSerializer.SerializeToElement("01/01/1980"),
             ServicePeriods =
             [

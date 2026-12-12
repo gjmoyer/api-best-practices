@@ -89,6 +89,17 @@ public sealed class UpstreamMapperTests
     }
 
     [TestMethod]
+    public void MapSummary_UnknownRecordStatus_ThrowsContractException()
+    {
+        var record = CreateRecord(recordStatus: 99);
+
+        var exception = Assert.ThrowsExactly<UpstreamContractException>(
+            () => UpstreamMapper.MapSummary(record, "PER-000001"));
+
+        StringAssert.Contains(exception.Message, "unknown record status code 99");
+    }
+
+    [TestMethod]
     public void MapExposures_EndBeforeStart_ThrowsContractException()
     {
         var record = CreateRecord(
@@ -116,6 +127,17 @@ public sealed class UpstreamMapperTests
     }
 
     [TestMethod]
+    public void UpstreamDate_OutOfRangeEpoch_ThrowsContractException()
+    {
+        Assert.ThrowsExactly<UpstreamContractException>(
+            () => UpstreamDate.Parse(JsonSerializer.SerializeToElement(253402300800L), "dateOfBirth"));
+        Assert.ThrowsExactly<UpstreamContractException>(
+            () => UpstreamDate.Parse(JsonSerializer.SerializeToElement(-62135596801L), "dateOfBirth"));
+        Assert.ThrowsExactly<UpstreamContractException>(
+            () => UpstreamDate.Parse(JsonSerializer.SerializeToElement(long.MaxValue), "dateOfBirth"));
+    }
+
+    [TestMethod]
     public void UpstreamDate_IsoDate_IsAccepted()
     {
         var parsed = UpstreamDate.Parse(JsonSerializer.SerializeToElement("2001-02-03"), "dateOfBirth");
@@ -128,7 +150,8 @@ public sealed class UpstreamMapperTests
         string? middleName = null,
         string lastName = "Castillo",
         JsonElement dateOfBirth = default,
-        IReadOnlyList<UpstreamExposure>? exposures = null)
+        IReadOnlyList<UpstreamExposure>? exposures = null,
+        int recordStatus = 1)
     {
         return new UpstreamRecord
         {
@@ -136,6 +159,7 @@ public sealed class UpstreamMapperTests
             FirstName = firstName,
             MiddleName = middleName,
             LastName = lastName,
+            RecordStatus = recordStatus,
             DateOfBirth = dateOfBirth.ValueKind == JsonValueKind.Undefined
                 ? JsonSerializer.SerializeToElement("01/01/1980")
                 : dateOfBirth,

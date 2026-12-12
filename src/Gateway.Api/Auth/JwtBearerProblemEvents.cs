@@ -1,4 +1,5 @@
 using Gateway.Api.Audit;
+using Gateway.Api.Errors;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
@@ -30,7 +31,7 @@ public static class JwtBearerProblemEvents
             return;
         }
 
-        var personId = httpContext.Request.RouteValues["personId"]?.ToString();
+        var personId = PersonIdFromRequest.Get(httpContext);
         var recorder = httpContext.RequestServices.GetService<AuditRecorder>();
         if (recorder is not null)
         {

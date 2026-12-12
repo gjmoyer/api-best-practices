@@ -11,6 +11,7 @@ permissions:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -32,15 +33,22 @@ jobs:
           dotnet test tests/Gateway.UnitTests/Gateway.UnitTests.csproj --configuration Release
           --no-build --logger "console;verbosity=minimal" --collect:"XPlat Code Coverage"
 
-      - name: Upload unit coverage
+      - name: Integration tests
+        run: >-
+          dotnet test tests/Gateway.IntegrationTests/Gateway.IntegrationTests.csproj --configuration Release
+          --no-build --logger "console;verbosity=minimal" --collect:"XPlat Code Coverage"
+
+      - name: Coverage gate
+        run: python3 scripts/check-coverage.py
+
+      - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
-          name: unit-test-coverage
-          path: tests/Gateway.UnitTests/TestResults/**/coverage.cobertura.xml
+          name: coverage
+          path: |
+            tests/Gateway.UnitTests/TestResults/**/coverage.cobertura.xml
+            tests/Gateway.IntegrationTests/TestResults/**/coverage.cobertura.xml
           if-no-files-found: warn
-
-      - name: Integration tests
-        run: dotnet test tests/Gateway.IntegrationTests/Gateway.IntegrationTests.csproj --configuration Release --no-build --logger "console;verbosity=minimal"
 
       - name: Restore local tools
         run: dotnet tool restore

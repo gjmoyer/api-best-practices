@@ -54,8 +54,10 @@ openssl x509 -req -in "$TMP/gateway.csr" -CA "$CERTS/ca.crt" -CAkey "$CERTS/ca.k
   -CAcreateserial -out "$CERTS/gateway.crt" -days 825 -sha256 -extfile "$TMP/client.ext"
 
 # Development-only permissions: containers run as a non-root user and mount these read-only.
+# The CA key is never mounted into a container, so it stays owner-only; only the
+# leaf keys that containers actually read get the relaxed mode.
 chmod 600 "$CERTS/ca.key"
-chmod 644 "$CERTS"/*.crt "$CERTS"/*.key
+chmod 644 "$CERTS"/*.crt "$CERTS/gateway.key" "$CERTS/upstream.key"
 rm -f "$CERTS/ca.srl" "$CERTS"/*.csr
 
 echo "Generated development certificates in $CERTS"

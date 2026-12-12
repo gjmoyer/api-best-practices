@@ -20,6 +20,7 @@ public static partial class PersonEndpoints
 {
     private const int DefaultPageSize = 20;
     private const int MaxPageSize = 50;
+    private const int MaxPage = 10_000;
     private const int MinReasonLength = 10;
     private const int MaxReasonLength = 2000;
 
@@ -229,6 +230,10 @@ public static partial class PersonEndpoints
         if (resolvedPage < 1)
         {
             errors["page"] = ["Page must be 1 or greater."];
+        }
+        else if (resolvedPage > MaxPage)
+        {
+            errors["page"] = [$"Page must be {MaxPage} or less."];
         }
 
         var resolvedPageSize = pageSize ?? DefaultPageSize;

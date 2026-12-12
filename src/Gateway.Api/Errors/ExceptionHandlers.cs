@@ -76,7 +76,7 @@ public sealed class UpstreamUnavailableExceptionHandler(
             return;
         }
 
-        var personId = httpContext.Request.RouteValues["personId"]?.ToString();
+        var personId = PersonIdFromRequest.Get(httpContext);
         var recorder = httpContext.RequestServices.GetService<AuditRecorder>();
         if (recorder is not null)
         {
@@ -127,7 +127,7 @@ public sealed class UpstreamContractExceptionHandler(
             return;
         }
 
-        var personId = httpContext.Request.RouteValues["personId"]?.ToString();
+        var personId = PersonIdFromRequest.Get(httpContext);
         var recorder = httpContext.RequestServices.GetService<AuditRecorder>();
         if (recorder is not null)
         {
@@ -191,6 +191,15 @@ public sealed class UnhandledExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
+        if (exception is OperationCanceledException && httpContext.RequestAborted.IsCancellationRequested)
+        {
+            // Client disconnected mid-request (e.g. during an upstream call);
+            // there is nobody left to read a Problem Details body.
+            logger.LogDebug("Client disconnected; request cancelled.");
+            httpContext.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+            return true;
+        }
+
         logger.LogError(exception, "Unhandled exception.");
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
         await problemDetails.WriteAsync(new ProblemDetailsContext

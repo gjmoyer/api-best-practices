@@ -40,7 +40,25 @@ public sealed class OutboxRelayServiceTests
         CollectionAssert.AreEqual(new[] { "msg-2" }, store.SentIds);
     }
 
-    private static OutboxRelayService CreateRelay(FakeOutboxStore store)
+    [TestMethod]
+    public async Task ExecuteAsync_SurvivesIterationFailureAndStopsOnCancellation()
+    {
+        var store = new FlakyOutboxStore();
+        var relay = CreateRelay(store);
+        using var stopping = new CancellationTokenSource();
+
+        await relay.StartAsync(stopping.Token);
+        // First poll throws (loop must log and continue after the poll interval),
+        // second poll blocks so cancellation lands inside ProcessPendingOnceAsync.
+        await store.SecondCallEntered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+        stopping.Cancel();
+        await relay.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.IsTrue(store.CallCount >= 2);
+    }
+
+    private static OutboxRelayService CreateRelay(IOutboxStore store)
     {
         var services = new ServiceCollection()
             .AddSingleton<IOutboxStore>(store)
@@ -86,5 +104,38 @@ public sealed class OutboxRelayServiceTests
             FailedCalls.Add((id, error, attempts));
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class FlakyOutboxStore : IOutboxStore
+    {
+        public TaskCompletionSource SecondCallEntered { get; } =
+            new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public int CallCount { get; private set; }
+
+        public async Task<IReadOnlyList<OutboxMessage>> GetPendingOutboxAsync(
+            int batchSize,
+            CancellationToken cancellationToken)
+        {
+            CallCount++;
+            if (CallCount == 1)
+            {
+                throw new InvalidOperationException("transient store failure.");
+            }
+
+            SecondCallEntered.TrySetResult();
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+            return [];
+        }
+
+        public Task MarkOutboxSentAsync(string id, CancellationToken cancellationToken) =>
+            Task.CompletedTask;
+
+        public Task MarkOutboxFailedAsync(
+            string id,
+            string error,
+            int attempts,
+            CancellationToken cancellationToken) =>
+            Task.CompletedTask;
     }
 }

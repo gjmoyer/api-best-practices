@@ -15,4 +15,8 @@
     <ProjectReference Include="..\Gateway.Infrastructure\Gateway.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.IntegrationTests" />
+  </ItemGroup>
+
 </Project>

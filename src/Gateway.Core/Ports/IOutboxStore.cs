@@ -15,9 +15,11 @@ public interface IOutboxStore
         CancellationToken cancellationToken);
 }
 
+// Attempts is long because SQLite surfaces INTEGER columns as Int64 and
+// Dapper materializes this positional record by exact constructor signature.
 public sealed record OutboxMessage(
     string Id,
     string EventType,
     string Payload,
     string CorrelationId,
-    int Attempts);
+    long Attempts);

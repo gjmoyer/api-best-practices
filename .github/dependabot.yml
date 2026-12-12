@@ -22,9 +22,6 @@ updates:
       - dependency-name: "Microsoft.Data.Sqlite"
         update-types:
           - version-update:semver-major
-      - dependency-name: "Microsoft.Data.SqlClient"
-        update-types:
-          - version-update:semver-major
       - dependency-name: "Microsoft.Extensions.*"
         update-types:
           - version-update:semver-major

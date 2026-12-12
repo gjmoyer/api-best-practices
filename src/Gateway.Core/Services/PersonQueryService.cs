@@ -97,12 +97,18 @@ public sealed class PersonQueryService(
         }
 
         var total = summaries.Count;
-        var items = summaries
+        var ordered = summaries
             .OrderBy(summary => summary.FullName, StringComparer.OrdinalIgnoreCase)
             .ThenBy(summary => summary.PersonId, StringComparer.Ordinal)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
             .ToArray();
+
+        // Compute the skip in long and saturate: page is caller-controlled and
+        // (page - 1) * pageSize overflows int for absurd values, which would
+        // otherwise wrap negative and silently return the first page.
+        var skip = (long)(page - 1) * pageSize;
+        var items = skip >= ordered.Length
+            ? []
+            : ordered.Skip((int)skip).Take(pageSize).ToArray();
 
         return new PagedResult<PersonSummary>(items, page, pageSize, total);
     }

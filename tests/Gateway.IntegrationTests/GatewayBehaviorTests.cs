@@ -159,6 +159,11 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         using var conflict = await PostCorrectionAsync(client, "/v1/persons/PER-000001/correction-requests", key, "A different reason entirely.");
         Assert.AreEqual(HttpStatusCode.Conflict, conflict.StatusCode);
         Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
+
+        var conflictAudits = await factory.QueryAuditAsync("idempotency_conflict");
+        Assert.AreEqual(1, conflictAudits.Count);
+        Assert.AreEqual(409, conflictAudits[0].StatusCode);
+        Assert.AreEqual("PER-000001", conflictAudits[0].PersonId);
     }
 
     [TestMethod]
@@ -174,6 +179,23 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
         Assert.AreEqual("idempotency_key_required", problem?.Code);
+        Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_ShortReason_Returns400AndCreatesNothing()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+
+        using var response = await PostCorrectionAsync(
+            client,
+            "/v1/persons/PER-000001/correction-requests",
+            $"short-{Guid.NewGuid():N}",
+            "short");
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        StringAssert.Contains(await response.Content.ReadAsStringAsync(), "Reason must be between 10 and 2000 characters.");
         Assert.AreEqual(0L, await factory.CountCorrectionsAsync());
     }
 
@@ -234,6 +256,18 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(400, problem.Status);
         Assert.AreEqual("bad_request", problem.Code);
         Assert.IsFalse(string.IsNullOrWhiteSpace(problem.CorrelationId));
+    }
+
+    [TestMethod]
+    public async Task Search_PageAboveCap_Returns400ProblemDetails()
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+
+        using var response = await client.GetAsync("/v1/persons?query=Marcus&page=10001");
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        StringAssert.Contains(await response.Content.ReadAsStringAsync(), "Page must be 10000 or less.");
     }
 
     [TestMethod]
@@ -367,6 +401,23 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         using var reader = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.ReaderClientId);
         using var forbidden = await reader.GetAsync(location);
         Assert.AreEqual(HttpStatusCode.Forbidden, forbidden.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task CorrectionRead_UnknownId_Returns404AndAuditsNotFound()
+    {
+        using var factory = CreateFactory();
+        using var writer = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        var path = $"/v1/correction-requests/{Guid.NewGuid():N}";
+
+        using var response = await writer.GetAsync(path);
+
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        var problem = await ReadProblemAsync(response);
+        Assert.AreEqual("correction_not_found", problem?.Code);
+
+        var audit = await factory.QueryAuditAsync("not_found");
+        Assert.IsTrue(audit.Any(row => row.Endpoint == path));
     }
 
     [TestMethod]

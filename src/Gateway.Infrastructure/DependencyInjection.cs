@@ -19,10 +19,16 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.AddOptions<CacheOptions>()
+            .Bind(configuration.GetSection(CacheOptions.SectionName))
+            .Validate(options => options.FreshSeconds >= 0,
+                "Cache:FreshSeconds must be zero or greater (zero means entries are never fresh).")
+            .ValidateOnStart();
+
         services.AddOptions<StoreOptions>()
             .Bind(configuration.GetSection(StoreOptions.SectionName))
             .Validate(options => string.Equals(options.Provider, "Sqlite", StringComparison.OrdinalIgnoreCase),
-                "Only the Sqlite store provider is implemented in Phase 1.")
+                "Only the Sqlite store provider is implemented.")
             .Validate(options => !string.IsNullOrWhiteSpace(options.ConnectionString),
                 "Store:ConnectionString is required.")
             .Validate(options => !string.IsNullOrWhiteSpace(options.SeedPath),
@@ -33,6 +39,12 @@ public static class DependencyInjection
             .Bind(configuration.GetSection(UpstreamOptions.SectionName))
             .Validate(options => Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out _),
                 "Upstream:BaseUrl must be an absolute URI.")
+            .Validate(options =>
+                Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out var baseUrl)
+                && string.Equals(baseUrl.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase),
+                "Upstream:BaseUrl must use HTTPS; the upstream leg is mTLS.")
+            .Validate(options => options.TimeoutSeconds > 0,
+                "Upstream:TimeoutSeconds must be greater than zero.")
             .Validate(options => !string.IsNullOrWhiteSpace(options.ClientCertificatePath),
                 "Upstream:ClientCertificatePath is required.")
             .Validate(options => !string.IsNullOrWhiteSpace(options.ClientKeyPath),
@@ -94,10 +106,7 @@ public static class DependencyInjection
 
         services.AddScoped(provider =>
         {
-            var currentConfiguration = provider.GetRequiredService<IConfiguration>();
-            var freshSeconds = int.TryParse(currentConfiguration["Cache:FreshSeconds"], out var configuredFreshSeconds)
-                ? configuredFreshSeconds
-                : 60;
+            var freshSeconds = provider.GetRequiredService<IOptions<CacheOptions>>().Value.FreshSeconds;
 
             return new PersonQueryService(
                 provider.GetRequiredService<IPersonDirectory>(),
