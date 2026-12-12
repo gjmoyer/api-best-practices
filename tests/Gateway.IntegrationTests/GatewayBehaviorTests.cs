@@ -689,6 +689,21 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.IsTrue(v1Document.RootElement.GetProperty("paths").TryGetProperty("/v1/persons/{personId}", out _));
         Assert.IsTrue(v1Document.RootElement.GetProperty("paths").TryGetProperty("/v1/persons/{personId}/correction-requests", out _));
         Assert.IsTrue(v2Document.RootElement.GetProperty("paths").TryGetProperty("/v2/persons/{personId}/exposures", out _));
+
+        foreach (var document in new[] { v1Document.RootElement, v2Document.RootElement })
+        {
+            var scheme = document
+                .GetProperty("components")
+                .GetProperty("securitySchemes")
+                .GetProperty("bearerAuth");
+            Assert.AreEqual("http", scheme.GetProperty("type").GetString());
+            Assert.AreEqual("bearer", scheme.GetProperty("scheme").GetString());
+            Assert.AreEqual("JWT", scheme.GetProperty("bearerFormat").GetString());
+
+            var security = document.GetProperty("security");
+            Assert.IsTrue(security.GetArrayLength() > 0);
+            Assert.IsTrue(security[0].TryGetProperty("bearerAuth", out _));
+        }
     }
 
     private static async Task<ProblemResponse?> ReadProblemAsync(HttpResponseMessage response)

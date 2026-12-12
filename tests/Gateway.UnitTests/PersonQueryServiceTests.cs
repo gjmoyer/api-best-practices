@@ -208,6 +208,35 @@ public sealed class PersonQueryServiceTests
         Assert.AreEqual(0, upstream.SearchCalls);
     }
 
+    [TestMethod]
+    public async Task SearchAsync_ChecksEntitlementsForCandidateIdsOnly()
+    {
+        var directory = new FakePersonDirectory();
+        directory.UpstreamByConsumer["PER-000001"] = "A-100001";
+        directory.UpstreamByConsumer["PER-000002"] = "A-100002";
+        var entitlements = new FakeEntitlementStore();
+        entitlements.Entitled.Add("PER-000001");
+        entitlements.Entitled.Add("PER-000002");
+        entitlements.Entitled.Add("PER-000999");
+        var upstream = new FakeUpstreamRecordSource
+        {
+            Search = _ =>
+            [
+                CreateRecord("A-100001", "Zulu", "Person", Exposure()),
+                CreateRecord("A-100002", "Alpha", "Person", Exposure())
+            ]
+        };
+        var service = CreateService(directory, entitlements, upstream, new FakePersonCache());
+
+        var result = await service.SearchAsync("records-reader", "Person", 1, 20, CancellationToken.None);
+
+        Assert.AreEqual(2, result.TotalItems);
+        Assert.AreEqual(1, entitlements.BatchCalls);
+        CollectionAssert.AreEquivalent(
+            new[] { "PER-000001", "PER-000002" },
+            entitlements.LastCandidateIds);
+    }
+
     private static PersonQueryService CreateService(
         FakePersonDirectory directory,
         FakeEntitlementStore entitlements,
@@ -324,10 +353,30 @@ public sealed class PersonQueryServiceTests
             return Task.FromResult(Entitled.Contains(consumerPersonId));
         }
 
-        public Task<IReadOnlySet<string>> GetEntitledPersonIdsAsync(
+        public int HasAnyCalls { get; private set; }
+
+        public int BatchCalls { get; private set; }
+
+        public string[]? LastCandidateIds { get; private set; }
+
+        public Task<bool> HasAnyEntitlementAsync(
             string clientId,
-            CancellationToken cancellationToken) =>
-            Task.FromResult<IReadOnlySet<string>>(Entitled);
+            CancellationToken cancellationToken)
+        {
+            HasAnyCalls++;
+            return Task.FromResult(Entitled.Count > 0);
+        }
+
+        public Task<IReadOnlySet<string>> GetEntitledConsumerIdsAsync(
+            string clientId,
+            IReadOnlyCollection<string> consumerPersonIds,
+            CancellationToken cancellationToken)
+        {
+            BatchCalls++;
+            LastCandidateIds = consumerPersonIds.ToArray();
+            return Task.FromResult<IReadOnlySet<string>>(
+                Entitled.Where(consumerPersonIds.Contains).ToHashSet(StringComparer.Ordinal));
+        }
     }
 
     private sealed class FakeUpstreamRecordSource : IUpstreamRecordSource

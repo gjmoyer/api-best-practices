@@ -22,4 +22,8 @@
     <EmbeddedResource Include="Persistence\Sqlite\Migrations\*.sql" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+  </ItemGroup>
+
 </Project>

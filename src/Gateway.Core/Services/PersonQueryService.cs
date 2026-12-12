@@ -61,22 +61,28 @@ public sealed class PersonQueryService(
         int pageSize,
         CancellationToken cancellationToken)
     {
-        // Stub limitation: the synthetic upstream returns the full match set and the client's
-        // entitlement set is loaded into memory, so filtering, sorting, and pagination happen
-        // here. A production implementation would push entitlement filtering and paging into
-        // the data source and add a stale-cache fallback for search.
-        var entitledIds = await entitlements.GetEntitledPersonIdsAsync(clientId, cancellationToken);
-        if (entitledIds.Count == 0)
+        // Stub limitation: the synthetic upstream returns the full match set, so sorting and
+        // pagination happen here. Entitlement filtering stays in the store: only the
+        // candidate consumer IDs are checked, in one query per batch. A production
+        // implementation would also push paging into the data source and add a
+        // stale-cache fallback for search.
+        if (!await entitlements.HasAnyEntitlementAsync(clientId, cancellationToken))
         {
             return new PagedResult<PersonSummary>([], page, pageSize, 0);
         }
 
         var upstreamRecords = await upstream.SearchAsync(query, cancellationToken);
+        if (upstreamRecords.Count == 0)
+        {
+            return new PagedResult<PersonSummary>([], page, pageSize, 0);
+        }
         var upstreamIds = upstreamRecords
             .Select(record => record.RecordId)
             .Distinct(StringComparer.Ordinal)
             .ToArray();
         var consumerIds = await directory.GetConsumerIdsAsync(upstreamIds, cancellationToken);
+        var candidateIds = consumerIds.Values.Distinct(StringComparer.Ordinal).ToArray();
+        var entitledIds = await entitlements.GetEntitledConsumerIdsAsync(clientId, candidateIds, cancellationToken);
         var summaries = new List<PersonSummary>(upstreamRecords.Count);
 
         foreach (var record in upstreamRecords)

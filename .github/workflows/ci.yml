@@ -28,7 +28,16 @@ jobs:
         run: dotnet format --verify-no-changes --no-restore
 
       - name: Unit tests
-        run: dotnet test tests/Gateway.UnitTests/Gateway.UnitTests.csproj --configuration Release --no-build --logger "console;verbosity=minimal"
+        run: >-
+          dotnet test tests/Gateway.UnitTests/Gateway.UnitTests.csproj --configuration Release
+          --no-build --logger "console;verbosity=minimal" --collect:"XPlat Code Coverage"
+
+      - name: Upload unit coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-coverage
+          path: tests/Gateway.UnitTests/TestResults/**/coverage.cobertura.xml
+          if-no-files-found: warn
 
       - name: Integration tests
         run: dotnet test tests/Gateway.IntegrationTests/Gateway.IntegrationTests.csproj --configuration Release --no-build --logger "console;verbosity=minimal"

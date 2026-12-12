@@ -25,7 +25,8 @@ less obvious.
 ## Store shape
 
 SQLite is implemented as one store class behind the small ports rather than one class per
-table. The cohesion is the transaction boundary: a correction request commits the
+table, split across partial files by port (directory and entitlements, migrations, audit,
+corrections, outbox) so each port stays navigable. The cohesion is the transaction boundary: a correction request commits the
 correction, audit, outbox, and idempotency rows on one connection, and the read paths share
 the same connection setup. Splitting by table would duplicate connection/transaction
 handling and make the single-transaction guarantee harder to preserve. The interfaces in

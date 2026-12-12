@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 
 using Scalar.AspNetCore;
 
@@ -110,11 +111,34 @@ builder.Services.AddAuthorizationBuilder()
         policy.RequireAuthenticatedUser()
             .RequireAssertion(context => ScopeClaims.HasCorrectionsWrite(context.User)));
 
+static void AddBearerScheme(OpenApiDocument document)
+{
+    if (document.Components is null)
+    {
+        document.Components = new OpenApiComponents();
+    }
+
+    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+    document.Security ??= [];
+    document.Components.SecuritySchemes.Add("bearerAuth", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "OAuth 2.0 client-credentials access token. Keycloak issues tokens locally; Entra ID does when deployed."
+    });
+    document.Security.Add(new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("bearerAuth", document)] = []
+    });
+}
+
 builder.Services.AddOpenApi("v1", options => options.AddDocumentTransformer((document, _, _) =>
 {
     document.Info.Title = "API Showcase Gateway";
     document.Info.Version = "v1";
     document.Info.Description = "Synthetic records gateway — v1 exposure contract.";
+    AddBearerScheme(document);
     return Task.CompletedTask;
 }));
 
@@ -123,6 +147,7 @@ builder.Services.AddOpenApi("v2", options => options.AddDocumentTransformer((doc
     document.Info.Title = "API Showcase Gateway";
     document.Info.Version = "v2";
     document.Info.Description = "Synthetic records gateway — v2 groups exposures by type.";
+    AddBearerScheme(document);
     return Task.CompletedTask;
 }));
 

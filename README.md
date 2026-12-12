@@ -15,25 +15,23 @@ for denied and not-found outcomes.
 All data is synthetic. Nothing here is real personal data, and nothing claims to replicate
 a real government system.
 
+**The one-sentence tour:** an awkward upstream record becomes a stable, versioned,
+entitlement-checked, fail-closed-audited consumer response — and the same client key can
+never create a duplicate correction.
+
+```bash
+./scripts/up.sh                                             # gateway, upstream, Keycloak
+TOKEN=$(./scripts/get-token.sh records-reader)
+curl -s http://localhost:8090/v1/persons/PER-000001 -H "Authorization: Bearer $TOKEN"
+LIMITED=$(./scripts/get-token.sh records-reader-limited)
+curl -i http://localhost:8090/v1/persons/PER-000100 -H "Authorization: Bearer $LIMITED"  # 404, not 403
+```
+
+Start with [Architecture](#architecture) and [What this project demonstrates](#what-this-project-demonstrates),
+then the [API contract](#api-contract), the [decision log](#decision-log), and the
+[roadmap](docs/roadmap.md).
+
 ---
-
-## What this project demonstrates
-
-- A read-oriented **mapping gateway** with one narrow local write: correction requests.
-- OAuth 2.0 client-credentials authentication (Keycloak locally; Entra ID by configuration
-  when deployed).
-- Scope checks and **data-driven resource entitlement** checks, with a deliberate
-  403-vs-404 disclosure policy.
-- **mTLS gateway → upstream** from day one; the upstream rejects clients without a valid
-  certificate.
-- A **transactional outbox** for audit and correction events.
-- **Fail-closed audit semantics**: no unlogged successful record access.
-- **Idempotent correction submissions**: retries cannot create duplicate requests.
-- Timeout, jittered retry, circuit breaker, and **explicitly marked stale-cache** fallback.
-- RFC 9457 Problem Details everywhere, correlation IDs, structured JSON logs, and
-  dependency-license enforcement in CI.
-- MSTest deliberately, with real Keycloak tokens, a real mTLS upstream stub, and SQLite
-  database assertions.
 
 ## Architecture
 
@@ -60,6 +58,24 @@ Local runtime is `docker compose` with exactly three services:
 The deployed design (an optional future phase) is Azure Container Apps, Azure SQL,
 and Entra ID. The upstream remains a sidecar in the Container App to preserve true
 application-layer mTLS, because ACA HTTP ingress terminates TLS.
+
+## What this project demonstrates
+
+- A read-oriented **mapping gateway** with one narrow local write: correction requests.
+- OAuth 2.0 client-credentials authentication (Keycloak locally; Entra ID by configuration
+  when deployed).
+- Scope checks and **data-driven resource entitlement** checks, with a deliberate
+  403-vs-404 disclosure policy.
+- **mTLS gateway → upstream** from day one; the upstream rejects clients without a valid
+  certificate.
+- A **transactional outbox** for audit and correction events.
+- **Fail-closed audit semantics**: no unlogged successful record access.
+- **Idempotent correction submissions**: retries cannot create duplicate requests.
+- Timeout, jittered retry, circuit breaker, and **explicitly marked stale-cache** fallback.
+- RFC 9457 Problem Details everywhere, correlation IDs, structured JSON logs, and
+  dependency-license enforcement in CI.
+- MSTest deliberately, with real Keycloak tokens, a real mTLS upstream stub, and SQLite
+  database assertions.
 
 ## Repository layout
 
@@ -258,7 +274,7 @@ deprecation window is documented. There is no minor version.
 | GET | `/health/live` | Process liveness |
 | GET | `/health/ready` | Audit store and IdP discovery are hard dependencies; upstream is reported as Degraded, not Unhealthy |
 | GET | `/openapi/{documentName}.json` | v1 / v2 OpenAPI 3.1 |
-| GET | `/scalar` | Developer API documentation only |
+| GET | `/scalar` | Developer API documentation only; both documents carry the bearer scheme |
 
 Search validates `query` (minimum 2 characters), `page` (1+), and `pageSize` (1–50,
 default 20). Results are filtered by entitlement before pagination. Upstream IDs are
@@ -436,9 +452,10 @@ correlation ID. See [ADR 0002](docs/adr/0002-fail-closed-audit.md).
 - `Upstream:TimeoutSeconds` configures the `upstream-health` probe timeout and the outer
   `HttpClient.Timeout`; the data client's effective total timeout is the resilience
   pipeline's 2.5 seconds.
-- Search is a stub: it loads the full upstream match set and the client's entitled IDs into
-  memory, filters/sorts/paginates there, and has no stale-cache fallback. Production would
-  push entitlement filtering and paging into the data source and add a search cache path.
+- Search is a stub: it loads the full upstream match set, resolves consumer IDs in one bulk
+  lookup, checks only those candidate IDs against entitlements in SQL, then sorts and
+  paginates in memory. It has no stale-cache fallback. Production would push paging into
+  the data source and add a search cache path.
 
 ## Observability
 
@@ -491,11 +508,13 @@ guarantee.
 
 MSTest 4 is used deliberately (not xUnit). The README, tests, and CI use one framework
 only. Tests are written with built-in `Assert` rather than an assertion framework. The
-current suite is 16 unit tests and 36 integration tests.
+current suite is 19 unit tests and 53 integration tests.
 
 - **Unit tests** cover upstream date/name/code mapping, contract violations, nesting,
-  SQLite migrations, deterministic ID mapping, entitlement seeding, and person query
-  cache/stale/entitlement behavior.
+  SQLite migrations, deterministic ID mapping, entitlement seeding, person query
+  cache/stale/entitlement behavior, and one outbox relay poll. The direct scope-claim,
+  correlation ID, and health-gating tests live in the integration project because they
+  reference `Gateway.Api`; they call the helpers in process.
 - **Integration tests** use:
   - a **real Keycloak container** and real client-credentials tokens;
   - a real Kestrel upstream over HTTPS that **requires a client certificate**, with
@@ -622,7 +641,8 @@ This is a showcase, not a certified production deployment. Stated plainly:
 The ACA/Bicep deployment is **not included in the current implementation** and is left as
 an optional future phase; the intended topology and the SQLite/Azure SQL and Keycloak/Entra
 differences are documented above so the boundary is explicit. The local Compose path is the
-primary demonstration.
+primary demonstration. See [the roadmap](docs/roadmap.md) for the phased path and the
+exit check for each phase.
 
 ### Scale-out path
 

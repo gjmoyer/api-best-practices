@@ -19,31 +19,7 @@ public sealed class OutboxRelayService(
         {
             try
             {
-                using var scope = scopeFactory.CreateScope();
-                var store = scope.ServiceProvider.GetRequiredService<IOutboxStore>();
-                var pending = await store.GetPendingOutboxAsync(BatchSize, stoppingToken);
-
-                foreach (var message in pending)
-                {
-                    try
-                    {
-                        logger.LogInformation(
-                            "Outbox event {EventType} {OutboxMessageId}",
-                            message.EventType,
-                            message.Id);
-                        logger.LogDebug(
-                            "Outbox payload {OutboxMessageId} {Payload}",
-                            message.Id,
-                            message.Payload);
-
-                        await store.MarkOutboxSentAsync(message.Id, stoppingToken);
-                    }
-                    catch (Exception exception) when (exception is not OperationCanceledException)
-                    {
-                        logger.LogError(exception, "Outbox delivery failed for {OutboxMessageId}.", message.Id);
-                        await store.MarkOutboxFailedAsync(message.Id, exception.Message, message.Attempts, stoppingToken);
-                    }
-                }
+                await ProcessPendingOnceAsync(stoppingToken);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
@@ -61,6 +37,35 @@ public sealed class OutboxRelayService(
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
                 return;
+            }
+        }
+    }
+
+    internal async Task ProcessPendingOnceAsync(CancellationToken cancellationToken)
+    {
+        using var scope = scopeFactory.CreateScope();
+        var store = scope.ServiceProvider.GetRequiredService<IOutboxStore>();
+        var pending = await store.GetPendingOutboxAsync(BatchSize, cancellationToken);
+
+        foreach (var message in pending)
+        {
+            try
+            {
+                logger.LogInformation(
+                    "Outbox event {EventType} {OutboxMessageId}",
+                    message.EventType,
+                    message.Id);
+                logger.LogDebug(
+                    "Outbox payload {OutboxMessageId} {Payload}",
+                    message.Id,
+                    message.Payload);
+
+                await store.MarkOutboxSentAsync(message.Id, cancellationToken);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                logger.LogError(exception, "Outbox delivery failed for {OutboxMessageId}.", message.Id);
+                await store.MarkOutboxFailedAsync(message.Id, exception.Message, message.Attempts, cancellationToken);
             }
         }
     }
