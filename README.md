@@ -102,13 +102,25 @@ build/                       license allowlist overrides
 - .NET 10 SDK (pinned in `global.json`)
 - Docker with Compose
 - `openssl`
-- Bash, `curl`, `python3`
+- macOS/Linux: Bash, `curl`, `python3`
+- Windows: PowerShell (5.1 or 7), `curl.exe` (bundled with Windows 10 and later)
 
 ### One command
 
 ```bash
 ./scripts/up.sh
 ```
+
+Windows (PowerShell) uses the mirrored scripts; `Bypass` covers the common
+machine execution-policy that otherwise blocks local scripts:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ./scripts/up.ps1
+```
+
+On Windows, `openssl` comes from Git for Windows or
+`winget install OpenSSL.OpenSSL`. WSL2 and Git Bash can run the bash scripts
+unchanged.
 
 The script creates a gitignored `.env` with development-only secrets if needed, generates
 the local CA/server/client certificates, renders the Keycloak realm from its
@@ -137,6 +149,13 @@ status.
 TOKEN=$(./scripts/get-token.sh records-reader)
 
 curl -s http://localhost:8090/v1/persons/PER-000001 \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+```powershell
+$TOKEN = ./scripts/get-token.ps1 records-reader
+
+curl.exe -s http://localhost:8090/v1/persons/PER-000001 `
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -702,6 +721,10 @@ periods. No real names, dates, identifiers, or personal data are used.
 ./scripts/get-token.sh records-reader
 ./scripts/down.sh
 ./scripts/smoke.sh              # end-to-end checks against the running stack
+
+# Windows PowerShell mirrors (same names, .ps1 extension):
+# ./scripts/gen-certs.ps1, ./scripts/render-realm.ps1, ./scripts/up.ps1,
+# ./scripts/get-token.ps1 records-reader, ./scripts/down.ps1, ./scripts/smoke.ps1
 
 dotnet build -c Release
 dotnet test tests/Gateway.UnitTests/Gateway.UnitTests.csproj

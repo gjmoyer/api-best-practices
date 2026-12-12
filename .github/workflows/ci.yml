@@ -61,3 +61,30 @@ jobs:
           -a "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;PostgreSQL;ISC"
           -override build/license-overrides.json
           -err
+
+  # Parse only: proves the Windows scripts at least parse on a real Windows
+  # host. A full up.ps1 run needs Docker Desktop and OpenSSL on the runner,
+  # so the end-to-end Windows run stays a manual check.
+  powershell-scripts:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem scripts/*.ps1 | ForEach-Object {
+              $tokens = $null
+              $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+              if ($errors.Count -gt 0) {
+                  $failed = $true
+                  Write-Host "FAIL $($_.Name)"
+                  $errors | ForEach-Object { Write-Host "  $($_.Message)" }
+              } else {
+                  Write-Host "ok $($_.Name)"
+              }
+          }
+          if ($failed) { exit 1 }
