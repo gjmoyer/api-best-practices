@@ -4,7 +4,9 @@ public enum UpstreamFailureKind
 {
     Unavailable,
     BadGateway,
-    RateLimited
+    RateLimited,
+    AccessDenied,
+    Rejected
 }
 
 public sealed class UpstreamUnavailableException(

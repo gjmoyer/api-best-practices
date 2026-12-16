@@ -51,14 +51,33 @@ $BODY = '{"reason":"The exposure location on this record is incorrect."}'
 $personUrl = "$BaseUrl/v1/persons/PER-000001"
 $correctionUrl = "$personUrl/correction-requests"
 
-$CREATED = Get-HttpStatus @('-X', 'POST', $correctionUrl, '-H', "Authorization: Bearer $WRITER", '-H', "Idempotency-Key: $KEY", '-H', 'Content-Type: application/json', '-d', $BODY)
-Assert-Status 'read scope cannot write' '403' (Get-HttpStatus @('-X', 'POST', $correctionUrl, '-H', "Authorization: Bearer $READER", '-H', "Idempotency-Key: read-only-smoke-$KEY", '-H', 'Content-Type: application/json', '-d', $BODY))
-Assert-Status 'correction created' '201' $CREATED
+function Send-Correction {
+    param([string]$Url, [string]$Token, [string]$RequestKey, [string]$Json)
+    $headers = @{ Authorization = "Bearer $Token"; 'Idempotency-Key' = $RequestKey }
+    try {
+        return Invoke-WebRequest -UseBasicParsing -Method Post -Uri $Url -Headers $headers -ContentType 'application/json' -Body $Json
+    }
+    catch {
+        if ($null -eq $_.Exception.Response) { throw }
+        return $_.Exception.Response
+    }
+}
 
-$REPLAYED = Get-HttpStatus @('-X', 'POST', $correctionUrl, '-H', "Authorization: Bearer $WRITER", '-H', "Idempotency-Key: $KEY", '-H', 'Content-Type: application/json', '-d', $BODY)
-Assert-Status 'correction replay' '201' $REPLAYED
+$created = Send-Correction $correctionUrl $WRITER $KEY $BODY
+Assert-Status 'correction created' '201' ([int]$created.StatusCode)
+$denied = Send-Correction $correctionUrl $READER "read-only-smoke-$KEY" $BODY
+Assert-Status 'read scope cannot write' '403' ([int]$denied.StatusCode)
+$replayed = Send-Correction "$correctionUrl/" $WRITER $KEY $BODY
+Assert-Status 'correction replay' '201' ([int]$replayed.StatusCode)
 
-$CONFLICT = Get-HttpStatus @('-X', 'POST', $correctionUrl, '-H', "Authorization: Bearer $WRITER", '-H', "Idempotency-Key: $KEY", '-H', 'Content-Type: application/json', '-d', '{"reason":"A different reason entirely."}')
-Assert-Status 'idempotency conflict' '409' $CONFLICT
+$originalId = ($created.Content | ConvertFrom-Json).requestId
+if ('true' -notin $replayed.Headers['Idempotency-Replayed'] -or -not $originalId -or
+    $originalId -cne ($replayed.Content | ConvertFrom-Json).requestId) {
+    throw 'FAIL: expected the replay header and original request ID.'
+}
+Write-Host 'ok: replay returned the original request ID'
+
+$conflict = Send-Correction $correctionUrl $WRITER $KEY '{"reason":"A different reason entirely."}'
+Assert-Status 'idempotency conflict' '409' ([int]$conflict.StatusCode)
 
 Write-Host "Smoke test passed."

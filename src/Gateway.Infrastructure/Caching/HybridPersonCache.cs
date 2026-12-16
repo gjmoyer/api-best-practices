@@ -33,5 +33,8 @@ public sealed class HybridPersonCache(HybridCache cache) : IPersonCache
         CancellationToken cancellationToken) =>
         await cache.SetAsync(Key(consumerPersonId), data, Options, cancellationToken: cancellationToken);
 
+    public async Task RemoveAsync(string consumerPersonId, CancellationToken cancellationToken) =>
+        await cache.RemoveAsync(Key(consumerPersonId), cancellationToken);
+
     private static string Key(string consumerPersonId) => $"person:{consumerPersonId}";
 }

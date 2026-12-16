@@ -23,7 +23,7 @@ public sealed class UpstreamUnavailableExceptionHandler(
 
         var (status, code, title, detail, retryAfter) = upstreamException.Kind switch
         {
-            UpstreamFailureKind.BadGateway => (
+            UpstreamFailureKind.BadGateway or UpstreamFailureKind.AccessDenied => (
                 StatusCodes.Status502BadGateway,
                 "upstream_bad_gateway",
                 "Upstream bad gateway",

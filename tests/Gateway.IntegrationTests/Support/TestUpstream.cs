@@ -19,6 +19,12 @@ public enum UpstreamScenario
     Normal,
     Timeout,
     Error,
+    Missing,
+    Forbidden,
+    RateLimited,
+    WrongRecord,
+    MissingPeriods,
+    NullPeriods,
     Partial,
     SchemaDrift
 }
@@ -92,6 +98,27 @@ public sealed class TestUpstream : IAsyncDisposable
 
             return upstream.Scenario switch
             {
+                UpstreamScenario.Missing => Results.NotFound(),
+                UpstreamScenario.Forbidden => Results.StatusCode(StatusCodes.Status403Forbidden),
+                UpstreamScenario.RateLimited => Results.StatusCode(StatusCodes.Status429TooManyRequests),
+                UpstreamScenario.WrongRecord => Results.Json(records.First(other => other.RecordId != record.RecordId)),
+                UpstreamScenario.MissingPeriods => Results.Json(new
+                {
+                    record.RecordId,
+                    record.FirstName,
+                    record.LastName,
+                    record.DateOfBirth,
+                    record.RecordStatus
+                }),
+                UpstreamScenario.NullPeriods => Results.Json(new
+                {
+                    record.RecordId,
+                    record.FirstName,
+                    record.LastName,
+                    record.DateOfBirth,
+                    record.RecordStatus,
+                    servicePeriods = (object?)null
+                }),
                 UpstreamScenario.Partial => Results.Json(new
                 {
                     recordId = record.RecordId,

@@ -39,7 +39,7 @@ public partial class SqliteGatewayStore
                 new
                 {
                     submission.ClientId,
-                    submission.Endpoint,
+                    Endpoint = submission.OperationName,
                     submission.ConsumerPersonId,
                     Key = submission.IdempotencyKey
                 },
@@ -60,17 +60,10 @@ public partial class SqliteGatewayStore
                         throw new IdempotencyInProgressException();
                     }
 
-                    await InsertAuditAsync(
+                    await InsertAuditAndOutboxAsync(
                         connection,
                         transaction,
                         CreateAuditEntry(submission, "replayed", 201),
-                        nowText);
-                    await InsertOutboxAsync(
-                        connection,
-                        transaction,
-                        "audit",
-                        JsonSerializer.Serialize(CreateAuditEntry(submission, "replayed", 201), JsonOptions),
-                        submission.CorrelationId,
                         nowText);
                     await transaction.CommitAsync(cancellationToken);
 
@@ -81,7 +74,7 @@ public partial class SqliteGatewayStore
 
                 await connection.ExecuteAsync(
                     "DELETE FROM idempotency_keys WHERE client_id = @ClientId AND endpoint = @Endpoint AND consumer_person_id = @ConsumerPersonId AND key = @Key",
-                    new { submission.ClientId, submission.Endpoint, submission.ConsumerPersonId, Key = submission.IdempotencyKey },
+                    new { submission.ClientId, Endpoint = submission.OperationName, submission.ConsumerPersonId, Key = submission.IdempotencyKey },
                     transaction);
             }
 
@@ -109,14 +102,7 @@ public partial class SqliteGatewayStore
                 },
                 transaction);
 
-            await InsertAuditAsync(connection, transaction, auditEntry, nowText);
-            await InsertOutboxAsync(
-                connection,
-                transaction,
-                "audit",
-                JsonSerializer.Serialize(auditEntry, JsonOptions),
-                submission.CorrelationId,
-                nowText);
+            await InsertAuditAndOutboxAsync(connection, transaction, auditEntry, nowText);
             await InsertOutboxAsync(
                 connection,
                 transaction,
@@ -135,7 +121,7 @@ public partial class SqliteGatewayStore
                 new
                 {
                     submission.ClientId,
-                    submission.Endpoint,
+                    Endpoint = submission.OperationName,
                     submission.ConsumerPersonId,
                     Key = submission.IdempotencyKey,
                     submission.RequestHash,
@@ -188,7 +174,7 @@ public partial class SqliteGatewayStore
         new(
             submission.ClientId,
             submission.ConsumerPersonId,
-            submission.Endpoint,
+            submission.RequestPath,
             "POST",
             outcome,
             statusCode,

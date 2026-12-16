@@ -62,6 +62,21 @@ jobs:
           -override build/license-overrides.json
           -err
 
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Bootstrap a clean demo
+        run: ./scripts/up.sh
+      - name: Check the demo with Bash and PowerShell
+        run: |
+          ./scripts/smoke.sh
+          pwsh -NoProfile -File ./scripts/smoke.ps1
+      - name: Stop the demo
+        if: always()
+        run: docker compose down -v
+
   # Parse only: proves the Windows scripts at least parse on a real Windows
   # host. A full up.ps1 run needs Docker Desktop and OpenSSL on the runner,
   # so the end-to-end Windows run stays a manual check.

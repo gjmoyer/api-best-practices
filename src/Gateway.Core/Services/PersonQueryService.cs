@@ -25,9 +25,7 @@ public sealed class PersonQueryService(
         }
 
         var cached = await cache.GetAsync(consumerPersonId, cancellationToken);
-        var now = timeProvider.GetUtcNow();
-
-        if (cached is not null && now - cached.FetchedAt <= _freshTtl)
+        if (cached is not null && timeProvider.GetUtcNow() - cached.FetchedAt < _freshTtl)
         {
             return new PersonReadResult(cached.Summary, cached.Exposures, IsStale: false, StaleAgeSeconds: 0);
         }
@@ -37,19 +35,27 @@ public sealed class PersonQueryService(
             var record = await GetRecordAsync(consumerPersonId, cancellationToken);
             if (record is null)
             {
+                await cache.RemoveAsync(consumerPersonId, CancellationToken.None);
                 return null;
             }
 
             var exposures = UpstreamMapper.MapExposures(record);
             var summary = UpstreamMapper.MapSummary(record, consumerPersonId, exposures);
-            var data = new CachedPersonData(summary, exposures, now);
+            var data = new CachedPersonData(summary, exposures, timeProvider.GetUtcNow());
             await cache.SetAsync(consumerPersonId, data, cancellationToken);
 
             return new PersonReadResult(summary, exposures, IsStale: false, StaleAgeSeconds: 0);
         }
-        catch (UpstreamUnavailableException) when (cached is not null)
+        catch (UpstreamUnavailableException exception) when (exception.Kind == UpstreamFailureKind.AccessDenied)
         {
-            var age = Math.Max(0, (int)(now - cached.FetchedAt).TotalSeconds);
+            // A later outage must not resurrect a record the upstream has refused to serve.
+            await cache.RemoveAsync(consumerPersonId, CancellationToken.None);
+            throw;
+        }
+        catch (UpstreamUnavailableException exception) when (cached is not null &&
+            exception.Kind is UpstreamFailureKind.Unavailable or UpstreamFailureKind.BadGateway)
+        {
+            var age = Math.Max(0, (int)(timeProvider.GetUtcNow() - cached.FetchedAt).TotalSeconds);
             return new PersonReadResult(cached.Summary, cached.Exposures, IsStale: true, age);
         }
     }

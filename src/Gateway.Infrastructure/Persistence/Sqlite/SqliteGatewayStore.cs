@@ -3,6 +3,7 @@ using System.Text.Json;
 
 using Dapper;
 
+using Gateway.Core.Audit;
 using Gateway.Core.Ports;
 using Gateway.Infrastructure.Options;
 
@@ -160,7 +161,16 @@ public sealed partial class SqliteGatewayStore : IPersonDirectory, IEntitlementS
         try
         {
             await using var connection = await OpenConnectionAsync(cancellationToken);
-            return await connection.ExecuteScalarAsync<long>("SELECT 1") == 1;
+
+            // Exercise both writes without leaving probe events for the relay.
+            // Bound contention with real requests on SQLite's single writer.
+            connection.DefaultTimeout = 1;
+            await connection.ExecuteAsync("PRAGMA busy_timeout=1000;");
+            await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+            var probe = new AuditEntry("readiness", null, "/health/ready", "GET", "probe", 200, Guid.NewGuid().ToString("N"));
+            await InsertAuditAndOutboxAsync(connection, transaction, probe, Timestamp());
+            await transaction.RollbackAsync(cancellationToken);
+            return true;
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {

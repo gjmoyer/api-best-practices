@@ -9,7 +9,7 @@ namespace Gateway.IntegrationTests.Unit;
 public sealed class CorrelationIdMiddlewareTests
 {
     [TestMethod]
-    public async Task InvokeAsync_ValidHeader_IsPreservedEverywhere()
+    public async Task InvokeAsync_ValidHeader_IsPreservedInRequestContext()
     {
         var context = new CorrelationContext();
         var middleware = CreateMiddleware(context, out var captured);
@@ -17,7 +17,6 @@ public sealed class CorrelationIdMiddlewareTests
 
         await middleware.InvokeAsync(httpContext);
 
-        Assert.AreEqual("abc-123_XYZ:42", httpContext.Response.Headers[CorrelationIdMiddleware.HeaderName].ToString());
         Assert.AreEqual("abc-123_XYZ:42", httpContext.Items[CorrelationIdMiddleware.ItemKey]);
         Assert.AreEqual("abc-123_XYZ:42", httpContext.TraceIdentifier);
         Assert.AreEqual("abc-123_XYZ:42", captured.Value);
@@ -33,7 +32,7 @@ public sealed class CorrelationIdMiddlewareTests
         await middleware.InvokeAsync(httpContext);
 
         Assert.AreEqual(32, captured.Value?.Length);
-        Assert.AreEqual(captured.Value, httpContext.Response.Headers[CorrelationIdMiddleware.HeaderName].ToString());
+        Assert.AreEqual(captured.Value, httpContext.Items[CorrelationIdMiddleware.ItemKey]);
         Assert.AreEqual(captured.Value, httpContext.TraceIdentifier);
     }
 

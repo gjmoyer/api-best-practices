@@ -17,7 +17,10 @@ public sealed class UpstreamRecordSource(
     ICorrelationContext correlationContext,
     ILogger<UpstreamRecordSource> logger) : IUpstreamRecordSource
 {
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        RespectNullableAnnotations = true
+    };
 
     public async Task<UpstreamRecord?> GetRecordAsync(string upstreamPersonId, CancellationToken cancellationToken)
     {
@@ -37,8 +40,13 @@ public sealed class UpstreamRecordSource(
             }
 
             var record = await response.Content.ReadFromJsonAsync<UpstreamRecord>(JsonOptions, cancellationToken);
-            return record ?? throw new UpstreamContractException(
-                $"Upstream returned an empty record for '{upstreamPersonId}'.");
+            if (record is null || !string.Equals(record.RecordId, upstreamPersonId, StringComparison.Ordinal))
+            {
+                throw new UpstreamContractException("Upstream did not return the requested record.");
+            }
+
+            ValidateRecord(record);
+            return record;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -79,7 +87,13 @@ public sealed class UpstreamRecordSource(
             }
 
             var envelope = await response.Content.ReadFromJsonAsync<SearchEnvelope>(JsonOptions, cancellationToken);
-            return envelope?.Items ?? throw new UpstreamContractException("Upstream search response was empty.");
+            var items = envelope?.Items ?? throw new UpstreamContractException("Upstream search response was empty.");
+            foreach (var item in items)
+            {
+                ValidateRecord(item);
+            }
+
+            return items;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -107,14 +121,26 @@ public sealed class UpstreamRecordSource(
         }
     }
 
+    // Nullability annotations apply to properties, but not individual JSON array elements.
+    private static void ValidateRecord(UpstreamRecord? record)
+    {
+        if (record is null || string.IsNullOrWhiteSpace(record.RecordId) ||
+            string.IsNullOrWhiteSpace(record.FirstName) || string.IsNullOrWhiteSpace(record.LastName) ||
+            record.ServicePeriods.Any(period => period is null || period.Exposures.Any(exposure => exposure is null)))
+        {
+            throw new UpstreamContractException("Upstream returned an incomplete record.");
+        }
+    }
+
     private static UpstreamUnavailableException FailureForStatus(string operation, HttpStatusCode statusCode)
     {
         var kind = statusCode switch
         {
             HttpStatusCode.TooManyRequests => UpstreamFailureKind.RateLimited,
             >= HttpStatusCode.InternalServerError => UpstreamFailureKind.BadGateway,
-            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => UpstreamFailureKind.BadGateway,
-            _ => UpstreamFailureKind.Unavailable
+            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => UpstreamFailureKind.AccessDenied,
+            HttpStatusCode.RequestTimeout => UpstreamFailureKind.Unavailable,
+            _ => UpstreamFailureKind.Rejected
         };
 
         return new UpstreamUnavailableException(

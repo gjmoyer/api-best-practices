@@ -1,7 +1,5 @@
 using System.Text.RegularExpressions;
 
-using Gateway.Api.Middleware;
-
 namespace Gateway.Api.Middleware;
 
 public sealed partial class CorrelationIdMiddleware(
@@ -22,7 +20,12 @@ public sealed partial class CorrelationIdMiddleware(
 
         context.Items[ItemKey] = correlationId;
         context.TraceIdentifier = correlationId;
-        context.Response.Headers[HeaderName] = correlationId;
+        // Exception handling clears headers that were set before the failure.
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers[HeaderName] = correlationId;
+            return Task.CompletedTask;
+        });
 
         using (correlationContext.Begin(correlationId))
         using (logger.BeginScope(new Dictionary<string, object?> { ["CorrelationId"] = correlationId }))

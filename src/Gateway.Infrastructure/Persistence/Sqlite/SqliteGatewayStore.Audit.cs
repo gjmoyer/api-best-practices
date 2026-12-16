@@ -26,14 +26,7 @@ public partial class SqliteGatewayStore
 
             foreach (var entry in entries)
             {
-                await InsertAuditAsync(connection, transaction, entry, now);
-                await InsertOutboxAsync(
-                    connection,
-                    transaction,
-                    "audit",
-                    JsonSerializer.Serialize(entry, JsonOptions),
-                    entry.CorrelationId,
-                    now);
+                await InsertAuditAndOutboxAsync(connection, transaction, entry, now);
             }
 
             await transaction.CommitAsync(cancellationToken);
@@ -49,7 +42,7 @@ public partial class SqliteGatewayStore
         }
     }
 
-    private static async Task InsertAuditAsync(
+    private static async Task InsertAuditAndOutboxAsync(
         SqliteConnection connection,
         System.Data.Common.DbTransaction transaction,
         AuditEntry entry,
@@ -76,6 +69,14 @@ public partial class SqliteGatewayStore
                 entry.StaleAgeSeconds
             },
             transaction);
+
+        await InsertOutboxAsync(
+            connection,
+            transaction,
+            "audit",
+            JsonSerializer.Serialize(entry, JsonOptions),
+            entry.CorrelationId,
+            now);
     }
 
     private static async Task InsertOutboxAsync(

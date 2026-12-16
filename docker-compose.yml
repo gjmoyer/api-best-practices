@@ -18,7 +18,9 @@ services:
       - "127.0.0.1:8090:8080"
     volumes:
       - gateway-data:/data
-      - ./certs:/certs:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/gateway.crt:/certs/gateway.crt:ro
+      - ./certs/gateway.key:/certs/gateway.key:ro
       - ./seed:/seed:ro
     depends_on:
       - upstream
@@ -33,7 +35,9 @@ services:
     ports:
       - "127.0.0.1:8443:8443"
     volumes:
-      - ./certs:/certs:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/upstream.crt:/certs/upstream.crt:ro
+      - ./certs/upstream.key:/certs/upstream.key:ro
       - ./seed:/seed:ro
 
   keycloak:

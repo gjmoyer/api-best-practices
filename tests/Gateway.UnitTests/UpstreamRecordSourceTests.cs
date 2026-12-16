@@ -48,6 +48,29 @@ public sealed class UpstreamRecordSourceTests
     }
 
     [TestMethod]
+    [DataRow("[null]")]
+    [DataRow("[{}]")]
+    [DataRow("[{\"exposures\":null}]")]
+    [DataRow("[{\"exposures\":[null]}]")]
+    public async Task InvalidNestedCollections_RejectSingleRecordAndSearch(string periods)
+    {
+        var invalid = RecordJson.Replace("[]", periods, StringComparison.Ordinal);
+        var source = CreateSource(new StubHandler(request =>
+            Response(HttpStatusCode.OK, request.RequestUri!.Query.Length == 0 ? invalid : $"{{\"items\":[{invalid}]}}")));
+
+        await Assert.ThrowsExactlyAsync<UpstreamContractException>(() => source.GetRecordAsync("A-100001", CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<UpstreamContractException>(() => source.SearchAsync("Castillo", CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task SearchAsync_NullResultEntry_ThrowsContractException()
+    {
+        var source = CreateSource(new StubHandler(_ => Response(HttpStatusCode.OK, """{"items":[null]}""")));
+
+        await Assert.ThrowsExactlyAsync<UpstreamContractException>(() => source.SearchAsync("Castillo", CancellationToken.None));
+    }
+
+    [TestMethod]
     public async Task GetRecordAsync_RateLimited_ThrowsRateLimited()
     {
         var source = CreateSource(new StubHandler(_ => Response(HttpStatusCode.TooManyRequests, "{}")));
@@ -59,28 +82,29 @@ public sealed class UpstreamRecordSourceTests
     }
 
     [TestMethod]
-    [DataRow(HttpStatusCode.InternalServerError)]
-    [DataRow(HttpStatusCode.Unauthorized)]
-    [DataRow(HttpStatusCode.Forbidden)]
-    public async Task GetRecordAsync_BadGatewayStatuses_ThrowBadGateway(HttpStatusCode status)
+    [DataRow(HttpStatusCode.InternalServerError, UpstreamFailureKind.BadGateway)]
+    [DataRow(HttpStatusCode.Unauthorized, UpstreamFailureKind.AccessDenied)]
+    [DataRow(HttpStatusCode.Forbidden, UpstreamFailureKind.AccessDenied)]
+    [DataRow(HttpStatusCode.RequestTimeout, UpstreamFailureKind.Unavailable)]
+    public async Task GetRecordAsync_IdentifiesFailureKind(HttpStatusCode status, UpstreamFailureKind expected)
     {
         var source = CreateSource(new StubHandler(_ => Response(status, "{}")));
 
         var exception = await Assert.ThrowsExactlyAsync<UpstreamUnavailableException>(
             () => source.GetRecordAsync("A-100001", CancellationToken.None));
 
-        Assert.AreEqual(UpstreamFailureKind.BadGateway, exception.Kind);
+        Assert.AreEqual(expected, exception.Kind);
     }
 
     [TestMethod]
-    public async Task GetRecordAsync_Other4xx_ThrowsUnavailable()
+    public async Task GetRecordAsync_Other4xx_ThrowsRejected()
     {
         var source = CreateSource(new StubHandler(_ => Response(HttpStatusCode.BadRequest, "{}")));
 
         var exception = await Assert.ThrowsExactlyAsync<UpstreamUnavailableException>(
             () => source.GetRecordAsync("A-100001", CancellationToken.None));
 
-        Assert.AreEqual(UpstreamFailureKind.Unavailable, exception.Kind);
+        Assert.AreEqual(UpstreamFailureKind.Rejected, exception.Kind);
     }
 
     [TestMethod]
@@ -149,7 +173,7 @@ public sealed class UpstreamRecordSourceTests
     }
 
     [TestMethod]
-    public async Task SearchAsync_NotFound_ThrowsUnavailable()
+    public async Task SearchAsync_NotFound_ThrowsRejected()
     {
         // Unlike GetRecordAsync, search has no 404-means-null case.
         var source = CreateSource(new StubHandler(_ => Response(HttpStatusCode.NotFound, "{}")));
@@ -157,7 +181,7 @@ public sealed class UpstreamRecordSourceTests
         var exception = await Assert.ThrowsExactlyAsync<UpstreamUnavailableException>(
             () => source.SearchAsync("Castillo", CancellationToken.None));
 
-        Assert.AreEqual(UpstreamFailureKind.Unavailable, exception.Kind);
+        Assert.AreEqual(UpstreamFailureKind.Rejected, exception.Kind);
     }
 
     [TestMethod]

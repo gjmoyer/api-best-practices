@@ -10,6 +10,7 @@ using Gateway.IntegrationTests.Support;
 using Json.Schema;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Gateway.IntegrationTests;
 
@@ -164,6 +165,46 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(1, conflictAudits.Count);
         Assert.AreEqual(409, conflictAudits[0].StatusCode);
         Assert.AreEqual("PER-000001", conflictAudits[0].PersonId);
+    }
+
+    [TestMethod]
+    public async Task CorrectionRequest_EquivalentRoutesReplayOnce_PerVersionAndRetentionWindow()
+    {
+        var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
+        using var factory = CreateFactory(timeProvider: clock);
+        using var client = await CreateAuthorizedClientAsync(factory, KeycloakTestServer.WriterClientId);
+        const string path = "/v1/persons/PER-000001/correction-requests";
+        const string reason = "The record has an incorrect location.";
+        const string key = "route-retry";
+
+        using var first = await PostCorrectionAsync(client, path, key, reason);
+        Assert.AreEqual(HttpStatusCode.Created, first.StatusCode);
+        var original = await first.Content.ReadAsStringAsync();
+        foreach (var alias in new[] { path + "/", "/V1/Persons/PER-000001/Correction-Requests" })
+        {
+            using var replay = await PostCorrectionAsync(client, alias, key, reason);
+            Assert.AreEqual(HttpStatusCode.Created, replay.StatusCode);
+            Assert.AreEqual("true", replay.Headers.GetValues("Idempotency-Replayed").Single());
+            Assert.AreEqual(first.Headers.Location, replay.Headers.Location);
+            Assert.AreEqual(original, await replay.Content.ReadAsStringAsync());
+            Assert.IsTrue((await factory.QueryAuditAsync("replayed")).Any(row => row.Endpoint == alias));
+        }
+
+        using var conflict = await PostCorrectionAsync(client, path + "/", key, "Another valid reason.");
+        Assert.AreEqual(HttpStatusCode.Conflict, conflict.StatusCode);
+        Assert.AreEqual(1L, await factory.CountCorrectionsAsync());
+        Assert.AreEqual(1L, await factory.CountCorrectionEventsAsync());
+
+        using var v2 = await PostCorrectionAsync(client, "/v2/persons/PER-000001/correction-requests", key, reason);
+        Assert.AreEqual(HttpStatusCode.Created, v2.StatusCode);
+        StringAssert.StartsWith(v2.Headers.Location!.ToString(), "/v2/correction-requests/");
+        Assert.AreEqual(2L, await factory.CountCorrectionsAsync());
+
+        clock.Advance(TimeSpan.FromHours(24));
+        using var next = await PostCorrectionAsync(client, path, key, reason);
+        Assert.AreEqual(HttpStatusCode.Created, next.StatusCode);
+        Assert.AreNotEqual(first.Headers.Location, next.Headers.Location);
+        Assert.AreEqual(3L, await factory.CountCorrectionEventsAsync());
     }
 
     [TestMethod]
@@ -464,6 +505,76 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
     }
 
     [TestMethod]
+    [DataRow(UpstreamScenario.Missing, HttpStatusCode.NotFound)]
+    [DataRow(UpstreamScenario.Forbidden, HttpStatusCode.BadGateway)]
+    public async Task MissingOrDeniedRecord_IsEvictedBeforeSubsequentOutage(UpstreamScenario scenario, HttpStatusCode expected)
+    {
+        using var factory = CreateFactory(freshSeconds: 0);
+        using var client = await CreateAuthorizedClientAsync(factory);
+        const string path = "/v1/persons/PER-000001";
+        using var warm = await client.GetAsync(path);
+        Assert.AreEqual(HttpStatusCode.OK, warm.StatusCode);
+
+        IntegrationEnvironment.Upstream.Scenario = scenario;
+        using var refused = await client.GetAsync(path);
+        Assert.AreEqual(expected, refused.StatusCode);
+        Assert.IsFalse(refused.Headers.Contains("X-Data-Stale"));
+
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Error;
+        using var failed = await client.GetAsync(path);
+        // Retries may trip the circuit before the last attempt. Neither path may serve the evicted row.
+        Assert.IsTrue(failed.StatusCode is HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable);
+        Assert.IsTrue((await ReadProblemAsync(failed))?.Code is "upstream_bad_gateway" or "upstream_unavailable");
+        Assert.IsFalse(failed.Headers.Contains("X-Data-Stale"));
+        Assert.AreEqual(0, (await factory.QueryAuditAsync("stale")).Count);
+    }
+
+    [TestMethod]
+    public async Task UpstreamThrottling_WithWarmCache_ReturnsRetryAfter()
+    {
+        using var factory = CreateFactory(freshSeconds: 0);
+        using var client = await CreateAuthorizedClientAsync(factory);
+        const string path = "/v1/persons/PER-000001";
+        using var warm = await client.GetAsync(path);
+        Assert.AreEqual(HttpStatusCode.OK, warm.StatusCode);
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.RateLimited;
+        using var throttled = await client.GetAsync(path);
+
+        Assert.AreEqual(HttpStatusCode.ServiceUnavailable, throttled.StatusCode);
+        Assert.AreEqual(TimeSpan.FromSeconds(1), throttled.Headers.RetryAfter?.Delta);
+        Assert.AreEqual("upstream_rate_limited", (await ReadProblemAsync(throttled))?.Code);
+        Assert.IsFalse(throttled.Headers.Contains("X-Data-Stale"));
+    }
+
+    [TestMethod]
+    [DataRow(UpstreamScenario.WrongRecord, "/v1/persons/PER-000001")]
+    [DataRow(UpstreamScenario.WrongRecord, "/v2/persons/PER-000001/exposures")]
+    [DataRow(UpstreamScenario.MissingPeriods, "/v1/persons/PER-000001")]
+    [DataRow(UpstreamScenario.NullPeriods, "/v1/persons/PER-000001")]
+    public async Task InvalidRecord_ReturnsCorrelated502_AndDoesNotPopulateCache(UpstreamScenario scenario, string path)
+    {
+        using var factory = CreateFactory();
+        using var client = await CreateAuthorizedClientAsync(factory);
+        client.DefaultRequestHeaders.Add("X-Correlation-ID", "bad-record");
+        IntegrationEnvironment.Upstream.Scenario = scenario;
+        using var invalid = await client.GetAsync(path);
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, invalid.StatusCode);
+        var problem = await ReadProblemAsync(invalid);
+        Assert.AreEqual("upstream_contract_violation", problem?.Code);
+        Assert.AreEqual("bad-record", invalid.Headers.GetValues("X-Correlation-ID").Single());
+        Assert.AreEqual("bad-record", problem?.CorrelationId);
+        var audit = (await factory.QueryAuditAsync("contract_error")).Single();
+        Assert.AreEqual("bad-record", audit.CorrelationId);
+        Assert.AreEqual("PER-000001", audit.PersonId);
+
+        IntegrationEnvironment.Upstream.Scenario = UpstreamScenario.Normal;
+        var result = await client.GetFromJsonAsync<PersonSummaryResponse>("/v1/persons/PER-000001", JsonOptions);
+        Assert.AreEqual("Marcus P. Farrell", result?.FullName);
+        Assert.AreEqual(3, result?.ExposureCount);
+    }
+
+    [TestMethod]
     public async Task SchemaDrift_Returns502_WithoutLeakingUpstreamDetails()
     {
         using var factory = CreateFactory();
@@ -596,6 +707,12 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
         Assert.AreEqual(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<ProblemResponse>(JsonOptions);
         Assert.AreEqual("audit_unavailable", problem?.Code);
+        Assert.AreEqual(problem?.CorrelationId, response.Headers.GetValues("X-Correlation-ID").Single());
+
+        using var ready = await client.GetAsync("/health/ready");
+        using var live = await client.GetAsync("/health/live");
+        Assert.AreEqual(HttpStatusCode.ServiceUnavailable, ready.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, live.StatusCode);
     }
 
     [TestMethod]
@@ -743,6 +860,21 @@ public sealed class GatewayBehaviorTests : IntegrationTestBase
 
         foreach (var document in new[] { v1Document.RootElement, v2Document.RootElement })
         {
+            var version = document.GetProperty("info").GetProperty("version").GetString();
+            var post = document.GetProperty("paths").GetProperty($"/{version}/persons/{{personId}}/correction-requests").GetProperty("post");
+            var key = post.GetProperty("parameters").EnumerateArray()
+                .Single(parameter => parameter.GetProperty("name").GetString() == "Idempotency-Key");
+            Assert.AreEqual("header", key.GetProperty("in").GetString());
+            Assert.IsTrue(key.GetProperty("required").GetBoolean());
+            Assert.AreEqual("^[A-Za-z0-9._:-]{1,128}$", key.GetProperty("schema").GetProperty("pattern").GetString());
+            var headers = post.GetProperty("responses").GetProperty("201").GetProperty("headers");
+            Assert.IsTrue(headers.GetProperty("Location").GetProperty("required").GetBoolean());
+            Assert.AreEqual("boolean", headers.GetProperty("Idempotency-Replayed").GetProperty("schema").GetProperty("type").GetString());
+            var reason = document.GetProperty("components").GetProperty("schemas").GetProperty("CorrectionRequest")
+                .GetProperty("properties").GetProperty("reason");
+            Assert.AreEqual(10, reason.GetProperty("minLength").GetInt32());
+            Assert.AreEqual(2000, reason.GetProperty("maxLength").GetInt32());
+
             var scheme = document
                 .GetProperty("components")
                 .GetProperty("securitySchemes")

@@ -21,9 +21,11 @@ for name in RECORDS_READER_SECRET RECORDS_READER_LIMITED_SECRET RECORDS_WRITER_S
   fi
 done
 
-# The rendered realm embeds every client secret; keep it owner-only like .env.
+# Only the owner can traverse the directory on the host. Compose mounts
+# the individual file so the non-root Keycloak user can read it on Linux.
 umask 077
 mkdir -p .generated
+chmod 700 .generated
 python3 - <<'PY'
 import os
 from pathlib import Path
@@ -40,6 +42,6 @@ for name in (
 Path(".generated/realm.json").write_text(template)
 PY
 
-chmod 600 .generated/realm.json
+chmod 644 .generated/realm.json
 python3 -m json.tool .generated/realm.json >/dev/null
 echo "Rendered Keycloak realm to .generated/realm.json"

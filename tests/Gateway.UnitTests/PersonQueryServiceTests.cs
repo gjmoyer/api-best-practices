@@ -101,6 +101,29 @@ public sealed class PersonQueryServiceTests
     }
 
     [TestMethod]
+    public async Task GetPersonAsync_AtFreshnessBoundary_RemovesMissingRecord()
+    {
+        const string id = "PER-000001";
+        var clock = new FakeTimeProvider(Now);
+        var cache = new FakePersonCache();
+        cache.Entries[id] = Cached(id, Now);
+        var directory = new FakePersonDirectory();
+        directory.UpstreamByConsumer[id] = "A-100001";
+        var entitlements = new FakeEntitlementStore();
+        entitlements.Entitled.Add(id);
+        var upstream = new FakeUpstreamRecordSource();
+        var service = new PersonQueryService(directory, entitlements, upstream, cache, clock);
+
+        clock.Advance(TimeSpan.FromSeconds(59));
+        Assert.IsNotNull(await service.GetPersonAsync("reader", id, CancellationToken.None));
+        Assert.AreEqual(0, upstream.GetRecordCalls);
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.IsNull(await service.GetPersonAsync("reader", id, CancellationToken.None));
+        Assert.AreEqual(1, upstream.GetRecordCalls);
+        Assert.AreEqual(0, cache.Entries.Count);
+    }
+
+    [TestMethod]
     public async Task GetPersonAsync_WhenUpstreamFails_ServesStaleCacheWithAge()
     {
         var cached = Cached("PER-000001", Now.AddSeconds(-120));
@@ -435,6 +458,12 @@ public sealed class PersonQueryServiceTests
         public int GetCalls { get; private set; }
 
         public int SetCalls { get; private set; }
+
+        public Task RemoveAsync(string consumerPersonId, CancellationToken cancellationToken)
+        {
+            Entries.Remove(consumerPersonId);
+            return Task.CompletedTask;
+        }
 
         public Task<CachedPersonData?> GetAsync(
             string consumerPersonId,

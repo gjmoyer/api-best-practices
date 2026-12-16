@@ -13,6 +13,7 @@ using Gateway.Core.Ports;
 using Gateway.Core.Services;
 
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.OpenApi;
 
 namespace Gateway.Api.Endpoints;
 
@@ -21,8 +22,9 @@ public static partial class PersonEndpoints
     private const int DefaultPageSize = 20;
     private const int MaxPageSize = 50;
     private const int MaxPage = 10_000;
-    private const int MinReasonLength = 10;
-    private const int MaxReasonLength = 2000;
+    private const string KeyPattern = "^[A-Za-z0-9._:-]{1,128}$";
+
+    private sealed record CorrectionRoutes(string Create, string Get);
 
     public static void Map(RouteGroupBuilder v1, RouteGroupBuilder v2)
     {
@@ -108,14 +110,45 @@ public static partial class PersonEndpoints
     {
         group.MapPost("/persons/{personId}/correction-requests", CreateCorrectionAsync)
             .WithName(createOperationName)
+            .WithMetadata(new CorrectionRoutes(createOperationName, getOperationName))
             .RequireAuthorization(ScopeClaims.CorrectionsWritePolicy)
             .WithSummary("Submit a correction request")
             .WithDescription(
                 $"Stores a correction request locally for API {version}. It is never written through to the upstream. " +
-                "Requires an Idempotency-Key header; replaying the same key returns the original response. " +
+                "The same client, version, person, key and trimmed reason replay the original response for 24 hours. " +
                 "Returns 201 with a Location header for the correction resource.")
             .Accepts<CorrectionRequest>("application/json")
             .Produces<CorrectionStatusResponse>(StatusCodes.Status201Created)
+            .AddOpenApiOperationTransformer((operation, _, _) =>
+            {
+                operation.Parameters ??= [];
+                operation.Parameters.Add(new OpenApiParameter
+                {
+                    Name = "Idempotency-Key",
+                    In = ParameterLocation.Header,
+                    Required = true,
+                    Schema = new OpenApiSchema { Type = JsonSchemaType.String, Pattern = KeyPattern }
+                });
+                if (operation.Responses?["201"] is OpenApiResponse created)
+                {
+                    created.Headers = new Dictionary<string, IOpenApiHeader>
+                    {
+                        ["Location"] = new OpenApiHeader
+                        {
+                            Required = true,
+                            Description = "Relative URL of the correction request.",
+                            Schema = new OpenApiSchema { Type = JsonSchemaType.String, Format = "uri-reference" }
+                        },
+                        ["Idempotency-Replayed"] = new OpenApiHeader
+                        {
+                            Description = "Present and true only when replaying a prior submission.",
+                            Schema = new OpenApiSchema { Type = JsonSchemaType.Boolean }
+                        }
+                    };
+                }
+
+                return Task.CompletedTask;
+            })
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -271,6 +304,7 @@ public static partial class PersonEndpoints
         HttpContext httpContext,
         string personId,
         CorrectionRequest? request,
+        LinkGenerator links,
         IEntitlementStore entitlements,
         ICorrectionWriter correctionWriter,
         AuditRecorder audit,
@@ -285,15 +319,15 @@ public static partial class PersonEndpoints
         }
 
         var reason = request.Reason.Trim();
-        if (reason.Length is < MinReasonLength or > MaxReasonLength)
+        if (reason.Length is < CorrectionRequest.MinReasonLength or > CorrectionRequest.MaxReasonLength)
         {
             return Results.ValidationProblem(new Dictionary<string, string[]>
             {
-                ["reason"] = [$"Reason must be between {MinReasonLength} and {MaxReasonLength} characters."]
+                ["reason"] = [$"Reason must be between {CorrectionRequest.MinReasonLength} and {CorrectionRequest.MaxReasonLength} characters."]
             });
         }
 
-        var idempotencyKey = httpContext.Request.Headers["Idempotency-Key"].FirstOrDefault();
+        var idempotencyKey = httpContext.Request.Headers["Idempotency-Key"].ToString();
         if (string.IsNullOrWhiteSpace(idempotencyKey))
         {
             return Results.Problem(
@@ -326,6 +360,7 @@ public static partial class PersonEndpoints
         var requestHash = Convert.ToHexString(
             SHA256.HashData(Encoding.UTF8.GetBytes(reason))).ToLowerInvariant();
 
+        var routes = httpContext.GetEndpoint()!.Metadata.GetRequiredMetadata<CorrectionRoutes>();
         var submission = new CorrectionSubmission(
             clientId,
             personId,
@@ -333,6 +368,7 @@ public static partial class PersonEndpoints
             idempotencyKey,
             requestHash,
             httpContext.TraceIdentifier,
+            routes.Create,
             httpContext.Request.Path);
 
         var result = await correctionWriter.CreateAsync(submission, cancellationToken);
@@ -341,10 +377,7 @@ public static partial class PersonEndpoints
             httpContext.Response.Headers["Idempotency-Replayed"] = "true";
         }
 
-        var version = httpContext.Request.Path.Value?
-            .Split('/', StringSplitOptions.RemoveEmptyEntries)
-            .FirstOrDefault() ?? "v1";
-        httpContext.Response.Headers.Location = $"/{version}/correction-requests/{result.RequestId}";
+        httpContext.Response.Headers.Location = links.GetPathByName(httpContext, routes.Get, new { result.RequestId });
 
         return Results.Content(
             result.ResponseJson,
@@ -430,6 +463,6 @@ public static partial class PersonEndpoints
             detail: "The requested correction request was not found.",
             extensions: new Dictionary<string, object?> { ["code"] = "correction_not_found" });
 
-    [GeneratedRegex("^[A-Za-z0-9._:-]{1,128}$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(KeyPattern, RegexOptions.CultureInvariant)]
     private static partial Regex IdempotencyKeyPattern();
 }

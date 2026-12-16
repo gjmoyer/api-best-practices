@@ -38,18 +38,36 @@ expect "v2 exposures" 200 "$(status "$BASE_URL/v2/persons/PER-000001/exposures" 
 KEY="smoke-$(date +%s)-$RANDOM"
 BODY='{"reason":"The exposure location on this record is incorrect."}'
 
-CREATED="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
-  -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
-  -H 'Content-Type: application/json' -d "$BODY")"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+CORRECTION_URL="$BASE_URL/v1/persons/PER-000001/correction-requests"
+
+submit_correction() {
+  local name="$1" url="$2"
+  curl -sS -D "$TMP/$name.headers" -o "$TMP/$name.json" -w '%{http_code}' "$url" \
+    -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
+    -H 'Content-Type: application/json' -d "$BODY"
+}
+
+expect "correction created" 201 "$(submit_correction created "$CORRECTION_URL")"
 expect "read scope cannot write" 403 "$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
   -H "Authorization: Bearer $READER" -H "Idempotency-Key: read-only-smoke-$KEY" \
   -H 'Content-Type: application/json' -d "$BODY")"
-expect "correction created" 201 "$CREATED"
+expect "correction replay" 201 "$(submit_correction replay "$CORRECTION_URL/")"
+grep -Eiq '^Idempotency-Replayed:[[:space:]]*true[[:space:]]*$' "$TMP/replay.headers" || {
+  echo "FAIL: missing Idempotency-Replayed header" >&2
+  exit 1
+}
+python3 - "$TMP/created.json" "$TMP/replay.json" <<'PY'
+import json
+import sys
+from pathlib import Path
 
-REPLAYED="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
-  -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \
-  -H 'Content-Type: application/json' -d "$BODY")"
-expect "correction replay" 201 "$REPLAYED"
+created, replay = (json.loads(Path(file).read_text()) for file in sys.argv[1:])
+if not created.get("requestId") or created["requestId"] != replay.get("requestId"):
+    sys.exit("FAIL: correction replay did not return the original request ID")
+print("ok: replay returned the original request ID")
+PY
 
 CONFLICT="$(status -X POST "$BASE_URL/v1/persons/PER-000001/correction-requests" \
   -H "Authorization: Bearer $WRITER" -H "Idempotency-Key: $KEY" \

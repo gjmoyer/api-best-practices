@@ -7,7 +7,8 @@ public sealed record CorrectionSubmission(
     string IdempotencyKey,
     string RequestHash,
     string CorrelationId,
-    string Endpoint);
+    string OperationName,
+    string RequestPath);
 
 public sealed record CorrectionCreationResult(
     bool Replayed,

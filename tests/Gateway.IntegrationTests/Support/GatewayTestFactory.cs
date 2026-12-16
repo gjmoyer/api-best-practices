@@ -86,8 +86,8 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
         await connection.OpenAsync();
         await using var command = connection.CreateCommand();
         command.CommandText = outcome is null
-            ? "SELECT outcome, status_code, person_id, client_id, endpoint FROM audit_log ORDER BY occurred_at"
-            : "SELECT outcome, status_code, person_id, client_id, endpoint FROM audit_log WHERE outcome = $outcome ORDER BY occurred_at";
+            ? "SELECT outcome, status_code, person_id, client_id, endpoint, correlation_id FROM audit_log ORDER BY occurred_at"
+            : "SELECT outcome, status_code, person_id, client_id, endpoint, correlation_id FROM audit_log WHERE outcome = $outcome ORDER BY occurred_at";
         if (outcome is not null)
         {
             command.Parameters.AddWithValue("$outcome", outcome);
@@ -102,7 +102,8 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
                 reader.GetInt32(1),
                 reader.IsDBNull(2) ? null : reader.GetString(2),
                 reader.GetString(3),
-                reader.GetString(4)));
+                reader.GetString(4),
+                reader.GetString(5)));
         }
 
         return rows;
@@ -117,14 +118,19 @@ public sealed class GatewayTestFactory : WebApplicationFactory<ApiMarker>
         await command.ExecuteNonQueryAsync();
     }
 
-    public async Task<long> CountCorrectionsAsync()
+    public Task<long> CountCorrectionsAsync() => CountAsync("SELECT COUNT(1) FROM correction_requests");
+
+    public Task<long> CountCorrectionEventsAsync() =>
+        CountAsync("SELECT COUNT(1) FROM outbox_messages WHERE event_type = 'correction_requested'");
+
+    private async Task<long> CountAsync(string sql)
     {
         await using var connection = new SqliteConnection($"Data Source={_databasePath}");
         await connection.OpenAsync();
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(1) FROM correction_requests";
+        command.CommandText = sql;
         return (long)(await command.ExecuteScalarAsync() ?? 0L);
     }
 }
 
-public sealed record AuditRow(string Outcome, int StatusCode, string? PersonId, string ClientId, string Endpoint);
+public sealed record AuditRow(string Outcome, int StatusCode, string? PersonId, string ClientId, string Endpoint, string CorrelationId);

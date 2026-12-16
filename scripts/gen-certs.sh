@@ -16,6 +16,7 @@ command -v openssl >/dev/null 2>&1 || {
 }
 
 mkdir -p "$CERTS"
+chmod 700 "$CERTS"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
